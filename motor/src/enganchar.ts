@@ -2,7 +2,7 @@
  * De un punto tocado en el mapa al lugar más cercano de la calle más cercana.
  *
  * No se va a la esquina: en una cuadra de 200 metros eso regalaría o cobraría dos minutos. Para no
- * medir la distancia a las 100.000 cuadras, se reparten en una cuadrícula y se mira por anillos
+ * medir la distancia a todas las cuadras, se reparten en una cuadrícula y se mira por anillos
  * alrededor del punto hasta que ningún casillero que falte pueda tener algo más cerca.
  */
 import { alSegmento2, dondeCae } from "./geometria.ts";

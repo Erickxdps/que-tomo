@@ -5,6 +5,7 @@
  * esquinas se buscan escribiendo las dos calles, y de una calle repetida («Calle 3» hay en muchos
  * barrios) se ofrece cada barrio por separado.
  */
+import { conY } from "./castellano.ts";
 import { aLaCuadra2 } from "./enganchar.ts";
 import type { Ciudad, Lugar, Punto } from "./tipos.ts";
 
@@ -112,7 +113,7 @@ export function crearBuscador(ciudad: Ciudad): Buscador {
     for (const c of hallados) {
       // Se nombra en el orden en que se escribió.
       const [primera, segunda, nudo] = enOrden(c) ? [c.a, c.b, c.enA] : [c.b, c.a, c.enB];
-      const nombre = `${calles.nombres[primera]} y ${calles.nombres[segunda]}`;
+      const nombre = conY(calles.nombres[primera], calles.nombres[segunda]);
       yield { nombre, tipo: "Esquina", x: calles.x[nudo], y: calles.y[nudo] };
     }
   }
@@ -176,7 +177,7 @@ export function nombrarPunto({ calles, lugares }: Ciudad, punto: Punto): string 
       const suyas = callesEn(calles, n);
       if (suyas.length > 1 && suyas.includes(calle)) [otra, cerca] = [suyas.find((o) => o !== calle)!, lejos];
     }
-    return otra === 0 ? calles.nombres[calle] : `${calles.nombres[calle]} y ${calles.nombres[otra]}`;
+    return otra === 0 ? calles.nombres[calle] : conY(calles.nombres[calle], calles.nombres[otra]);
   }
   const lugar = masCerca(lugares, punto, Infinity);
   return lugar ? `Cerca de ${lugar.nombre}` : "Punto en el mapa";

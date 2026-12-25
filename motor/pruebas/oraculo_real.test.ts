@@ -79,7 +79,7 @@ function recortar(ciudad: Ciudad, centro: Punto, azar: Azar): Ciudad | null {
 test("en pedazos de la ciudad de verdad, el frente también es el del oráculo", { skip: !existsSync(ARCHIVO) && "falta ciudad.json" }, () => {
   const ciudad = abrirCiudad(JSON.parse(readFileSync(ARCHIVO, "utf8")));
   const { calles, recorridos } = ciudad;
-  const azar = new Azar(99);
+  const azar = new Azar(2026);
   let recortes = 0;
   let viajes = 0;
   for (let intento = 0; recortes < RECORTES && intento < 20 * RECORTES; intento++) {
@@ -90,10 +90,16 @@ test("en pedazos de la ciudad de verdad, el frente también es el del oráculo",
     recortes++;
     if (azar.pasa(0.7)) calentar(pedazo);
     const punto = (): Punto => ({ x: centro.x + azar.entero(-MITAD, MITAD), y: centro.y + azar.entero(-MITAD, MITAD) });
+    const junto = (n: number): Punto =>
+      ({ x: pedazo.calles.x[n] + azar.entero(-150, 150), y: pedazo.calles.y[n] + azar.entero(-150, 150) });
     for (let i = 0; i < 3; i++) {
-      const consulta: Consulta = { desde: punto(), hasta: punto() };
+      // Entre dos puntos cualquiera casi siempre conviene caminar: para que haya con qué comparar, dos de cada tres
+      // consultas van de una punta a la otra de una línea.
+      const { paradas } = azar.uno(pedazo.recorridos);
+      const consulta: Consulta =
+        i < 2 ? { desde: junto(paradas[0]), hasta: junto(paradas.at(-1)!) } : { desde: punto(), hasta: punto() };
       if (i > 0) consulta.bloqueos = [{ ...punto(), radio: 150 }];
-      if (i > 1) consulta.momento = { minutos: azar.entero(300, 1380), dia: azar.uno([0, 1, 2]) };
+      if (i > 1) consulta.momento = { minutos: azar.entero(300, 1380), dia: azar.uno([0, 1, 2, 3]) };
       const cual = `alrededor de ${JSON.stringify(centro)}: ${JSON.stringify(consulta)}`;
       const oraculo = preguntarAlOraculo(pedazo, consulta);
       assert.deepEqual(enOrden(preguntarAlMotor(pedazo, consulta, { holgura: 0, conTope: false })), enOrden(oraculo), cual);

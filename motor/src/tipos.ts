@@ -26,8 +26,13 @@ export type Modo = "teleferico" | "pumakatari" | "micro" | "minibus" | "trufi";
 /** Minutos del día en que pasa el primer y el último vehículo. `null`: ese día no hay. */
 export type Franja = [abre: number, cierra: number] | null;
 
-/** Lunes a viernes, sábado, domingo o feriado. */
-export type Horario = [habil: Franja, sabado: Franja, domingo: Franja];
+export type Horario = [habil: Franja, sabado: Franja, domingo: Franja, feriado: Franja];
+
+/** Cuándo se sale. `dia` dice cuál de las franjas del horario vale: 0 es día hábil y 3, feriado. */
+export interface Momento {
+  minutos: number;
+  dia: 0 | 1 | 2 | 3;
+}
 
 export interface Tarifa {
   id: string;
@@ -147,7 +152,7 @@ export interface Consulta {
   desde: Punto;
   hasta: Punto;
   /** Si falta, no se mira el horario. */
-  momento?: { minutos: number; dia: 0 | 1 | 2 };
+  momento?: Momento;
   bloqueos?: Bloqueo[];
   /** Si falta, se usan todos. */
   modos?: Modo[];

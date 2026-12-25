@@ -131,7 +131,7 @@ export function armarCiudadGrande(semilla = 1): Ciudad {
     recorridos.push({
       id: `r${recorridos.length}`, linea: `${modo}-${linea}`, modo, nombre: `${modo} ${linea}`,
       desde: "", hasta: "", por: [], color: "#888888", tarifa, cada: Math.round(cada * (0.6 + azar())),
-      horario: [[300, 1380], [300, 1380], [360, 1320]],
+      horario: [[300, 1380], [300, 1380], [360, 1320], [360, 1320]],
       paradas: Int32Array.from(paradas), llegada: Int32Array.from(llegada),
       trazo: Int32Array.from(nudos.flatMap((n) => [calles.x[n], calles.y[n]])),
       enTrazo: Int32Array.from(enTrazo),

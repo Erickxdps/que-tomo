@@ -5,7 +5,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { planear } from "../src/planear.ts";
-import type { Ciudad, Consulta, Punto, Tarifa, TramoAPie, TramoEnVehiculo, Viaje } from "../src/tipos.ts";
+import type { Ciudad, Consulta, Momento, Punto, Tarifa, TramoAPie, TramoEnVehiculo, Viaje } from "../src/tipos.ts";
 import { armar, TODO_EL_DIA, type Descripcion, type Linea } from "./ciudad_chica.ts";
 import { verificarViaje } from "./verificar.ts";
 
@@ -201,9 +201,9 @@ test("el bloqueo se mira en el dibujo del recorrido, no en la recta entre parada
 
 test("horario: antes de abrir se espera hasta una hora, y después de cerrar ya no hay", () => {
   const ciudad = calleRecta([0, null, 9000], [
-    linea([0, 1], { horario: [[360, 1320], [420, 1500], null] }),
+    linea([0, 1], { horario: [[360, 1320], [420, 1500], null, [420, 1260]] }),
   ]);
-  const alas = (minutos: number, dia: 0 | 1 | 2 = 0) =>
+  const alas = (minutos: number, dia: Momento["dia"] = 0) =>
     viajes(ciudad, { desde: en(0), hasta: en(9000), momento: { minutos, dia } }).map((v) => vehiculos(v)[0].espera);
   assert.deepEqual(alas(600), [300], "la mitad de lo que tarda en pasar uno");
   assert.deepEqual(alas(350), [600 + 300], "faltan 10 minutos para que abra");
@@ -212,12 +212,13 @@ test("horario: antes de abrir se espera hasta una hora, y después de cerrar ya 
   assert.deepEqual(alas(1320), [300]);
   assert.deepEqual(alas(1321), []);
   assert.deepEqual(alas(600, 2), [], "domingo no hay");
+  assert.deepEqual([alas(1260, 3), alas(1261, 3)], [[300], []], "en feriado cierra antes");
   assert.deepEqual(alas(30, 1), [300], "a la 0:30 todavía vale la franja que cierra a la 1:00");
   assert.deepEqual(alas(61, 1), []);
 });
 
 test("si cierra mientras se llega a la parada, no se puede subir", () => {
-  const ciudad = calleRecta([0, 1000, null, 9000], [linea([1, 2], { horario: [[300, 720], null, null] })]);
+  const ciudad = calleRecta([0, 1000, null, 9000], [linea([1, 2], { horario: [[300, 720], null, null, null] })]);
   const quedan = (minutos: number) =>
     viajes(ciudad, { desde: en(0), hasta: en(9000), momento: { minutos, dia: 0 } }).length;
   // Son 715 segundos hasta la parada: saliendo a las 11:48 se llega justo; a las 11:49, no.
@@ -243,7 +244,7 @@ test("con dos líneas que sirven se espera menos", () => {
   assert.deepEqual([enZonas.tambien, enZonas.espera], sola, "misma tarifa, pero se baja en otra zona");
   assert.deepEqual(con({ modo: "trufi" }, { modos: ["micro"] }), sola, "no se pidió ese modo");
   assert.deepEqual(con({ medios: [[{ x: 4000, y: 2000 }]] }, { bloqueos: [{ x: 4000, y: 2000, radio: 9 }] }), sola);
-  assert.deepEqual(con({ horario: [[0, 599], null, null] }, { momento: { minutos: 600, dia: 0 } }), sola);
+  assert.deepEqual(con({ horario: [[0, 599], null, null, null] }, { momento: { minutos: 600, dia: 0 } }), sola);
 });
 
 test("una ciudad mal armada se rechaza diciendo qué tiene", () => {

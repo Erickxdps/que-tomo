@@ -9,7 +9,7 @@ import { CLASE } from "./clases.ts";
 import { segundosAPie } from "./paso.ts";
 import type { Calles, Ciudad, Horario, Lugar, Marco, Modo, Recorrido, Relieve, Tarifa } from "./tipos.ts";
 
-export const FORMATO = 1;
+export const FORMATO = 2;
 
 /** La licencia de OpenStreetMap pide que el archivo diga de dónde salió y en qué condiciones se puede usar. */
 const LICENCIA =

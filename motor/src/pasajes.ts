@@ -5,7 +5,7 @@
  * mismo sistema. En el minibús depende de dónde se sube y dónde se baja: pasar la curva de Holguín es
  * otro precio. Para lo segundo la ciudad se parte en unas pocas zonas y cada tarifa tiene su tabla.
  */
-import type { Ciudad } from "./tipos.ts";
+import type { Ciudad, Recorrido, Tarifa } from "./tipos.ts";
 
 export interface Pasajes {
   tarifaDeRecorrido: Int32Array;
@@ -21,6 +21,13 @@ export interface Pasajes {
   precio: Int32Array;
   /** Lo menos que se puede pagar subiendo en cada pasada, contando el transbordo. */
   minimo: Int32Array;
+}
+
+/** Los pasajes que se pueden pagar en un recorrido según dónde se sube y se baja, del más barato al más caro. */
+export function preciosDe({ zona }: Pick<Recorrido, "zona">, { centavos, zonas }: Tarifa): number[] {
+  if (!zonas) return [centavos];
+  const precios = [...zona].flatMap((sube, i) => [...zona.subarray(i + 1)].map((baja) => zonas[sube][baja]));
+  return [...new Set(precios)].sort((a, b) => a - b);
 }
 
 /** Las zonas que quedan por delante se anotan en los bits de un entero. */

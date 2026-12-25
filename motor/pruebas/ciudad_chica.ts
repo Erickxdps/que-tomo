@@ -32,7 +32,7 @@ export interface Descripcion {
   lineas: Linea[];
 }
 
-export const TODO_EL_DIA: Horario = [[0, 1440], [0, 1440], [0, 1440]];
+export const TODO_EL_DIA: Horario = [[0, 1440], [0, 1440], [0, 1440], [0, 1440]];
 
 export function armar({ nudos, cuadras, tarifas, lineas }: Descripcion): Ciudad {
   const nombres = ["", ...new Set(cuadras.map((c) => c.nombre ?? "").filter((n) => n !== ""))];
@@ -226,7 +226,7 @@ export function ciudadAlAzar(semilla: number): Ciudad {
         return Math.round(metros / azar.entero(3, 9)) + azar.entero(0, 20);
       }),
       cada: azar.uno([12, 60, 121, 300, 601]),
-      horario: [franja(), franja(), franja()],
+      horario: [franja(), franja(), franja(), franja()],
       por: azar.pasa(0.5) ? ["Ceja", "Pérez Velasco"] : [],
       zonas: paradas.map((n) => (conZonas.has(tarifa) ? zonaDeNudo[n] : 0)),
       medios: paradas.slice(1).map(() =>
@@ -262,7 +262,7 @@ export function consultaAlAzar(azar: Azar, ciudad: Ciudad, variante: Variante): 
   const pares = Array.from({ length: 3 }, () => ({ desde: punto(), hasta: punto() }));
   const lejos = ({ desde, hasta }: Consulta) => Math.hypot(desde.x - hasta.x, desde.y - hasta.y);
   const consulta: Consulta = pares.reduce((p, q) => (lejos(q) > lejos(p) ? q : p));
-  if (variante.conHorario) consulta.momento = { minutos: azar.uno([azar.entero(280, 560), azar.entero(0, 1439)]), dia: azar.uno([0, 1, 2]) };
+  if (variante.conHorario) consulta.momento = { minutos: azar.uno([azar.entero(280, 560), azar.entero(0, 1439)]), dia: azar.uno([0, 1, 2, 3]) };
   if (variante.conBloqueos) {
     consulta.bloqueos = Array.from({ length: azar.entero(1, 3) }, (): Bloqueo => ({ ...punto(), radio: azar.entero(20, 150) }));
   }

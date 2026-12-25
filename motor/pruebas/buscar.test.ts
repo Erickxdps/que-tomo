@@ -96,7 +96,7 @@ test("el casi cruce se encuentra para cualquier lado, y va después de los cruce
 });
 
 test("la «e» une solo antes de «i»: en otro lado es una calle", () => {
-  assert.deepEqual(lugares("Arce e Illimani"), [["Av. Aniceto Arce y Illimani", 0, 1000]]);
+  assert.deepEqual(lugares("Arce e Illimani"), [["Av. Aniceto Arce e Illimani", 0, 1000]]);
   assert.deepEqual(lugares("Calle E y 3"), [["E y Calle 3", 9100, 300]]);
 });
 
