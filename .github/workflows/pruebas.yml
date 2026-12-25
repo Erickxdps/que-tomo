@@ -1,0 +1,49 @@
+name: Pruebas
+on:
+  push: { branches: [main] }
+  pull_request:
+
+permissions: { contents: read }
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      base:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: quetomo, POSTGRES_DB: quetomo, POSTGRES_PASSWORD: solo-pruebas }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U quetomo" --health-interval 5s --health-retries 12
+    env:
+      BASE_DE_PRUEBAS: postgresql://quetomo:solo-pruebas@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: "24", cache: npm }
+      - run: npm ci
+      - run: npm run tipos
+      - run: npm run revisar
+      - run: npm run prueba
+
+  imagen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: "24", cache: npm }
+      - run: npm ci
+      - run: npm run armar -w web
+      - run: |
+          printf 'CLAVE_CELULARES=%s\nCLAVE_BASE=%s\n' "$(openssl rand -hex 32)" "$(openssl rand -hex 16)" > .env
+          docker compose up --build --detach --wait
+      - name: Responde la pagina, un viaje y un aviso de bloqueo
+        run: |
+          curl -fsS http://localhost:3000/api/salud
+          curl -fsS http://localhost:3000/ | grep -q 'ciudad.json'
+          curl -fsS 'http://localhost:3000/api/viajes?desde=-16.5250,-68.1500&hasta=-16.5385,-68.0660&dia=habil&hora=08:00' | jq -e '.viajes | length >= 3'
+          curl -fsS -X POST http://localhost:3000/api/bloqueos -H 'content-type: application/json' \
+            -H "x-celular: $(openssl rand -hex 16)" -d '{"tipo":"marcha","lat":-16.4990,"lon":-68.1330}' | jq -e '.estado == "sin-confirmar"'
+      - if: failure()
+        run: docker compose logs --tail 80
