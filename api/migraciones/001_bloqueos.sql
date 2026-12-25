@@ -44,7 +44,10 @@ select
   v.en_contra,
   v.vence,
   case
-    when v.en_contra >= v.a_favor then 'levantado'
+    -- Quien lo avisó se arrepintió y nadie más lo vio.
+    when v.a_favor = 0 then 'levantado'
+    -- Tres como mínimo: de una misma red cuentan dos celulares (ver src/votantes.ts), así que una sola no alcanza.
+    when v.en_contra >= greatest(v.a_favor, 3) then 'levantado'
     when v.vence <= now() then 'levantado'
     when v.a_favor >= 2 then 'confirmado'
     else 'sin-confirmar'

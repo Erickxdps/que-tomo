@@ -20,7 +20,7 @@ export function Exacto<T extends TProperties>(propiedades: T) {
 const Lat = Type.Number({ minimum: -90, maximum: 90, description: "grados de latitud, entre -90 y 90" });
 const Lon = Type.Number({ minimum: -180, maximum: 180, description: "grados de longitud, entre -180 y 180" });
 
-const Color = Type.String({ description: "Color de la línea, como #rrggbb" });
+const Color = Type.String({ description: "Color de la línea, como #rrggbb. Vacío si no tiene uno propio" });
 const Trazo = Type.Array(Type.Array(Type.Number()), {
   description: "El dibujo: una lista de [lat, lon]",
 });
@@ -63,6 +63,16 @@ export const Bloqueo = Type.Object(
   },
   { description: "Un bloqueo" },
 );
+
+/** El flujo no es JSON: son líneas de texto que no terminan. */
+export const FlujoDeBloqueos = {
+  description: "Los avisos, a medida que llegan",
+  content: {
+    "text/event-stream": {
+      schema: Type.String({ description: "Eventos `foto`, `cambio` y `fuera`, con JSON en `data`" }),
+    },
+  },
+};
 
 export const ListaDeBloqueos = Type.Object(
   { bloqueos: Type.Array(Bloqueo) },
@@ -163,7 +173,7 @@ export const Viaje = Type.Object({
 export const ViajesSalida = Type.Object(
   {
     viajes: Type.Array(Viaje),
-    bloqueos: Type.Array(Bloqueo, { description: "Los bloqueos confirmados que se esquivaron" }),
+    bloqueos: Type.Array(Bloqueo, { description: "Los bloqueos confirmados de toda la ciudad: ningún viaje pasa por ellos" }),
   },
   { description: "Viajes, del más rápido al más lento. Vacío si no se puede llegar" },
 );

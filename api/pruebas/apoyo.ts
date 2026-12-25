@@ -191,19 +191,26 @@ export function celularNuevo(): string {
   return randomBytes(16).toString("hex");
 }
 
-export function avisar(app: App, x: number, y: number, celular = celularNuevo(), tipo = "bloqueo") {
+/** Cada celular sale a internet por su propia red, salvo que la prueba diga otra cosa. */
+const ipDe = (celular: string) => `10.${[0, 2, 4].map((i) => parseInt(celular.slice(i, i + 2), 16)).join(".")}`;
+
+export function avisar(
+  app: App, x: number, y: number, celular = celularNuevo(), { tipo = "bloqueo", ip = ipDe(celular) } = {},
+) {
   return app.inject({
     method: "POST",
     url: "/api/bloqueos",
+    remoteAddress: ip,
     headers: { "x-celular": celular },
     payload: { tipo, ...en(x, y) },
   });
 }
 
-export function votar(app: App, id: number, sigue: boolean, celular = celularNuevo()) {
+export function votar(app: App, id: number, sigue: boolean, celular = celularNuevo(), ip = ipDe(celular)) {
   return app.inject({
     method: "POST",
     url: `/api/bloqueos/${id}/votos`,
+    remoteAddress: ip,
     headers: { "x-celular": celular },
     payload: { sigue },
   });

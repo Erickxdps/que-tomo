@@ -69,7 +69,7 @@ describe("las maneras de llegar", () => {
 
 describe("los bloqueos", () => {
   const propio = { x: 11500, y: 16100, radio: 90, nombre: "Av. Naciones Unidas" };
-  const avisado = { id: 4, tipo: "marcha", lat: -16.5, lon: -68.13, radio: 80, estado: "sin-confirmar", aFavor: 1, enContra: 0, mio: false };
+  const avisado = { id: 4, tipo: "marcha", lat: -16.5, lon: -68.13, radio: 80, estado: "sin-confirmar", aFavor: 1, enContra: 0 };
   const con = (datos: object) =>
     escribir("bloqueos/Bloqueos.tsx", "Bloqueos", { ciudad, propios: [], avisados: [], compartir: null, cortadas: 0, alQuitar: () => {}, ...datos });
 
@@ -91,11 +91,17 @@ describe("los bloqueos", () => {
 
   it("dicen si ya cambian los viajes o si falta que alguien confirme", async () => {
     const dice = async (cambios: object, cortadas = 0) => textoDe(await con({ avisados: [{ ...avisado, ...cambios }], compartir: {}, cortadas }));
-    assert.match(await dice({}), /Mientras nadie más lo confirme, no cambia los viajes/);
-    const mio = await dice({ mio: true }, 2);
-    assert.match(mio, /2 líneas no pasan.*Lo avisaste tú/);
+    assert.match(await dice({}), /los viajes no cambian.*Falta que alguien más lo confirme/);
+    const mio = await dice({ tuVoto: true }, 2);
+    assert.match(mio, /2 líneas no pasan.*Lo avisaste tú.*Ya pasó/);
     assert.doesNotMatch(mio, /Sigue ahí/, "ya lo dijo");
-    assert.match(await dice({ estado: "confirmado", aFavor: 3 }), /Ninguna de las líneas.*Lo confirman 3 personas/);
+    const confirmado = { estado: "confirmado", aFavor: 3 };
+    assert.match(await dice(confirmado), /Ninguna de las líneas.*Lo confirman 3 personas\.\s*Sigue ahí/);
+    assert.match(await dice({ ...confirmado, enContra: 1 }), /3 personas\. 1 persona dice que ya pasó/);
+    // A quien pasó por ahí y vio que ya no está no se le esquiva, aunque los demás todavía no lo digan.
+    const yaNo = await dice({ ...confirmado, tuVoto: false });
+    assert.match(yaNo, /los viajes no cambian.*Dijiste que ya pasó.*Sigue ahí/);
+    assert.doesNotMatch(yaNo, /Sigue ahí.*Ya pasó/, "ya lo dijo");
   });
 });
 

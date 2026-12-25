@@ -16,7 +16,8 @@ interface EsquemaDeRuta {
   params?: Esquema;
   headers?: Esquema;
   body?: Esquema;
-  response?: Record<string, Esquema>;
+  /** Con `content` la respuesta no es JSON. */
+  response?: Record<string, Esquema & { content?: Record<string, unknown> }>;
 }
 
 type Operacion = Record<string, unknown>;
@@ -54,7 +55,7 @@ function describir(esquema: EsquemaDeRuta): Operacion {
     responses: Object.fromEntries(
       Object.entries(response).map(([estado, salida]) => [
         estado.toUpperCase(),
-        { description: salida.description ?? "", content: { "application/json": { schema: salida } } },
+        { description: salida.description ?? "", content: salida.content ?? { "application/json": { schema: salida } } },
       ]),
     ),
   };

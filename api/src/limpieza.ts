@@ -1,6 +1,6 @@
 /**
- * Lo que se borra solo a los 30 días. Los resúmenes de celulares no se guardan para siempre: juntos
- * dirían por dónde anda cada uno, aunque no digan quién es.
+ * Lo que se borra solo, 30 días después de que un bloqueo termina. Los resúmenes de celulares no se guardan para
+ * siempre: juntos dirían por dónde anda cada uno, aunque no digan quién es.
  *
  * No lleva candado aunque varios servidores limpien a la vez: si dos llegan a la misma fila, PostgreSQL
  * hace esperar a la segunda y ella la salta porque ya está hecho. Y nadie puede estar votando lo que se

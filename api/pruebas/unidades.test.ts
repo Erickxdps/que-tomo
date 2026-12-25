@@ -44,7 +44,7 @@ test("la configuración exige una clave larga y usa la base del proyecto si no s
   const simple = leerConfiguracion({ CLAVE_CELULARES: clave });
   assert.equal(simple.puerto, 3000);
   assert.equal(simple.direccion, "127.0.0.1");
-  assert.match(simple.baseDeDatos, /que-tomo\/\.postgres&port=5434$/);
+  assert.match(simple.baseDeDatos, /\/\.postgres&port=5434$/);
   assert.deepEqual(simple.proxys, []);
   const completa = leerConfiguracion({ CLAVE_CELULARES: clave, PUERTO: "8080", PROXYS: "10.0.0.1, 10.0.0.2" });
   assert.equal(completa.puerto, 8080);

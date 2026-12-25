@@ -3,8 +3,8 @@ import { Avisos, numeroDeCelular, type BloqueoAvisado, type TipoDeBloqueo } from
 
 /** Un bloqueo que avisó la gente. */
 export interface BloqueoDeTodos extends BloqueoAvisado {
-  /** Esta persona lo avisó o lo confirmó: para ella es seguro, aunque todavía no lo haya visto nadie más. */
-  mio: boolean;
+  /** Si esta persona dijo que sigue ahí o que ya pasó. Para ella vale más que lo que digan los demás. */
+  tuVoto?: boolean | undefined;
 }
 
 export interface Compartir {
@@ -16,17 +16,20 @@ export interface Compartir {
 export function usarAvisos(): { avisados: BloqueoDeTodos[]; compartir: Compartir | null } {
   const avisos = useMemo(() => (__API__ ? new Avisos(__API__, numeroDeCelular()) : null), []);
   const [lista, setLista] = useState<BloqueoAvisado[]>([]);
-  const [mios, setMios] = useState<ReadonlySet<number>>(new Set());
+  const [votos, setVotos] = useState<ReadonlyMap<number, boolean>>(new Map());
   useEffect(() => avisos?.oir(setLista), [avisos]);
 
-  const avisados = useMemo(() => lista.map((b) => ({ ...b, mio: mios.has(b.id) })), [lista, mios]);
+  const avisados = useMemo(() => lista.map((b) => ({ ...b, tuVoto: votos.get(b.id) })), [lista, votos]);
   const compartir = useMemo((): Compartir | null => {
     if (!avisos) return null;
-    const anotar = (id: number, sigue: boolean) =>
-      setMios((antes) => new Set(sigue ? [...antes, id] : [...antes].filter((otro) => otro !== id)));
+    const anotar = (id: number, sigue: boolean) => setVotos((antes) => new Map(antes).set(id, sigue));
     return {
       avisar: async (tipo, donde) => anotar((await avisos.avisar(tipo, donde)).id, true),
-      votar: async (id, sigue) => anotar((await avisos.votar(id, sigue)).id, sigue),
+      votar: async (id, sigue) => {
+        // Antes de mandarlo: aunque no haya señal, sus viajes ya hacen caso a lo que vio.
+        anotar(id, sigue);
+        await avisos.votar(id, sigue);
+      },
     };
   }, [avisos]);
   return { avisados, compartir };

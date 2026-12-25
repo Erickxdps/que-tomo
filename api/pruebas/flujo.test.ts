@@ -60,9 +60,30 @@ describe("avisos al instante", { skip: saltar }, () => {
     assert.equal(cambio.estado, "confirmado");
     assert.equal(cambio.radio, 80);
 
-    await votar(uno, id, false);
-    await votar(uno, id, false);
+    for (let vez = 0; vez < 3; vez++) await votar(uno, id, false);
     assert.deepEqual(await oyente.evento("fuera"), { id });
+  });
+
+  test("cuando se levanta, olvida desde qué redes se votó", async () => {
+    const app = await levantar({ limites: { votantesPorIp: 1 } });
+    const oyente = await Oyente.conectar(app);
+    const { id } = (await avisar(app, 1000, 1000, undefined, { ip: "10.0.0.1" })).json();
+    const vecino = () => votar(app, id, true, undefined, "10.0.0.1");
+    assert.equal((await vecino()).statusCode, 429);
+    await bd.query("update votos set sigue = false");
+    await oyente.evento("fuera");
+    // Por la API uno levantado no revive: se lo revive desde la base para ver qué recuerda el servidor.
+    await bd.query("update votos set sigue = true");
+    assert.equal((await vecino()).statusCode, 200);
+  });
+
+  test("late más seguido de lo que se corta una conexión quieta", async (t) => {
+    t.mock.timers.enable({ apis: ["setInterval"] });
+    const app = await levantar();
+    const oyente = await Oyente.conectar(app);
+    await oyente.evento("foto");
+    t.mock.timers.tick(app.server.timeout / 2);
+    await oyente.hasta(() => oyente.crudo.includes(": latido"), "latido");
   });
 
   test("avisa cuando un bloqueo vence, aunque nadie pida nada", async () => {

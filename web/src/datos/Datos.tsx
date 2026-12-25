@@ -110,7 +110,7 @@ export function Datos({ ciudad }: { ciudad: Ciudad }) {
         {__API__ !== "" && (
           <p>
             Al avisar un bloqueo se mandan el lugar, qué es y un número al azar que inventó este navegador, para que cada aparato
-            cuente una sola vez. No se guarda quién eres, y a los 30 días se borra.
+            cuente una sola vez. No se guarda quién eres, y todo se borra 30 días después de que el bloqueo termina.
           </p>
         )}
       </section>

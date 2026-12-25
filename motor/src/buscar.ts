@@ -100,7 +100,7 @@ export function crearBuscador(ciudad: Ciudad): Buscador {
 
   /** De a uno, para no armar los miles que no van a salir. */
   function* cruces(texto: string): Generator<Candidato> {
-    const lados = texto.split(SEPARA_CALLES).filter((l) => l.trim());
+    const lados = texto.split(SEPARA_CALLES).filter((l) => l.trim()).slice(0, 2);
     if (lados.length < 2) return;
     const [unas, otras] = lados.map((lado) => new Set(calleQueDice(lado)));
     if (unas.size === 0 || otras.size === 0) return;

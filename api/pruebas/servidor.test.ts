@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
+import { once } from "node:events";
 import { writeFile } from "node:fs/promises";
+import { connect } from "node:net";
+import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { after, before, describe, test } from "node:test";
+import { setTimeout } from "node:timers/promises";
 import { gunzipSync } from "node:zlib";
 import type { InjectOptions } from "fastify";
 import { abrirBase, migrar } from "../src/base.ts";
@@ -35,7 +39,7 @@ describe("la API", { skip: saltar }, () => {
       // Miércoles 23 de diciembre de 2026, 08:15 en La Paz.
       ahora: () => new Date("2026-12-23T12:15:00Z"),
       registro: { nivel: "info", destino: { write: (linea) => (registros += linea) } },
-      limites: { pedidosPorMinuto: 10_000, viajesPorMinuto: 10_000, busquedasPorMinuto: 10_000, avisosPorHoraPorIp: 10_000 },
+      limites: { pedidosPorMinuto: 10_000, viajesPorMinuto: 10_000, busquedasPorMinuto: 10_000 },
     });
   });
   after(async () => {
@@ -239,18 +243,29 @@ describe("la API", { skip: saltar }, () => {
       assert.equal((await pedir("10.0.0.2")).statusCode, 200, "a otro no le afecta");
     });
 
-    test("también cuentan los avisos, los votos y las direcciones que no existen", async () => {
-      const corta = await levantar({ limites: { avisosPorHoraPorIp: 1, escriturasPorMinuto: 1, pedidosPorMinuto: 2 } });
-      const aviso = await avisar(corta, 18_000, 3_000);
-      assert.equal(aviso.statusCode, 201);
-      const otroCelular = await avisar(corta, 16_000, 3_000);
-      assert.equal(otroCelular.statusCode, 429);
-      assert.match(otroCelular.json().error.mensaje, /Espera 60 minutos/);
-      assert.equal((await votar(corta, aviso.json().id, true)).statusCode, 200);
-      assert.equal((await votar(corta, aviso.json().id, true)).statusCode, 429);
+    test("también cuentan los votos y las direcciones que no existen", async () => {
+      const corta = await levantar({ limites: { votosPorMinuto: 1, pedidosPorMinuto: 2 } });
+      const { id } = (await avisar(corta, 18_000, 3_000)).json();
+      const celular = celularNuevo();
+      assert.equal((await votar(corta, id, true, celular)).statusCode, 200);
+      assert.equal((await votar(corta, id, true, celular)).statusCode, 429);
       const estados = [];
       for (let vez = 0; vez < 3; vez++) estados.push((await corta.inject("/no-hay")).statusCode);
       assert.deepEqual(estados, [404, 404, 429]);
+    });
+
+    test("los avisos se cuentan por hora, y uno mal hecho no gasta los de los demás", async () => {
+      const corta = await levantar({ limites: { avisosPorHoraPorIp: 1, pedidosPorMinuto: 5 } });
+      const ip = "10.0.0.1";
+      const alLago = () => avisar(corta, -50, 3_000, celularNuevo(), { ip });
+      const alQueSea = () => avisar(corta, 16_000, 3_000, celularNuevo(), { tipo: "fiesta", ip });
+      assert.deepEqual([(await alLago()).statusCode, (await alQueSea()).statusCode], [400, 400]);
+      assert.equal((await avisar(corta, 16_000, 3_000, celularNuevo(), { ip })).statusCode, 201);
+      const segundo = await avisar(corta, 14_000, 3_000, celularNuevo(), { ip });
+      assert.equal(segundo.statusCode, 429);
+      assert.match(segundo.json().error.mensaje, /Espera 60 minutos/);
+      assert.ok(Number(segundo.headers["retry-after"]) > 3_500);
+      assert.deepEqual([(await alLago()).statusCode, (await alLago()).statusCode], [400, 429], "el límite general también cuenta");
     });
 
     test("x-forwarded-for solo vale si viene de un proxy de confianza", async () => {
@@ -332,6 +347,25 @@ describe("la API", { skip: saltar }, () => {
     assert.deepEqual(post.parameters.map((uno: { name: string; in: string }) => [uno.name, uno.in]), [["id", "path"], ["x-celular", "header"]]);
     assert.ok(post.requestBody.content["application/json"].schema.properties.sigue);
     assert.deepEqual(Object.keys(post.responses), ["200", "4XX", "5XX"]);
+    const flujo = documento.paths["/api/bloqueos/flujo"].get;
+    assert.deepEqual(Object.keys(flujo.responses["200"].content), ["text/event-stream"]);
+  });
+
+  test("un celular que se queda sin señal a mitad de un aviso no es una falla del servidor", async () => {
+    let anotado = "";
+    const una = await levantar({ registro: { nivel: "info", destino: { write: (linea) => (anotado += linea) } } });
+    await una.listen({ port: 0, host: "127.0.0.1" });
+    const celular = connect((una.server.address() as AddressInfo).port, "127.0.0.1");
+    celular.write(
+      `POST /api/bloqueos HTTP/1.1\r\nhost: prueba\r\nx-celular: ${celularNuevo()}\r\n` +
+        'content-type: application/json\r\ncontent-length: 80\r\n\r\n{"tipo":',
+    );
+    const [pedido] = await once(una.server, "request");
+    celular.destroy();
+    // `once` no sirve: antes del cierre viene el error que se quiere ver llegar.
+    await new Promise((listo) => pedido.on("close", listo));
+    await setTimeout(50);
+    assert.doesNotMatch(anotado, /el pedido falló/);
   });
 
   test("los registros no dicen de dónde a dónde va nadie, ni quién es", async () => {

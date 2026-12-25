@@ -28,10 +28,6 @@ export class Flujo {
     this.#limites = limites;
   }
 
-  get cuantas(): number {
-    return this.#abiertas.size;
-  }
-
   /** Falla si ya hay demasiadas conexiones. Se llama antes de empezar a responder. */
   revisarCupo(ip: string): void {
     if (this.#cerrado || this.#abiertas.size >= this.#limites.total) {

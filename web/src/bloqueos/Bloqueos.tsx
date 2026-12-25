@@ -41,7 +41,7 @@ export function Bloqueos({ ciudad, propios, avisados, compartir, cortadas, alQui
       <h2 id="bloqueos">Bloqueos</h2>
       <p>
         {seguros === 0
-          ? "Mientras nadie más lo confirme, no cambia los viajes."
+          ? "Por ahora los viajes no cambian."
           : cortadas === 0
             ? "Ninguna de las líneas que conozco pasa por ahí."
             : `${cuantos(cortadas, "línea no pasa", "líneas no pasan")} por ahí. Los viajes de abajo ya buscan otro camino.`}
@@ -68,14 +68,16 @@ export function Bloqueos({ ciudad, propios, avisados, compartir, cortadas, alQui
             </h3>
             <p className="nota">{quienLoDice(b)}</p>
             <div className="controles">
-              {!b.mio && (
+              {b.tuVoto !== true && (
                 <button type="button" onClick={() => void mandar(compartir!.votar(b.id, true), "Gracias por confirmar.")}>
                   Sigue ahí
                 </button>
               )}
-              <button type="button" onClick={() => void mandar(compartir!.votar(b.id, false), "Gracias por avisar que ya pasó.")}>
-                Ya pasó
-              </button>
+              {b.tuVoto !== false && (
+                <button type="button" onClick={() => void mandar(compartir!.votar(b.id, false), "Gracias por avisar que ya pasó.")}>
+                  Ya pasó
+                </button>
+              )}
             </div>
           </li>
         ))}
@@ -85,12 +87,16 @@ export function Bloqueos({ ciudad, propios, avisados, compartir, cortadas, alQui
   );
 }
 
-/** Un bloqueo cambia los viajes si lo confirmó alguien más o si lo vio la misma persona. */
-export const esSeguro = ({ estado, mio }: BloqueoDeTodos): boolean => estado === "confirmado" || mio;
+/** Si cambia los viajes de esta persona: manda lo que ella vio y, si no dijo nada, que lo hayan confirmado. */
+export const esSeguro = ({ estado, tuVoto }: BloqueoDeTodos): boolean => tuVoto ?? estado === "confirmado";
 
-function quienLoDice({ estado, aFavor, mio }: BloqueoDeTodos): string {
-  if (estado === "confirmado") return `Lo confirman ${cuantos(aFavor, "persona", "personas")}.`;
-  return mio ? "Lo avisaste tú. Falta que otra persona lo confirme." : "Lo avisó una persona. Falta que alguien más lo confirme.";
+function quienLoDice({ estado, aFavor, enContra, tuVoto }: BloqueoDeTodos): string {
+  if (tuVoto === false) return "Dijiste que ya pasó: tus viajes no lo esquivan. Se quita para todos cuando lo digan al menos tres personas.";
+  const loVieron =
+    estado === "confirmado" ? `Lo confirman ${cuantos(aFavor, "persona", "personas")}.`
+    : tuVoto ? "Lo avisaste tú. Falta que otra persona lo confirme."
+    : "Lo avisó una persona. Falta que alguien más lo confirme.";
+  return enContra > 0 ? `${loVieron} ${cuantos(enContra, "persona dice", "personas dicen")} que ya pasó.` : loVieron;
 }
 
 function Avisar({ alAvisar }: { alAvisar(tipo: TipoDeBloqueo): void }) {

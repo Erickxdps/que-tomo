@@ -91,6 +91,14 @@ describe("los bloqueos que avisa la gente", () => {
     await assert.rejects(avisos.avisar("marcha", { lat: 1, lon: 2 }), /no respondió bien/);
   });
 
+  it("sin señal lo dice con palabras, y no espera para siempre", async () => {
+    const { avisos } = preparar();
+    const pedido = mock.method(globalThis, "fetch", async () => Promise.reject(new TypeError("Failed to fetch")));
+    await assert.rejects(avisos.votar(5, true), /Revisa tu señal/);
+    const [, opciones] = pedido.mock.calls[0].arguments as unknown as [string, RequestInit];
+    assert.ok(opciones.signal instanceof AbortSignal);
+  });
+
   it("quien avisa lo ve al momento, sin esperar a la otra conexión", async () => {
     const { avisos, responder, ids } = preparar();
     responder(bloqueo(9), 201);

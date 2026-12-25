@@ -34,6 +34,8 @@ export interface Conexion {
 const CERRADA = 2;
 /** Si el servidor rechaza la conexión, el navegador no insiste. Se insiste aquí, sin apuro. */
 const REINTENTO = 20_000;
+/** Más que esto sin respuesta ya es falta de señal. */
+const ESPERA_MAXIMA = 15_000;
 
 export class Avisos {
   readonly #base: string;
@@ -89,6 +91,9 @@ export class Avisos {
       method: "POST",
       headers: { "content-type": "application/json", "x-celular": this.#celular },
       body: JSON.stringify(cuerpo),
+      signal: AbortSignal.timeout(ESPERA_MAXIMA),
+    }).catch(() => {
+      throw new Error("No se pudo mandar. Revisa tu señal y prueba de nuevo.");
     });
     if (respuesta.ok) {
       // No se espera a que vuelva por la otra conexión: quien avisa tiene que verlo al momento.

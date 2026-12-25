@@ -3,6 +3,7 @@ import type { Pool, PoolClient } from "pg";
 import { conEspera, enTransaccion } from "./base.ts";
 import { ErrorDeApi } from "./errores.ts";
 import type { Marco } from "./motor.ts";
+import type { VotantesPorRed } from "./votantes.ts";
 
 export const TIPOS_DE_BLOQUEO = ["bloqueo", "marcha", "obras", "accidente", "derrumbe", "feria"] as const;
 export type TipoDeBloqueo = (typeof TIPOS_DE_BLOQUEO)[number];
@@ -33,9 +34,15 @@ export interface BloqueoAvisado {
   vence: string;
 }
 
-export interface LimitesPorCelular {
-  avisosPorHora: number;
-  votosPorHora: number;
+/** Lo que se revisa antes de aceptar un aviso o un voto. */
+export interface Cuidados {
+  limites: { avisosPorHora: number; votosPorHora: number };
+  votantes: VotantesPorRed;
+}
+
+interface Votante {
+  celular: Buffer;
+  ip: string;
 }
 
 interface Fila {
@@ -91,19 +98,18 @@ function deAUno<T>(bd: Pool, trabajo: (cliente: PoolClient) => Promise<T>): Prom
   });
 }
 
-export interface Aviso {
+export interface Aviso extends Votante {
   tipo: TipoDeBloqueo;
   lat: number;
   lon: number;
-  celular: Buffer;
 }
 
 /** Avisa un bloqueo. Si ya hay uno vigente cerca, cuenta como un voto a favor de ese. */
 export function avisarBloqueo(
   bd: Pool,
   marco: Marco,
-  limites: LimitesPorCelular,
-  { tipo, lat, lon, celular }: Aviso,
+  cuidados: Cuidados,
+  { tipo, lat, lon, celular, ip }: Aviso,
 ): Promise<{ nuevo: boolean; bloqueo: BloqueoAvisado }> {
   return deAUno(bd, async (cliente) => {
     const cercano = await cliente.query<{ id: number }>(
@@ -120,45 +126,46 @@ export function avisarBloqueo(
     let id = cercano.rows[0]?.id;
     const nuevo = id === undefined;
     if (id === undefined) {
-      await revisarAvisos(cliente, celular, limites.avisosPorHora);
+      await revisarAvisos(cliente, celular, cuidados.limites.avisosPorHora);
       const creado = await cliente.query<{ id: number }>(
         "insert into bloqueos (tipo, lat, lon, celular) values ($1, $2, $3, $4) returning id",
         [tipo, lat, lon, celular],
       );
       id = creado.rows[0]!.id;
     }
-    return { nuevo, bloqueo: await guardarVoto(cliente, limites, id, celular, true) };
+    return { nuevo, bloqueo: await guardarVoto(cliente, cuidados, { id, sigue: true, celular, ip }) };
   });
 }
 
-/** Vota por un bloqueo vigente: `sigue` es «sigue ahí»; lo contrario, «ya pasó». */
-export function votarBloqueo(
-  bd: Pool,
-  limites: LimitesPorCelular,
-  { id, sigue, celular }: { id: number; sigue: boolean; celular: Buffer },
-): Promise<BloqueoAvisado> {
+/** `sigue` es «sigue ahí»; lo contrario, «ya pasó». */
+export interface Voto extends Votante {
+  id: number;
+  sigue: boolean;
+}
+
+/** Vota por un bloqueo vigente. */
+export function votarBloqueo(bd: Pool, cuidados: Cuidados, voto: Voto): Promise<BloqueoAvisado> {
   return deAUno(bd, async (cliente) => {
     const { rows } = await cliente.query<{ estado: EstadoDeBloqueo }>(
       "select estado from bloqueos_con_estado where id = $1",
-      [id],
+      [voto.id],
     );
     if (!rows[0]) throw new ErrorDeApi(404, "no-existe", "Ese bloqueo no existe.");
     // Un bloqueo levantado no revive: mientras tanto alguien pudo avisar otro en el mismo lugar.
     if (rows[0].estado === "levantado") {
       throw new ErrorDeApi(409, "ya-levantado", "Ese bloqueo ya se levantó. Si sigue ahí, avísalo de nuevo.");
     }
-    return guardarVoto(cliente, limites, id, celular, sigue);
+    return guardarVoto(cliente, cuidados, voto);
   });
 }
 
 async function guardarVoto(
   cliente: PoolClient,
-  limites: LimitesPorCelular,
-  id: number,
-  celular: Buffer,
-  sigue: boolean,
+  { limites, votantes }: Cuidados,
+  { id, sigue, celular, ip }: Voto,
 ): Promise<BloqueoAvisado> {
   await revisarVotos(cliente, celular, id, limites.votosPorHora);
+  votantes.anotar(id, ip, celular);
   await cliente.query(
     `insert into votos (bloqueo, celular, sigue) values ($1, $2, $3)
      on conflict (bloqueo, celular) do update set sigue = excluded.sigue, momento = excluded.momento`,

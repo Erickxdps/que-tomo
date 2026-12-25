@@ -18,6 +18,12 @@ export class ErrorDeApi extends Error {
   }
 }
 
+export function muchosPedidos(espera: number): ErrorDeApi {
+  const segundos = Math.ceil(espera / 1000);
+  const cuanto = segundos <= 60 ? `${segundos} segundos` : `${Math.ceil(segundos / 60)} minutos`;
+  return new ErrorDeApi(429, "muchos-pedidos", `Demasiados pedidos seguidos. Espera ${cuanto}.`);
+}
+
 /** Errores que detecta Fastify antes de llegar a una ruta. */
 const POR_ESTADO: Record<number, [codigo: string, mensaje: string]> = {
   400: ["pedido-invalido", "El pedido está mal escrito."],
@@ -59,8 +65,9 @@ function explicar(falla: Falla): string {
 
 export function responderError(error: unknown, pedido: FastifyRequest, respuesta: FastifyReply): void {
   const { estado, codigo, message: mensaje } = traducir(error);
-  // Los errores de quien pide no se registran: su texto puede llevar una posición.
-  if (estado >= 500) pedido.log.error({ err: error }, "el pedido falló");
+  // Los errores de quien pide no se registran: su texto puede llevar una posición. Tampoco si el celular se quedó sin
+  // señal mientras mandaba: ahí no falló el servidor.
+  if (estado >= 500 && !pedido.raw.readableAborted) pedido.log.error({ err: error }, "el pedido falló");
   respuesta.code(estado).send({ error: { codigo, mensaje } });
 }
 

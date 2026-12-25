@@ -19,13 +19,12 @@ describe("bloqueos", { skip: saltar }, () => {
 
   before(async () => {
     await migrar(bd);
-    const limites = { avisosPorHoraPorIp: 10_000, escriturasPorMinuto: 10_000 };
-    app = await servidorDePrueba(bd, { limites });
-    otra = await servidorDePrueba(base.abrir(), { limites });
+    app = await servidorDePrueba(bd);
+    otra = await servidorDePrueba(base.abrir());
   });
   after(async () => {
-    await app.close();
-    await otra.close();
+    // Si lo de arriba falló, puede faltar alguno; la base se borra igual.
+    await Promise.all([app, otra].map((una?: App) => una?.close()));
     await base.borrar();
   });
 
@@ -36,7 +35,7 @@ describe("bloqueos", { skip: saltar }, () => {
   const estaVigente = async (id: number) => (await vigentes()).some((uno) => uno.id === id);
 
   test("avisar crea un bloqueo sin confirmar; otro celular lo confirma", async () => {
-    const primero = await avisar(app, 1000, 1000, undefined, "marcha");
+    const primero = await avisar(app, 1000, 1000, undefined, { tipo: "marcha" });
     assert.equal(primero.statusCode, 201);
     const bloqueo = primero.json();
     assert.equal(bloqueo.tipo, "marcha");
@@ -78,19 +77,27 @@ describe("bloqueos", { skip: saltar }, () => {
     assert.equal((await avisar(app, 7120, 5000)).json().id, cerca.id);
   });
 
-  test("los votos en contra lo levantan cuando igualan a los de a favor", async () => {
-    const { id } = (await avisar(app, 1000, 6000)).json();
-    await votar(app, id, true);
-    assert.equal((await votar(app, id, false)).json().estado, "confirmado", "2 a 1");
-    const empate = (await votar(app, id, false)).json();
-    assert.equal(empate.estado, "levantado", "2 a 2");
-    assert.equal(empate.enContra, 2);
-    assert.ok(!(await estaVigente(id)));
+  test("lo levantan tres votos en contra o más, si no son menos que los de a favor", async () => {
+    // A favor, en contra y cómo queda.
+    const casos: [number, number, string][] = [
+      [1, 2, "sin-confirmar"], [1, 3, "levantado"],
+      [2, 2, "confirmado"], [2, 3, "levantado"],
+      [4, 3, "confirmado"], [4, 4, "levantado"],
+    ];
+    for (const [i, [aFavor, enContra, estado]] of casos.entries()) {
+      const { id } = (await avisar(app, 1000 + 500 * i, 4000)).json();
+      for (let n = 1; n < aFavor; n++) await votar(app, id, true);
+      for (let n = 1; n < enContra; n++) await votar(app, id, false);
+      const ultimo = (await votar(app, id, false)).json();
+      assert.deepEqual([ultimo.aFavor, ultimo.enContra, ultimo.estado], [aFavor, enContra, estado]);
+      assert.equal(await estaVigente(id), estado !== "levantado");
+    }
   });
 
   test("un bloqueo levantado no se vota ni se junta con avisos nuevos", async () => {
-    const { id } = (await avisar(app, 3000, 6000)).json();
-    await votar(app, id, false);
+    const autor = celularNuevo();
+    const { id } = (await avisar(app, 3000, 6000, autor)).json();
+    await votar(app, id, false, autor);
     const tarde = await votar(app, id, true);
     assert.equal(tarde.statusCode, 409);
     assert.equal(tarde.json().error.codigo, "ya-levantado");
@@ -104,9 +111,7 @@ describe("bloqueos", { skip: saltar }, () => {
     const { id } = (await avisar(app, 1000, 8000, autor)).json();
     await votar(app, id, true);
     const cambio = (await votar(app, id, false, autor)).json();
-    assert.equal(cambio.aFavor, 1);
-    assert.equal(cambio.enContra, 1);
-    assert.equal(cambio.estado, "levantado");
+    assert.deepEqual([cambio.aFavor, cambio.enContra, cambio.estado], [1, 1, "sin-confirmar"]);
   });
 
   test("si su único autor dice que ya pasó, se levanta", async () => {
@@ -198,9 +203,11 @@ describe("bloqueos", { skip: saltar }, () => {
   test("votar y avisar a la vez nunca deja dos vigentes en el mismo lugar", async () => {
     for (let vez = 0; vez < 10; vez++) {
       const x = 1000 + vez * 400;
-      const { id } = (await avisar(app, x, 10_000)).json();
+      const autor = celularNuevo();
+      const { id } = (await avisar(app, x, 10_000, autor)).json();
       await Promise.all([
-        votar(app, id, false),
+        // Si llega primero, lo levanta, y los de abajo avisan uno nuevo.
+        votar(app, id, false, autor),
         votar(otra, id, true),
         avisar(app, x, 10_000),
         avisar(otra, x, 10_000),
@@ -211,6 +218,35 @@ describe("bloqueos", { skip: saltar }, () => {
       );
       assert.ok((rows[0]!["cuantos"] as number) <= 1);
     }
+  });
+
+  // --- Una sola red ---
+
+  test("de una misma red cuentan dos celulares por bloqueo: una sola no levanta lo que avisan los vecinos", async () => {
+    // Una casa tiene millones de direcciones IPv6, todas con el mismo comienzo.
+    let direcciones = 0;
+    const desdeLaMisma = (id: number, sigue: boolean, celular = celularNuevo()) =>
+      votar(app, id, sigue, celular, `2001:db8::${++direcciones}`);
+    const { id } = (await avisar(app, 1000, 9000)).json();
+    const segundo = celularNuevo();
+    assert.equal((await desdeLaMisma(id, false)).statusCode, 200);
+    assert.equal((await desdeLaMisma(id, false, segundo)).statusCode, 200);
+    const tercero = await desdeLaMisma(id, false);
+    assert.equal(tercero.statusCode, 429);
+    assert.equal(tercero.json().error.codigo, "muchos-de-tu-red");
+    assert.equal((await votar(app, id, true)).json().estado, "confirmado", "otro vecino lo confirma igual");
+    assert.equal((await desdeLaMisma(id, true, segundo)).json().aFavor, 3, "quien ya votó puede cambiar de opinión");
+    const otro = (await avisar(app, 3000, 9000)).json();
+    assert.equal((await desdeLaMisma(otro.id, true)).statusCode, 200, "en otro bloqueo se cuenta aparte");
+  });
+
+  test("avisar en el mismo lugar es votar: una sola red no sostiene uno falso contra los vecinos", async () => {
+    const falso = () => avisar(app, 5000, 9000, celularNuevo(), { ip: "10.0.0.1" });
+    const { id } = (await falso()).json();
+    assert.equal((await falso()).json().estado, "confirmado");
+    assert.equal((await falso()).statusCode, 429);
+    for (let vecino = 0; vecino < 3; vecino++) await votar(app, id, false);
+    assert.ok(!(await estaVigente(id)));
   });
 
   // --- Limpieza ---
