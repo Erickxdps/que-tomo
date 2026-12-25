@@ -10,7 +10,8 @@ import { ESTADOS_DE_BLOQUEO, TIPOS_DE_BLOQUEO } from "./bloqueos.ts";
 import type { Modo } from "./motor.ts";
 
 export const MODOS = ["teleferico", "pumakatari", "micro", "minibus", "trufi"] as const satisfies Modo[];
-export const DIAS = ["habil", "sabado", "domingo"] as const;
+/** En el mismo orden que las franjas de un horario. */
+export const DIAS = ["habil", "sabado", "domingo", "feriado"] as const;
 
 /** Objeto que no acepta datos de más: un nombre mal escrito da error en vez de ignorarse. */
 export function Exacto<T extends TProperties>(propiedades: T) {
@@ -108,7 +109,7 @@ export const ViajesEntrada = Exacto({
   hora: Type.Optional(
     Type.String({ pattern: "^([01][0-9]|2[0-3]):[0-5][0-9]$", description: "una hora de 00:00 a 23:59" }),
   ),
-  dia: Type.Optional(Type.Enum([...DIAS], { description: `uno de ${DIAS.join(", ")} (feriado es domingo)` })),
+  dia: Type.Optional(Type.Enum([...DIAS], { description: `uno de ${DIAS.join(", ")}` })),
   modos: Type.Optional(
     Type.String({
       pattern: `^(${MODOS.join("|")})(,(${MODOS.join("|")})){0,${MODOS.length - 1}}$`,
@@ -233,7 +234,7 @@ export const LineaSalida = Type.Object(
           varia: Type.Boolean({ description: "Si el precio depende de dónde se sube y dónde se baja" }),
         }),
         cada: Type.Number({ description: "Segundos entre un vehículo y el siguiente" }),
-        horario: Type.Object({ habil: Franja, sabado: Franja, domingo: Franja }),
+        horario: Type.Object({ habil: Franja, sabado: Franja, domingo: Franja, feriado: Franja }),
         paradas: Type.Array(Type.Object(Lugar)),
         trazo: Trazo,
       }),

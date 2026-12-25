@@ -94,6 +94,8 @@ describe("la API", { skip: saltar }, () => {
       assert.deepEqual(consultas.at(-1)!.momento, { minutos: 0, dia: 0 }, "sin día, hoy");
       await viajes("&dia=sabado");
       assert.deepEqual(consultas.at(-1)!.momento, { minutos: 8 * 60 + 15, dia: 1 }, "sin hora, ahora");
+      await viajes("&hora=10:00&dia=feriado");
+      assert.deepEqual(consultas.at(-1)!.momento, { minutos: 600, dia: 3 });
       await viajes("&modos=teleferico,minibus");
       assert.deepEqual(consultas.at(-1)!.modos, ["teleferico", "minibus"]);
     });
@@ -108,7 +110,7 @@ describe("la API", { skip: saltar }, () => {
         [`?desde=${texto(1, 1)}&hasta=${texto(20_010, 1)}`, /fuera del mapa/],
         [`?desde=${texto(1, 1)}&hasta=${texto(1, 15_010)}`, /fuera del mapa/],
         [`?desde=${texto(1, 1)}&hasta=${texto(2, 2)}&hora=24:00`, /«hora» no sirve/],
-        [`?desde=${texto(1, 1)}&hasta=${texto(2, 2)}&dia=lunes`, /«dia» no sirve.*habil, sabado, domingo/],
+        [`?desde=${texto(1, 1)}&hasta=${texto(2, 2)}&dia=lunes`, /«dia» no sirve.*habil, sabado, domingo, feriado/],
         [`?desde=${texto(1, 1)}&hasta=${texto(2, 2)}&modos=avion`, /«modos» no sirve/],
         [`?desde=${texto(1, 1)}&hasta=${texto(2, 2)}&bloqueo=no`, /No conocemos el dato «bloqueo»/],
         [`?desde=${texto(1, 1)}&desde=${texto(1, 1)}&hasta=${texto(2, 2)}`, /«desde» no sirve/],
@@ -147,10 +149,11 @@ describe("la API", { skip: saltar }, () => {
       const linea = (await app.inject("/api/lineas/minibus-204")).json();
       assert.deepEqual(linea.recorridos.map((uno: { hasta: string }) => uno.hasta), ["Villa Fátima", "San Pedro"]);
       const [ida] = linea.recorridos;
-      assert.deepEqual(ida.horario, { habil: [330, 1380], sabado: [360, 1320], domingo: null });
+      assert.deepEqual(ida.horario, { habil: [330, 1380], sabado: [360, 1320], domingo: null, feriado: [420, 1260] });
       assert.deepEqual(ida.tarifa, { nombre: "Minibús", centavos: 240, varia: false });
       const [roja] = (await app.inject("/api/lineas/teleferico-roja")).json().recorridos;
-      assert.equal(roja.tarifa.varia, true, "tiene precios por zona");
+      // Dentro de la primera zona costaría 200, pero ahí solo tiene una parada: nadie paga eso.
+      assert.deepEqual(roja.tarifa, { nombre: "Por zonas", centavos: 300, varia: true });
       assert.deepEqual(ida.por, ["El Prado"]);
       assert.equal(ida.paradas.length, 3);
       assert.equal(ida.trazo.length, 5);

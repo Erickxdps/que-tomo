@@ -3,15 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { BloqueoAvisado } from "../src/bloqueos.ts";
 import { leerConfiguracion } from "../src/configuracion.ts";
-import { enLaPaz } from "../src/reloj.ts";
 import { comparar } from "../src/vigia.ts";
-
-test("la hora y el día son los de La Paz", () => {
-  // Lunes 04:30 en UTC todavía es lunes 00:30 en La Paz; a las 03:30 es domingo.
-  assert.deepEqual(enLaPaz(new Date("2026-12-21T04:30:00Z")), { minutos: 30, dia: 0 });
-  assert.deepEqual(enLaPaz(new Date("2026-12-21T03:30:00Z")), { minutos: 23 * 60 + 30, dia: 2 });
-  assert.deepEqual(enLaPaz(new Date("2026-12-19T16:00:00Z")), { minutos: 12 * 60, dia: 1 });
-});
 
 test("comparar dos lecturas da solo lo que cambió", () => {
   const bloqueo = (id: number, cambios: Partial<BloqueoAvisado> = {}): [number, BloqueoAvisado] => [

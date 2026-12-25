@@ -1,6 +1,7 @@
 /** Las líneas de la ciudad: cada una junta sus recorridos (ida, vuelta y variantes). */
 import type { Static } from "@fastify/type-provider-typebox";
 import type { LineaSalida, LineasSalida } from "./esquemas.ts";
+import { preciosDe } from "./motor.ts";
 import type { Ciudad, Recorrido } from "./motor.ts";
 import { paradaEnGrados, trazoEnGrados } from "./posiciones.ts";
 
@@ -28,15 +29,16 @@ export function describirLinea(
     ...encabezado(id, recorridos),
     recorridos: recorridos.map((recorrido) => {
       const tarifa = ciudad.tarifas.get(recorrido.tarifa)!;
-      const [habil, sabado, domingo] = recorrido.horario;
+      const precios = preciosDe(recorrido, tarifa);
+      const [habil, sabado, domingo, feriado] = recorrido.horario;
       return {
         id: recorrido.id,
         desde: recorrido.desde,
         hasta: recorrido.hasta,
         por: recorrido.por,
-        tarifa: { nombre: tarifa.nombre, centavos: tarifa.centavos, varia: tarifa.zonas !== undefined },
+        tarifa: { nombre: tarifa.nombre, centavos: precios[0]!, varia: precios.length > 1 },
         cada: recorrido.cada,
-        horario: { habil, sabado, domingo },
+        horario: { habil, sabado, domingo, feriado },
         paradas: [...recorrido.paradas].map((nudo) => paradaEnGrados(ciudad, nudo)),
         trazo: trazoEnGrados(ciudad.marco, recorrido.trazo),
       };

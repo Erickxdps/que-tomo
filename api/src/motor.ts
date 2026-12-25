@@ -4,9 +4,10 @@ export type {
   Consulta,
   Marco,
   Modo,
+  Momento,
   Punto,
   Recorrido,
   TramoEnVehiculo,
   Viaje,
 } from "@que-tomo/motor";
-export { aGrados, aMetros, crearBuscador } from "@que-tomo/motor";
+export { aGrados, aMetros, crearBuscador, momentoEnLaPaz, preciosDe } from "@que-tomo/motor";

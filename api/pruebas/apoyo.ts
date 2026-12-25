@@ -97,7 +97,7 @@ function recorrido(datos: Partial<Recorrido> & Pick<Recorrido, "id" | "linea" | 
     color: "#336699",
     tarifa: "minibus",
     cada: 300,
-    horario: [[330, 1380], [360, 1320], null],
+    horario: [[330, 1380], [360, 1320], null, [420, 1260]],
     paradas: Int32Array.of(0, 1, 2),
     llegada: Int32Array.of(0, 60, 130),
     // Entre una parada y otra hay un punto que solo dibuja la curva.
@@ -134,12 +134,12 @@ export const CIUDAD: Ciudad = {
   recorridos: [
     recorrido({ id: "r1", linea: "minibus-204", desde: "San Pedro", hasta: "Villa Fátima" }),
     recorrido({ id: "r2", linea: "minibus-204", desde: "Villa Fátima", hasta: "San Pedro" }),
-    recorrido({ id: "r3", linea: "teleferico-roja", modo: "teleferico", tarifa: "por-zonas", nombre: "Línea Roja", desde: "Central", hasta: "16 de Julio" }),
+    recorrido({ id: "r3", linea: "teleferico-roja", modo: "teleferico", tarifa: "por-zonas", nombre: "Línea Roja", desde: "Central", hasta: "16 de Julio", zona: Uint8Array.of(0, 1, 1) }),
   ],
   paradas: new Map([[0, "Plaza San Pedro"], [1, "El Prado"]]),
   tarifas: new Map([
     ["minibus", { id: "minibus", nombre: "Minibús", centavos: 240 }],
-    ["por-zonas", { id: "por-zonas", nombre: "Por zonas", centavos: 300, zonas: [[300]] }],
+    ["por-zonas", { id: "por-zonas", nombre: "Por zonas", centavos: 200, zonas: [[200, 350], [350, 300]] }],
   ]),
   lugares: [
     { nombre: "Plaza Murillo", tipo: "Plaza", x: 5000, y: 5000, peso: 95 },

@@ -3,10 +3,9 @@ import type { Static } from "@fastify/type-provider-typebox";
 import type { BloqueoAvisado } from "./bloqueos.ts";
 import { DIAS } from "./esquemas.ts";
 import type { Viaje as ViajeSalida, ViajesEntrada } from "./esquemas.ts";
-import { aMetros } from "./motor.ts";
-import type { Ciudad, Consulta, Modo, Recorrido, TramoEnVehiculo, Viaje } from "./motor.ts";
+import { aMetros, momentoEnLaPaz } from "./motor.ts";
+import type { Ciudad, Consulta, Modo, Momento, Recorrido, TramoEnVehiculo, Viaje } from "./motor.ts";
 import { dentroDelMapa, paradaEnGrados, trazoEnGrados } from "./posiciones.ts";
-import { enLaPaz } from "./reloj.ts";
 
 export function armarConsulta(
   ciudad: Ciudad,
@@ -30,17 +29,13 @@ function leerPosicion(ciudad: Ciudad, texto: string) {
 }
 
 /** Si dan solo la hora, es hoy; si dan solo el día, es a esta hora. */
-function leerMomento(
-  hora: string | undefined,
-  dia: (typeof DIAS)[number] | undefined,
-  ahora: Date,
-): NonNullable<Consulta["momento"]> {
-  const momento = enLaPaz(ahora);
+function leerMomento(hora: string | undefined, dia: (typeof DIAS)[number] | undefined, ahora: Date): Momento {
+  const momento = momentoEnLaPaz(ahora);
   if (hora) {
     const [horas, minutos] = hora.split(":").map(Number);
     momento.minutos = horas! * 60 + minutos!;
   }
-  if (dia) momento.dia = DIAS.indexOf(dia) as 0 | 1 | 2;
+  if (dia) momento.dia = DIAS.indexOf(dia) as Momento["dia"];
   return momento;
 }
 
