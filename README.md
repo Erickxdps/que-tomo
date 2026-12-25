@@ -3,6 +3,8 @@
 Cómo llegar en La Paz y El Alto en minibús, micro, trufi, PumaKatari y teleférico: cuánto tarda, cuánto cuesta, cuánto se
 camina y cuánto se sube. Si hay un bloqueo, busca otro camino. Todo se calcula en el celular de quien pregunta.
 
+**Pruébalo: <https://erickxdps.github.io/que-tomo/>.** Ahí un bloqueo solo cambia tus viajes; para compartirlo hace falta el servidor.
+
 **TypeScript 7 · Node.js 24 · React 19 · Fastify 5 · PostgreSQL 16 · Web Workers · Canvas · Server-Sent Events · Docker.** El motor
 que arma los viajes está escrito desde cero, sin librerías.
 
@@ -124,7 +126,9 @@ Para recorrer el código: [docs/GUIA_CODIGO.md](docs/GUIA_CODIGO.md). Lo que cad
 - Sin cuentas, una persona sola puede confirmar un bloqueo falso con dos celulares. No puede sostenerlo: lo levantan los votos de tres
   vecinos, o el tiempo.
 
-## Datos
+## Licencias
+
+El código tiene licencia [MIT](LICENSE). Los datos tienen la suya.
 
 El mapa es de los [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright), con licencia
 [ODbL](https://opendatacommons.org/licenses/odbl/1-0/): `web/publico/ciudad.json` se puede volver a usar con esa misma licencia. Las
@@ -140,6 +144,6 @@ once and shows the few options worth taking, on a map and as an elevation profil
 
 The routing engine is written from scratch in TypeScript: a round-based multicriteria search in the spirit of RAPTOR, with Pareto
 fronts, lower bounds and slope-aware walking. It runs in a Web Worker on the user's phone, in about 10 ms per query, and it matches a
-brute-force oracle on 7,680 random queries. The transit network is built from raw OpenStreetMap relations, which are reassembled and
+brute-force oracle on 7,680 random queries. [Live demo](https://erickxdps.github.io/que-tomo/). The transit network is built from raw OpenStreetMap relations, which are reassembled and
 map-matched to drivable streets. A Fastify and PostgreSQL service lets people report and confirm road blocks, pushed live with
 Server-Sent Events.

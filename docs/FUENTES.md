@@ -318,7 +318,7 @@ De ninguna confirmamos que funcione sin internet. De «Sigue tu ruta» no encont
 
 ## Datos abiertos que sirven
 
-**Servidor de mapas de la alcaldía.** Está en `http://sitservicios.lapaz.bo/geoserver` y responde sin clave.
+**Servidor de mapas de la alcaldía.** Está en `http://sitservicios.lapaz.bo/geoserver`. Es público: se consulta sin cuenta.
 
 | Capa | Qué trae |
 |---|---|
