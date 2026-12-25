@@ -1,0 +1,151 @@
+/* El letrero del parabrisas: origen, número y destino, con borde grueso. */
+.letrero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1.4fr);
+  border: 2px solid var(--tinta);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--papel);
+  color: var(--tinta);
+}
+
+.letrero > * {
+  padding: 5px 7px;
+}
+
+.letrero > * + * {
+  border-left: 2px solid var(--tinta);
+}
+
+.pintado {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  font-weight: 800;
+  line-height: 0.94;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.letrero.grande {
+  border-width: 3px;
+  border-radius: 7px;
+}
+
+.letrero.grande > * {
+  padding: 6px 9px 8px;
+}
+
+.letrero.grande > * + * {
+  border-left-width: 3px;
+}
+
+.letrero.grande > button {
+  display: block;
+  min-height: 0;
+  border-width: 0;
+  border-color: var(--tinta);
+  border-radius: 0;
+  text-align: left;
+}
+
+.letrero.grande > button:focus-visible {
+  outline-offset: -6px;
+}
+
+.letrero-titulo {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.letrero-punta.vacia .pintado {
+  color: var(--gris);
+}
+
+/* El chofer le da la vuelta al letrero cuando regresa. */
+.letrero.grande[data-volteado] {
+  animation: voltear 0.32s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+@keyframes voltear {
+  from {
+    transform: perspective(700px) rotateX(-90deg);
+  }
+}
+
+.placa {
+  display: inline-block;
+  padding: 1px 7px;
+  border: 2px solid var(--tinta);
+  border-radius: 4px;
+  background: var(--papel);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.consulta {
+  display: grid;
+  gap: 10px;
+  padding-bottom: 14px;
+}
+
+.controles {
+  display: flex;
+  gap: 8px;
+}
+
+.controles button {
+  flex: 1;
+}
+
+.ajustes {
+  display: grid;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 7px;
+  background: var(--suave);
+}
+
+.ajustes fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 18px;
+}
+
+.ajustes legend {
+  padding: 0;
+  font-weight: 700;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.marca input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--tinta);
+}
+
+.cuando {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letrero.grande[data-volteado] {
+    animation: none;
+  }
+}

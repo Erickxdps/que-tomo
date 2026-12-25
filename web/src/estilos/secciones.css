@@ -1,0 +1,177 @@
+.buscador {
+  width: min(560px, 100%);
+  max-width: none;
+  max-height: 100dvh;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: var(--papel);
+  color: var(--tinta);
+}
+
+.buscador::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.buscador-hoja {
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px 20px;
+}
+
+.buscador-arriba {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.buscador-arriba label {
+  font-size: 1.375rem;
+  font-weight: 750;
+}
+
+.buscador [role="option"] {
+  display: grid;
+  align-content: center;
+  min-height: 52px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.buscador [aria-selected="true"] {
+  background: var(--suave);
+}
+
+.buscador .detalle {
+  color: var(--gris);
+  font-size: 0.9375rem;
+}
+
+.con-dibujo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 12px;
+  border-width: 0;
+  background: none;
+  text-align: left;
+}
+
+.con-dibujo svg {
+  width: 16px;
+  fill: var(--tinta);
+}
+
+.con-dibujo circle {
+  fill: var(--papel);
+}
+
+.campo {
+  display: grid;
+  gap: 6px;
+}
+
+.letreros {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.letreros a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.linea,
+.sentidos,
+.sentidos li {
+  display: grid;
+  gap: 12px;
+}
+
+.sentidos li {
+  gap: 6px;
+}
+
+@media (min-width: 900px) {
+  .buscador {
+    margin-top: 72px;
+    max-height: calc(100dvh - 96px);
+    border: 3px solid var(--tinta);
+    border-radius: 7px;
+  }
+}
+
+.datos,
+.datos section,
+.lista {
+  display: grid;
+  gap: 10px;
+}
+
+.datos {
+  gap: 28px;
+  overflow-wrap: break-word;
+}
+
+.datos p,
+.datos li {
+  max-width: 62ch;
+}
+
+.datos h3 {
+  font-size: 1.125rem;
+}
+
+.lista li {
+  padding-left: 16px;
+  text-indent: -16px;
+}
+
+.lista li::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 9px;
+  background: var(--tinta);
+  vertical-align: 0.1em;
+}
+
+.datos table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.datos th {
+  padding-bottom: 6px;
+  color: var(--gris);
+  font-weight: 500;
+  text-align: right;
+}
+
+.datos th:first-child {
+  text-align: left;
+}
+
+.datos td {
+  padding: 7px 0;
+  border-top: 2px solid var(--suave);
+  vertical-align: top;
+}
+
+.datos td + td {
+  padding-left: 12px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.datos small {
+  display: block;
+  color: var(--gris);
+  font-size: 0.875rem;
+}

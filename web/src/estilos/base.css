@@ -1,0 +1,283 @@
+/*
+ * La página va en blanco y negro, como los letreros de los minibuses. El color es de las líneas: si algo
+ * es amarillo, es la Línea Amarilla. Caminar es un paso de cebra y un bloqueo son rayas en diagonal.
+ */
+@font-face {
+  font-family: Archivo;
+  src: url("/letra/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --papel: #ffffff;
+  --tinta: #000000;
+  --gris: #565b60;
+  --suave: #eef0f1;
+  --suelo: #c5cbcf;
+  --asfalto: #33373b;
+  --franja: #ffffff;
+  --calle: #ffffff;
+  --avenida: #ffffff;
+  --relieve-alto: #dfe3e5;
+  --relieve-bajo: #a9b1b6;
+  --relieve-fuerza: 0.55;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --papel: #000000;
+    --tinta: #ffffff;
+    --gris: #a9b0b6;
+    --suave: #1a1c1f;
+    --suelo: #34393e;
+    --asfalto: #4b5157;
+    --calle: #40464b;
+    --avenida: #636a71;
+    --relieve-alto: #26292c;
+    --relieve-bajo: #0d0f10;
+    --relieve-fuerza: 0.9;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --papel: #000000;
+  --tinta: #ffffff;
+  --gris: #a9b0b6;
+  --suave: #1a1c1f;
+  --suelo: #34393e;
+  --asfalto: #4b5157;
+  --calle: #40464b;
+  --avenida: #636a71;
+  --relieve-alto: #26292c;
+  --relieve-bajo: #0d0f10;
+  --relieve-fuerza: 0.9;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font: 1rem/1.45 Archivo, system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h2 {
+  font-size: 1.375rem;
+  font-weight: 750;
+  line-height: 1.15;
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid var(--tinta);
+  border-radius: 6px;
+  background: var(--papel);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:disabled {
+  border-color: var(--gris);
+  color: var(--gris);
+  cursor: default;
+}
+
+@media (hover: hover) {
+  button:hover:not(:disabled) {
+    background: var(--suave);
+  }
+}
+
+input:not([type="checkbox"], [type="radio"]),
+select {
+  min-height: 48px;
+  width: 100%;
+  padding: 0 12px;
+  border: 2px solid var(--tinta);
+  border-radius: 6px;
+  background: var(--papel);
+}
+
+:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+.nota {
+  color: var(--gris);
+}
+
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* En el celular todo va en una columna: letrero, mapa, perfil y opciones. */
+.pagina {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pagina > header,
+.pagina > .consulta,
+.pagina > .perfil,
+.pagina > main {
+  padding-inline: 16px;
+}
+
+.pagina > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+}
+
+.pagina h1 {
+  font-size: 1.375rem;
+  font-weight: 850;
+  font-stretch: 112%;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pagina h1 a {
+  text-decoration: none;
+}
+
+.pagina > header nav {
+  display: flex;
+  gap: 4px;
+}
+
+.pagina > header nav a {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 8px;
+}
+
+.pagina > header nav a[aria-current] {
+  font-weight: 750;
+}
+
+.pagina > main {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding-block: 24px 48px;
+}
+
+.entrada {
+  display: grid;
+  gap: 16px;
+  place-content: center;
+  justify-items: center;
+  min-height: 100dvh;
+  padding: 24px;
+  text-align: center;
+}
+
+.entrada h1 {
+  font-size: clamp(2.5rem, 12vw, 4.5rem);
+  font-weight: 850;
+  font-stretch: 112%;
+  line-height: 1;
+}
+
+@media (min-width: 900px) {
+  /* En la computadora, el plano y el perfil van juntos a la derecha: el viaje desde arriba y de costado. */
+  .pagina {
+    grid-template: "titulo mapa" auto "consulta mapa" auto "lista mapa" minmax(0, 1fr) "lista perfil" auto / 440px minmax(0, 1fr);
+    height: 100dvh;
+  }
+
+  .pagina.sin-viaje {
+    grid-template: "titulo mapa" auto "lista mapa" minmax(0, 1fr) / 440px minmax(0, 1fr);
+  }
+
+  .pagina > header {
+    grid-area: titulo;
+    padding-inline: 24px;
+  }
+
+  .pagina > .consulta {
+    grid-area: consulta;
+    padding-inline: 24px;
+  }
+
+  .pagina > .mapa {
+    grid-area: mapa;
+  }
+
+  .pagina > .perfil {
+    grid-area: perfil;
+    padding: 12px 24px 16px;
+  }
+
+  .pagina > main {
+    grid-area: lista;
+    padding: 20px 24px 40px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}

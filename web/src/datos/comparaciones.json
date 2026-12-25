@@ -1,0 +1,44 @@
+[
+  {
+    "sube": "Ceja",
+    "baja": "Pérez Velasco",
+    "calculado": 20,
+    "publicado": "20",
+    "fuente": "ANF, 2014"
+  },
+  {
+    "sube": "Ventilla",
+    "baja": "Ceja",
+    "calculado": 45,
+    "publicado": "45",
+    "fuente": "Página Siete, 2021"
+  },
+  {
+    "sube": "Camacho",
+    "baja": "Chasquipampa",
+    "calculado": 66,
+    "publicado": "66 a 67",
+    "fuente": "La Razón, 2014"
+  },
+  {
+    "sube": "San Pedro",
+    "baja": "San Miguel",
+    "calculado": 40,
+    "publicado": "55",
+    "fuente": "Página Siete, 2019, en hora pico"
+  },
+  {
+    "sube": "Plaza Isabel La Católica",
+    "baja": "Cota Cota",
+    "calculado": 43,
+    "publicado": "30 a 40",
+    "fuente": "un blog, 2014"
+  },
+  {
+    "sube": "Aeropuerto",
+    "baja": "Obelisco",
+    "calculado": 32,
+    "publicado": "40 a 60",
+    "fuente": "dos guías de viaje, 2026"
+  }
+]
