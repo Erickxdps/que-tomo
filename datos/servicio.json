@@ -1,0 +1,2711 @@
+{
+  "version": 1,
+  "leido": "2026-12-25",
+  "comoLeer": {
+    "dinero": "centavos de boliviano, enteros",
+    "tiempo": "segundos",
+    "horas": "HH:MM, hora de Bolivia",
+    "confianza": "alta: fuente oficial o varias que coinciden. media: una fuente buena, o vieja. baja: fuente debil, dato discutido o supuesto.",
+    "origen": "directo: se leyo la pagina. resumen: solo se vio en el resumen del buscador, la pagina no dejo entrar o no se abrio. derivado: calculo nuestro con datos de la fuente. supuesto: sin fuente que lo diga; hay que mostrarlo como supuesto."
+  },
+  "teleferico": {
+    "tarifa": {
+      "primeraLinea": {
+        "valor": 300,
+        "unidad": "centavos",
+        "fuente": "https://www.reduno.com.bo/noticias/las-10-lineas-de-mi-teleferico-funcionan-sin-interrupciones-20251218153315",
+        "fecha": "2025-12-18",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": "Sigue igual: el gerente dijo el 2026-12-09 que no hay propuesta de subirla (https://www.reduno.com.bo/noticias/subira-la-tarifa-del-pasaje-de-mi-teleferico-esto-dijo-su-gerente-20261209171929). Hay un estudio de costos en curso."
+      },
+      "cadaLineaMas": {
+        "valor": 200,
+        "unidad": "centavos",
+        "fuente": "https://www.reduno.com.bo/noticias/las-10-lineas-de-mi-teleferico-funcionan-sin-interrupciones-20251218153315",
+        "fecha": "2025-12-18",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": "Se paga en cada cambio de linea, sin salir de la estacion. Mismo precio con boleto, tarjeta o celular."
+      },
+      "preferencialPrimera": {
+        "valor": 150,
+        "unidad": "centavos",
+        "fuente": "https://www.reduno.com.bo/noticias/las-10-lineas-de-mi-teleferico-funcionan-sin-interrupciones-20251218153315",
+        "fecha": "2025-12-18",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": "Con tarjeta: estudiantes, mayores de 60, personas con discapacidad. La edad de estudiantes se contradice: 13 a 24 (Radio Splendid) o 3 a 24 (GTFS)."
+      },
+      "preferencialCadaLineaMas": {
+        "valor": 100,
+        "unidad": "centavos",
+        "fuente": "https://www.reduno.com.bo/noticias/las-10-lineas-de-mi-teleferico-funcionan-sin-interrupciones-20251218153315",
+        "fecha": "2025-12-18",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": ""
+      },
+      "siSaleALaCalle": {
+        "valor": 300,
+        "unidad": "centavos",
+        "fuente": "https://www.turismolapaz.com/en/la-paz-cable-car-mi-teleferico/",
+        "fecha": "2026-12-24",
+        "confianza": "media",
+        "origen": "directo",
+        "nota": "Al salir y volver a entrar se paga de nuevo la primera linea. Guia no oficial."
+      },
+      "tiempoMaximoTransbordo": {
+        "valor": 7200,
+        "unidad": "s",
+        "fuente": "https://datosbolivia.github.io/gtfs/mi-teleferico.zip",
+        "fecha": "2026-07-01",
+        "confianza": "baja",
+        "origen": "directo",
+        "nota": "Solo lo dice el GTFS comunitario. No se encontro fuente oficial."
+      },
+      "maximoTransbordos": {
+        "valor": null,
+        "unidad": "veces",
+        "fuente": null,
+        "fecha": null,
+        "confianza": "baja",
+        "origen": "supuesto",
+        "nota": "Ninguna fuente publica un maximo."
+      },
+      "tarjetaNueva": {
+        "valor": 3000,
+        "unidad": "centavos",
+        "fuente": "https://www.turismolapaz.com/en/la-paz-cable-car-mi-teleferico/",
+        "fecha": "2026-12-24",
+        "confianza": "media",
+        "origen": "directo",
+        "nota": "Incluye Bs 5 de credito."
+      }
+    },
+    "horario": {
+      "lunesASabado": {
+        "valor": [
+          "06:30",
+          "22:30"
+        ],
+        "unidad": "HH:MM",
+        "fuente": "https://abi.bo/mi-teleferico-ampliara-su-horario-dominical-de-06-30-a-22-30-desde-el-20-de-septiembre/",
+        "fecha": "2026-09-14",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": "El sitio oficial todavia muestra 06:00 a 23:00; esta viejo."
+      },
+      "domingo": {
+        "valor": [
+          "06:30",
+          "22:30"
+        ],
+        "unidad": "HH:MM",
+        "fuente": "https://abi.bo/mi-teleferico-ampliara-su-horario-dominical-de-06-30-a-22-30-desde-el-20-de-septiembre/",
+        "fecha": "2026-09-14",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": "Desde el 2026-09-20. Antes era 07:00 a 21:00."
+      },
+      "feriado": {
+        "valor": [
+          "07:00",
+          "21:00"
+        ],
+        "unidad": "HH:MM",
+        "fuente": "https://abi.bo/mi-teleferico-ampliara-su-horario-dominical-de-06-30-a-22-30-desde-el-20-de-septiembre/",
+        "fecha": "2026-09-14",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": "Confirmado para el feriado del 2026-12-25: https://abi.bo/mi-teleferico-garantiza-sus-operaciones-durante-las-fiestas-de-navidad-y-ano-nuevo/"
+      }
+    },
+    "cada": {
+      "valor": 12,
+      "unidad": "s",
+      "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+      "fecha": "sin fecha; leida 2026-12-24",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": "Una cabina cada 12 s. La espera real es la fila, no la cabina."
+    },
+    "fila": {
+      "06:30-07:00": {
+        "valor": [
+          60,
+          180
+        ],
+        "unidad": "s",
+        "fuente": "https://lapazteleferico.com/en/opening-hours/",
+        "fecha": "2026-12-22",
+        "confianza": "baja",
+        "origen": "directo",
+        "nota": "Rango [minimo, maximo]. La guia aclara que son estimaciones suyas, no cifras oficiales."
+      },
+      "07:00-09:00": {
+        "valor": [
+          600,
+          1200
+        ],
+        "unidad": "s",
+        "fuente": "https://lapazteleferico.com/en/opening-hours/",
+        "fecha": "2026-12-22",
+        "confianza": "baja",
+        "origen": "directo",
+        "nota": "Rango [minimo, maximo]. La guia aclara que son estimaciones suyas, no cifras oficiales."
+      },
+      "09:00-12:00": {
+        "valor": [
+          120,
+          300
+        ],
+        "unidad": "s",
+        "fuente": "https://lapazteleferico.com/en/opening-hours/",
+        "fecha": "2026-12-22",
+        "confianza": "baja",
+        "origen": "directo",
+        "nota": "Rango [minimo, maximo]. La guia aclara que son estimaciones suyas, no cifras oficiales."
+      },
+      "12:00-14:00": {
+        "valor": [
+          300,
+          600
+        ],
+        "unidad": "s",
+        "fuente": "https://lapazteleferico.com/en/opening-hours/",
+        "fecha": "2026-12-22",
+        "confianza": "baja",
+        "origen": "directo",
+        "nota": "Rango [minimo, maximo]. La guia aclara que son estimaciones suyas, no cifras oficiales."
+      },
+      "14:00-17:00": {
+        "valor": [
+          180,
+          480
+        ],
+        "unidad": "s",
+        "fuente": "https://lapazteleferico.com/en/opening-hours/",
+        "fecha": "2026-12-22",
+        "confianza": "baja",
+        "origen": "directo",
+        "nota": "Rango [minimo, maximo]. La guia aclara que son estimaciones suyas, no cifras oficiales."
+      },
+      "17:00-20:00": {
+        "valor": [
+          600,
+          1200
+        ],
+        "unidad": "s",
+        "fuente": "https://lapazteleferico.com/en/opening-hours/",
+        "fecha": "2026-12-22",
+        "confianza": "baja",
+        "origen": "directo",
+        "nota": "Rango [minimo, maximo]. La guia aclara que son estimaciones suyas, no cifras oficiales."
+      },
+      "20:00-22:30": {
+        "valor": [
+          60,
+          240
+        ],
+        "unidad": "s",
+        "fuente": "https://lapazteleferico.com/en/opening-hours/",
+        "fecha": "2026-12-22",
+        "confianza": "baja",
+        "origen": "directo",
+        "nota": "Rango [minimo, maximo]. La guia aclara que son estimaciones suyas, no cifras oficiales."
+      }
+    },
+    "horaValle": {
+      "valor": [
+        [
+          "09:00",
+          "11:30"
+        ],
+        [
+          "15:00",
+          "18:00"
+        ],
+        [
+          "20:30",
+          "22:30"
+        ]
+      ],
+      "unidad": "HH:MM",
+      "fuente": "https://www.noticiasfides.com/nacional/sociedad/viaje-en-el-teleferico-se-incrementa-de-3-a-5-minutos-en-horarios-de-poca-afluencia-de-gente--348397-348381",
+      "fecha": "2014-12-07",
+      "confianza": "baja",
+      "origen": "directo",
+      "nota": "En esas horas bajaban la velocidad y el viaje tardaba de 3 a 5 min mas. Dato de 2014."
+    },
+    "mismoEdificio": {
+      "valor": [
+        [
+          "Central",
+          [
+            "roja",
+            "naranja"
+          ]
+        ],
+        [
+          "16 de Julio",
+          [
+            "roja",
+            "azul",
+            "plateada"
+          ]
+        ],
+        [
+          "Mirador",
+          [
+            "amarilla",
+            "plateada"
+          ]
+        ],
+        [
+          "Libertador",
+          [
+            "amarilla",
+            "verde",
+            "celeste"
+          ]
+        ],
+        [
+          "Plaza Villarroel",
+          [
+            "naranja",
+            "blanca"
+          ]
+        ],
+        [
+          "Monumento Busch",
+          [
+            "blanca",
+            "cafe"
+          ]
+        ],
+        [
+          "Av. Poeta",
+          [
+            "blanca",
+            "celeste"
+          ]
+        ],
+        [
+          "Faro Murillo",
+          [
+            "morada",
+            "plateada"
+          ]
+        ]
+      ],
+      "unidad": "estaciones",
+      "fuente": "https://www.turismolapaz.com/en/la-paz-cable-car-mi-teleferico/",
+      "fecha": "2026-12-24",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": "Los mismos 8 pares estan en el GTFS comunitario."
+    },
+    "alturaExtremos": {
+      "valor": {
+        "roja": [
+          3700,
+          4100
+        ],
+        "amarilla": [
+          4050,
+          3400
+        ],
+        "verde": [
+          3400,
+          3300
+        ],
+        "azul": [
+          4050,
+          4100
+        ],
+        "naranja": [
+          3700,
+          3700
+        ],
+        "blanca": [
+          3700,
+          3500
+        ],
+        "celeste": [
+          3600,
+          3400
+        ],
+        "morada": [
+          4050,
+          3600
+        ],
+        "cafe": [
+          3600,
+          3600
+        ],
+        "plateada": [
+          4100,
+          4050
+        ]
+      },
+      "unidad": "m",
+      "fuente": "https://www.turismolapaz.com/en/la-paz-cable-car-mi-teleferico/",
+      "fecha": "2026-12-24",
+      "confianza": "baja",
+      "origen": "directo",
+      "nota": "Estimacion por satelite de la guia, redondeada a 50 m. No hay lista oficial por estacion."
+    },
+    "lineas": {
+      "roja": {
+        "nombre": "Roja",
+        "color": {
+          "valor": "#FF0F00",
+          "unidad": "hex",
+          "fuente": "https://www.miteleferico.bo/lineas/linea-roja",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "alta",
+          "origen": "directo",
+          "nota": "Color que usa el sitio oficial. No se encontro manual de marca."
+        },
+        "kilometros": {
+          "valor": 2.4,
+          "unidad": "km",
+          "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "directo",
+          "nota": ""
+        },
+        "cabinas": {
+          "valor": 109,
+          "unidad": "cabinas",
+          "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "directo",
+          "nota": ""
+        },
+        "velocidad": {
+          "valor": 5,
+          "unidad": "m/s",
+          "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "directo",
+          "nota": "Velocidad maxima. Fuera de hora pico puede ir mas lento."
+        },
+        "recorridoPublicado": {
+          "valor": 660,
+          "unidad": "s",
+          "fuente": "https://www.reduno.com.bo/noticias/las-10-lineas-de-mi-teleferico-funcionan-sin-interrupciones-20251218153315",
+          "fecha": "2025-12-18",
+          "confianza": "alta",
+          "origen": "directo",
+          "nota": "Tiempo de punta a punta, publicado en minutos enteros."
+        },
+        "estaciones": [
+          "Central",
+          "Cementerio",
+          "16 de Julio"
+        ],
+        "segundosEntreEstaciones": {
+          "valor": [
+            309,
+            338
+          ],
+          "unidad": "s",
+          "fuente": "https://www.miteleferico.bo/lineas/linea-roja",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "alta",
+          "origen": "directo",
+          "nota": "En orden, de una estacion a la siguiente. Se supone igual en los dos sentidos."
+        }
+      },
+      "amarilla": {
+        "nombre": "Amarilla",
+        "color": {
+          "valor": "#FFCC00",
+          "unidad": "hex",
+          "fuente": "https://www.miteleferico.bo/lineas/linea-amarilla",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "alta",
+          "origen": "directo",
+          "nota": "Color que usa el sitio oficial. No se encontro manual de marca."
+        },
+        "kilometros": {
+          "valor": 3.9,
+          "unidad": "km",
+          "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "directo",
+          "nota": ""
+        },
+        "cabinas": {
+          "valor": 169,
+          "unidad": "cabinas",
+          "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "directo",
+          "nota": ""
+        },
+        "velocidad": {
+          "valor": 5,
+          "unidad": "m/s",
+          "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "directo",
+          "nota": "Velocidad maxima. Fuera de hora pico puede ir mas lento."
+        },
+        "recorridoPublicado": {
+          "valor": 1020,
+          "unidad": "s",
+          "fuente": "https://www.reduno.com.bo/noticias/las-10-lineas-de-mi-teleferico-funcionan-sin-interrupciones-20251218153315",
+          "fecha": "2025-12-18",
+          "confianza": "alta",
+          "origen": "directo",
+          "nota": "Tiempo de punta a punta, publicado en minutos enteros."
+        },
+        "estaciones": [
+          "Mirador",
+          "Buenos Aires",
+          "Sopocachi",
+          "Libertador"
+        ],
+        "segundosEntreEstaciones": {
+          "valor": [
+            240,
+            375,
+            397
+          ],
+          "unidad": "s",
+          "fuente": "https://www.miteleferico.bo/lineas/linea-amarilla",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "alta",
+          "origen": "directo",
+          "nota": "En orden, de una estacion a la siguiente. Se supone igual en los dos sentidos."
+        }
+      },
+      "verde": {
+        "nombre": "Verde",
+        "color": {
+          "valor": "#26a52f",
+          "unidad": "hex",
+          "fuente": "https://www.miteleferico.bo/lineas/linea-verde",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "alta",
+          "origen": "directo",
+          "nota": "Color que usa el sitio oficial. No se encontro manual de marca."
+        },
+        "kilometros": {
+          "valor": 3.7,
+          "unidad": "km",
+          "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "directo",
+          "nota": ""
+        },
+        "cabinas": {
+          "valor": 165,
+          "unidad": "cabinas",
+          "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "directo",
+          "nota": ""
+        },
+        "velocidad": {
+          "valor": 5,
+          "unidad": "m/s",
+          "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "directo",
+          "nota": "Velocidad maxima. Fuera de hora pico puede ir mas lento."
+        },
+        "recorridoPublicado": {
+          "valor": 960,
+          "unidad": "s",
+          "fuente": "https://www.reduno.com.bo/noticias/las-10-lineas-de-mi-teleferico-funcionan-sin-interrupciones-20251218153315",
+          "fecha": "2025-12-18",
+          "confianza": "alta",
+          "origen": "directo",
+          "nota": "Tiempo de punta a punta, publicado en minutos enteros."
+        },
+        "estaciones": [
+          "Libertador",
+          "Alto Obrajes",
+          "Obrajes",
+          "Irpavi"
+        ],
+        "segundosEntreEstaciones": {
+          "valor": [
+            205,
+            309,
+            467
+          ],
+          "unidad": "s",
+          "fuente": "https://www.miteleferico.bo/lineas/linea-verde",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "alta",
+          "origen": "directo",
+          "nota": "En orden, de una estacion a la siguiente. Se supone igual en los dos sentidos."
+        }
+      },
+      "azul": {
+        "nombre": "Azul",
+        "color": {
+          "valor": "#0053a2",
+          "unidad": "hex",
+          "fuente": "https://www.miteleferico.bo/lineas/linea-azul",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "alta",
+          "origen": "directo",
+          "nota": "Color que usa el sitio oficial. No se encontro manual de marca."
+        },
+        "kilometros": {
+          "valor": 4.7,
+          "unidad": "km",
+          "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "directo",
+          "nota": ""
+        },
+        "cabinas": {
+          "valor": 208,
+          "unidad": "cabinas",
+          "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "directo",
+          "nota": ""
+        },
+        "velocidad": {
+          "valor": 5,
+          "unidad": "m/s",
+          "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "directo",
+          "nota": "Velocidad maxima. Fuera de hora pico puede ir mas lento."
+        },
+        "recorridoPublicado": {
+          "valor": 1200,
+          "unidad": "s",
+          "fuente": "https://www.reduno.com.bo/noticias/las-10-lineas-de-mi-teleferico-funcionan-sin-interrupciones-20251218153315",
+          "fecha": "2025-12-18",
+          "confianza": "alta",
+          "origen": "directo",
+          "nota": "Tiempo de punta a punta, publicado en minutos enteros."
+        },
+        "estaciones": [
+          "Rio Seco",
+          "UPEA",
+          "Plaza La Paz",
+          "Plaza Libertad",
+          "16 de Julio"
+        ],
+        "segundosEntreEstaciones": {
+          "valor": [
+            426,
+            283,
+            258,
+            268
+          ],
+          "unidad": "s",
+          "fuente": "https://www.miteleferico.bo/lineas/linea-azul",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "alta",
+          "origen": "directo",
+          "nota": "En orden, de una estacion a la siguiente. Se supone igual en los dos sentidos."
+        }
+      },
+      "naranja": {
+        "nombre": "Naranja",
+        "color": {
+          "valor": "#ec8300",
+          "unidad": "hex",
+          "fuente": "https://www.miteleferico.bo/lineas/linea-naranja",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "alta",
+          "origen": "directo",
+          "nota": "Color que usa el sitio oficial. No se encontro manual de marca."
+        },
+        "kilometros": {
+          "valor": 2.6,
+          "unidad": "km",
+          "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "directo",
+          "nota": ""
+        },
+        "cabinas": {
+          "valor": 127,
+          "unidad": "cabinas",
+          "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "directo",
+          "nota": ""
+        },
+        "velocidad": {
+          "valor": 5,
+          "unidad": "m/s",
+          "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "directo",
+          "nota": "Velocidad maxima. Fuera de hora pico puede ir mas lento."
+        },
+        "recorridoPublicado": {
+          "valor": 660,
+          "unidad": "s",
+          "fuente": "https://www.reduno.com.bo/noticias/las-10-lineas-de-mi-teleferico-funcionan-sin-interrupciones-20251218153315",
+          "fecha": "2025-12-18",
+          "confianza": "alta",
+          "origen": "directo",
+          "nota": "Tiempo de punta a punta, publicado en minutos enteros."
+        },
+        "estaciones": [
+          "Central",
+          "Armentia",
+          "Periferica",
+          "Plaza Villarroel"
+        ],
+        "segundosEntreEstaciones": {
+          "valor": [
+            239,
+            227,
+            274
+          ],
+          "unidad": "s",
+          "fuente": "https://www.miteleferico.bo/lineas/linea-naranja",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "alta",
+          "origen": "directo",
+          "nota": "En orden, de una estacion a la siguiente. Se supone igual en los dos sentidos."
+        }
+      },
+      "blanca": {
+        "nombre": "Blanca",
+        "color": {
+          "valor": "#FFFFFF",
+          "unidad": "hex",
+          "fuente": "https://www.miteleferico.bo/lineas/linea-blanca",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "alta",
+          "origen": "directo",
+          "nota": "Color que usa el sitio oficial. No se encontro manual de marca."
+        },
+        "kilometros": {
+          "valor": 2.9,
+          "unidad": "km",
+          "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "directo",
+          "nota": ""
+        },
+        "cabinas": {
+          "valor": 131,
+          "unidad": "cabinas",
+          "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "directo",
+          "nota": ""
+        },
+        "velocidad": {
+          "valor": 5,
+          "unidad": "m/s",
+          "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "directo",
+          "nota": "Velocidad maxima. Fuera de hora pico puede ir mas lento."
+        },
+        "recorridoPublicado": {
+          "valor": 660,
+          "unidad": "s",
+          "fuente": "https://www.reduno.com.bo/noticias/las-10-lineas-de-mi-teleferico-funcionan-sin-interrupciones-20251218153315",
+          "fecha": "2025-12-18",
+          "confianza": "alta",
+          "origen": "directo",
+          "nota": "Tiempo de punta a punta, publicado en minutos enteros."
+        },
+        "estaciones": [
+          "Plaza Villarroel",
+          "Monumento Busch",
+          "Plaza Triangular",
+          "Av. Poeta"
+        ],
+        "segundosEntreEstaciones": {
+          "valor": [
+            237,
+            288,
+            196
+          ],
+          "unidad": "s",
+          "fuente": "https://www.miteleferico.bo/lineas/linea-blanca",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "alta",
+          "origen": "directo",
+          "nota": "En orden, de una estacion a la siguiente. Se supone igual en los dos sentidos."
+        }
+      },
+      "celeste": {
+        "nombre": "Celeste",
+        "color": {
+          "valor": "#009cde",
+          "unidad": "hex",
+          "fuente": "https://www.miteleferico.bo/lineas/linea-celeste",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "alta",
+          "origen": "directo",
+          "nota": "Color que usa el sitio oficial. No se encontro manual de marca."
+        },
+        "kilometros": {
+          "valor": 2.6,
+          "unidad": "km",
+          "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "directo",
+          "nota": ""
+        },
+        "cabinas": {
+          "valor": 155,
+          "unidad": "cabinas",
+          "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "directo",
+          "nota": ""
+        },
+        "velocidad": {
+          "valor": 6,
+          "unidad": "m/s",
+          "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "directo",
+          "nota": "Velocidad maxima. Fuera de hora pico puede ir mas lento."
+        },
+        "recorridoPublicado": {
+          "valor": 600,
+          "unidad": "s",
+          "fuente": "https://www.reduno.com.bo/noticias/las-10-lineas-de-mi-teleferico-funcionan-sin-interrupciones-20251218153315",
+          "fecha": "2025-12-18",
+          "confianza": "alta",
+          "origen": "directo",
+          "nota": "Tiempo de punta a punta, publicado en minutos enteros."
+        },
+        "estaciones": [
+          "Prado",
+          "Teatro al Aire Libre",
+          "Av. Poeta",
+          "Libertador"
+        ],
+        "segundosEntreEstaciones": {
+          "valor": [
+            220,
+            210,
+            190
+          ],
+          "unidad": "s",
+          "fuente": "https://www.miteleferico.bo/lineas/linea-celeste",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "alta",
+          "origen": "directo",
+          "nota": "En orden, de una estacion a la siguiente. Se supone igual en los dos sentidos."
+        }
+      },
+      "morada": {
+        "nombre": "Morada",
+        "color": {
+          "valor": "#6d428c",
+          "unidad": "hex",
+          "fuente": "https://www.miteleferico.bo/lineas/linea-morada",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "alta",
+          "origen": "directo",
+          "nota": "Color que usa el sitio oficial. No se encontro manual de marca."
+        },
+        "kilometros": {
+          "valor": 4.3,
+          "unidad": "km",
+          "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "directo",
+          "nota": ""
+        },
+        "cabinas": {
+          "valor": 190,
+          "unidad": "cabinas",
+          "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "directo",
+          "nota": ""
+        },
+        "velocidad": {
+          "valor": 6,
+          "unidad": "m/s",
+          "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "directo",
+          "nota": "Velocidad maxima. Fuera de hora pico puede ir mas lento."
+        },
+        "recorridoPublicado": {
+          "valor": 960,
+          "unidad": "s",
+          "fuente": "https://www.reduno.com.bo/noticias/las-10-lineas-de-mi-teleferico-funcionan-sin-interrupciones-20251218153315",
+          "fecha": "2025-12-18",
+          "confianza": "alta",
+          "origen": "directo",
+          "nota": "Tiempo de punta a punta, publicado en minutos enteros."
+        },
+        "estaciones": [
+          "6 de Marzo",
+          "Faro Murillo",
+          "San Jose"
+        ],
+        "segundosEntreEstaciones": {
+          "valor": [
+            487,
+            480
+          ],
+          "unidad": "s",
+          "fuente": "https://www.miteleferico.bo/lineas/linea-morada",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "alta",
+          "origen": "directo",
+          "nota": "En orden, de una estacion a la siguiente. Se supone igual en los dos sentidos."
+        }
+      },
+      "cafe": {
+        "nombre": "Cafe",
+        "color": {
+          "valor": "#8B5A2B",
+          "unidad": "hex",
+          "fuente": "https://www.miteleferico.bo/lineas/linea-cafe",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "alta",
+          "origen": "directo",
+          "nota": "Color que usa el sitio oficial. No se encontro manual de marca."
+        },
+        "kilometros": {
+          "valor": 0.7,
+          "unidad": "km",
+          "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "directo",
+          "nota": ""
+        },
+        "cabinas": {
+          "valor": 27,
+          "unidad": "cabinas",
+          "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "directo",
+          "nota": ""
+        },
+        "velocidad": {
+          "valor": 5,
+          "unidad": "m/s",
+          "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "directo",
+          "nota": "Velocidad maxima. Fuera de hora pico puede ir mas lento."
+        },
+        "recorridoPublicado": {
+          "valor": 240,
+          "unidad": "s",
+          "fuente": "https://www.reduno.com.bo/noticias/las-10-lineas-de-mi-teleferico-funcionan-sin-interrupciones-20251218153315",
+          "fecha": "2025-12-18",
+          "confianza": "alta",
+          "origen": "directo",
+          "nota": "Tiempo de punta a punta, publicado en minutos enteros."
+        },
+        "estaciones": [
+          "Monumento Busch",
+          "Las Villas"
+        ],
+        "segundosEntreEstaciones": {
+          "valor": [
+            227
+          ],
+          "unidad": "s",
+          "fuente": "https://www.miteleferico.bo/lineas/linea-cafe",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "alta",
+          "origen": "directo",
+          "nota": "En orden, de una estacion a la siguiente. Se supone igual en los dos sentidos."
+        }
+      },
+      "plateada": {
+        "nombre": "Plateada",
+        "color": {
+          "valor": "#9c9aa0",
+          "unidad": "hex",
+          "fuente": "https://www.miteleferico.bo/lineas/linea-plateada",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "alta",
+          "origen": "directo",
+          "nota": "Color que usa el sitio oficial. No se encontro manual de marca."
+        },
+        "kilometros": {
+          "valor": 2.6,
+          "unidad": "km",
+          "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "directo",
+          "nota": ""
+        },
+        "cabinas": {
+          "valor": 117,
+          "unidad": "cabinas",
+          "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "directo",
+          "nota": ""
+        },
+        "velocidad": {
+          "valor": 5,
+          "unidad": "m/s",
+          "fuente": "https://en.wikipedia.org/wiki/Mi_Telef%C3%A9rico",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "directo",
+          "nota": "Velocidad maxima. Fuera de hora pico puede ir mas lento."
+        },
+        "recorridoPublicado": {
+          "valor": 720,
+          "unidad": "s",
+          "fuente": "https://www.reduno.com.bo/noticias/las-10-lineas-de-mi-teleferico-funcionan-sin-interrupciones-20251218153315",
+          "fecha": "2025-12-18",
+          "confianza": "alta",
+          "origen": "directo",
+          "nota": "Tiempo de punta a punta, publicado en minutos enteros."
+        },
+        "estaciones": [
+          "16 de Julio",
+          "Faro Murillo",
+          "Mirador"
+        ],
+        "segundosEntreEstaciones": {
+          "valor": [
+            478,
+            220
+          ],
+          "unidad": "s",
+          "fuente": "https://www.miteleferico.bo/lineas/linea-plateada",
+          "fecha": "sin fecha; leida 2026-12-24",
+          "confianza": "media",
+          "origen": "derivado",
+          "nota": "El sitio dice \"7 min 96 s\" y \"3 min 66 s\", que no existen. Se leyeron como minutos decimales (7,96 y 3,66). Es interpretacion nuestra; la suma, 698 s, coincide con los 12 min publicados."
+        }
+      }
+    }
+  },
+  "pumakatari": {
+    "tarifa": {
+      "efectivo": {
+        "valor": 350,
+        "unidad": "centavos",
+        "fuente": "https://www.vision360.bo/noticias/2026/01/30/39229-estas-son-las-nuevas-tarifas-del-pumakatari-y-el-chikititi-desde-este-lunes",
+        "fecha": "2026-01-30",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": "Tarifa plana en todas las rutas, desde el 2026-02-02. Sigue igual al 2026-12-23: https://lapaz.bo/alcaldia-estudia-incrementar-frecuencias-incorporar-publicidad-y-otras-alternativas-para-evitar-subir-la-tarifa-del-pumakatari-y-chikititi/"
+      },
+      "tarjeta": {
+        "valor": 300,
+        "unidad": "centavos",
+        "fuente": "https://www.vision360.bo/noticias/2026/01/30/39229-estas-son-las-nuevas-tarifas-del-pumakatari-y-el-chikititi-desde-este-lunes",
+        "fecha": "2026-01-30",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": "Desde el 2026-02-02."
+      },
+      "preferencialEfectivo": {
+        "valor": 250,
+        "unidad": "centavos",
+        "fuente": "https://www.vision360.bo/noticias/2026/01/30/39229-estas-son-las-nuevas-tarifas-del-pumakatari-y-el-chikititi-desde-este-lunes",
+        "fecha": "2026-01-30",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": ""
+      },
+      "preferencialTarjeta": {
+        "valor": 200,
+        "unidad": "centavos",
+        "fuente": "https://www.vision360.bo/noticias/2026/01/30/39229-estas-son-las-nuevas-tarifas-del-pumakatari-y-el-chikititi-desde-este-lunes",
+        "fecha": "2026-01-30",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": ""
+      },
+      "universitarios": {
+        "valor": 260,
+        "unidad": "centavos",
+        "fuente": "https://www.vision360.bo/noticias/2026/01/30/39229-estas-son-las-nuevas-tarifas-del-pumakatari-y-el-chikititi-desde-este-lunes",
+        "fecha": "2026-01-30",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": ""
+      },
+      "transbordo": {
+        "valor": 80,
+        "unidad": "centavos",
+        "fuente": "https://www.vision360.bo/noticias/2026/01/30/39229-estas-son-las-nuevas-tarifas-del-pumakatari-y-el-chikititi-desde-este-lunes",
+        "fecha": "2026-01-30",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": "Entre buses de La Paz Bus. No se encontro cuanto tiempo vale."
+      },
+      "nocheEfectivo": {
+        "valor": 450,
+        "unidad": "centavos",
+        "fuente": "https://www.vision360.bo/noticias/2026/01/30/39229-estas-son-las-nuevas-tarifas-del-pumakatari-y-el-chikititi-desde-este-lunes",
+        "fecha": "2026-01-30",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": "No se encontro desde que hora."
+      },
+      "nocheTarjeta": {
+        "valor": 400,
+        "unidad": "centavos",
+        "fuente": "https://www.vision360.bo/noticias/2026/01/30/39229-estas-son-las-nuevas-tarifas-del-pumakatari-y-el-chikititi-desde-este-lunes",
+        "fecha": "2026-01-30",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": "No se encontro desde que hora."
+      }
+    },
+    "integracionConTeleferico": {
+      "valor": false,
+      "unidad": "si o no",
+      "fuente": "https://eju.tv/2026/08/la-paz-arranca-el-sistema-integrado-de-transporte-con-dos-nuevas-rutas-del-pumakatari/",
+      "fecha": "2026-08-10",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": "Hay dos rutas que llevan a la estacion Irpavi, pero cada sistema se cobra aparte."
+    },
+    "soloEnParadas": {
+      "valor": true,
+      "unidad": "si o no",
+      "fuente": "https://brujuladigital.net/docs/news/es/43175_estudio-tecnico-de-la-alcaldia-de-la-paz-establece-tarifa-maxima-para-minibuses-de-bs-318-y-de-bs-340-para-trufis-1.pdf",
+      "fecha": "2025",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": "Paradas fijas y marcadas."
+    },
+    "rutasEnServicio": {
+      "valor": [
+        "Achumani",
+        "Caja Ferroviaria",
+        "Chasquipampa",
+        "Inca Llojeta Norte",
+        "Inca Llojeta Sur",
+        "Integradora",
+        "Irpavi II",
+        "La Portada",
+        "Limanipata",
+        "Mallasa",
+        "Villa Salome"
+      ],
+      "unidad": "rutas",
+      "fuente": "https://brujuladigital.net/cultura-y-farandula/2026/07/11/conozca-el-itinerario-de-la-paz-bus-en-esta-noche-de-museos--63455",
+      "fecha": "2026-07-11",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": "Son 11 nombres; otra nota del 2026-12-01 habla de 10 lineas operando. Desde el 2026-08-10 hay ademas dos alimentadoras a la estacion Irpavi, desde Achumani y desde Chasquipampa."
+    },
+    "cada": {
+      "valor": 420,
+      "unidad": "s",
+      "fuente": "https://eju.tv/?p=1448630",
+      "fecha": "2019-08",
+      "confianza": "baja",
+      "origen": "directo",
+      "nota": "\"En un horario normal, cada siete minutos\". De 23:00 a 05:00, cada hora. Es de 2019 y de la ruta San Pedro a Kellumani. No hay cifra oficial actual."
+    },
+    "cadaFinDeSemana": {
+      "valor": 3000,
+      "unidad": "s",
+      "fuente": "https://www.eldiario.net/",
+      "fecha": "2026-05-02",
+      "confianza": "baja",
+      "origen": "resumen",
+      "nota": "El Diario: el intervalo subio de 20 a 50 min en fines de semana y feriados. Era epoca de falta de diesel."
+    },
+    "horario": {
+      "valor": null,
+      "unidad": "HH:MM",
+      "fuente": null,
+      "fecha": null,
+      "confianza": "baja",
+      "origen": "supuesto",
+      "nota": "No hay un horario oficial actual por ruta."
+    },
+    "velocidad": {
+      "valor": 13.6,
+      "unidad": "km/h",
+      "fuente": "https://eju.tv/?p=407665",
+      "fecha": "2014-03",
+      "confianza": "baja",
+      "origen": "derivado",
+      "nota": "15 km en 66 min, plaza Camacho a calle 63 de Chasquipampa."
+    }
+  },
+  "laPaz": {
+    "desde": {
+      "valor": "2025-12-24",
+      "unidad": "fecha",
+      "fuente": "https://unitel.bo/noticias/economia/fijan-tarifas-transitorias-para-el-transporte-publico-en-la-paz-y-el-alto-conozca-los-montos-LM18723019",
+      "fecha": "2025-12-24",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": "Tarifa transitoria, \"hasta que realicemos un nuevo estudio\". Sin cambios al 2026-10-05: https://www.eldia.com.bo/2026-10-05/pais/la-paz-descarta-ajuste-de-pasajes-mientras-otras-ciudades-elevan-tarifas-y-aplican-medidas-transitorias.html"
+    },
+    "minibus": {
+      "corto": {
+        "valor": 300,
+        "unidad": "centavos",
+        "fuente": "https://erbol.com.bo/gente/alcald%C3%ADa-de-la-paz-choferes-y-juntas-vecinales-fijan-que-el-pasaje-en-minibuses-ser%C3%A1-entre-bs",
+        "fecha": "2025-12-24",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": ""
+      },
+      "largo": {
+        "valor": 350,
+        "unidad": "centavos",
+        "fuente": "https://erbol.com.bo/gente/alcald%C3%ADa-de-la-paz-choferes-y-juntas-vecinales-fijan-que-el-pasaje-en-minibuses-ser%C3%A1-entre-bs",
+        "fecha": "2025-12-24",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": "El 2026-12-01 los usuarios seguian citando Bs 3,50 a la zona Sur."
+      },
+      "cortoNoche": {
+        "valor": 330,
+        "unidad": "centavos",
+        "fuente": "https://erbol.com.bo/gente/alcald%C3%ADa-de-la-paz-choferes-y-juntas-vecinales-fijan-que-el-pasaje-en-minibuses-ser%C3%A1-entre-bs",
+        "fecha": "2025-12-24",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": ""
+      },
+      "largoNoche": {
+        "valor": 380,
+        "unidad": "centavos",
+        "fuente": "https://erbol.com.bo/gente/alcald%C3%ADa-de-la-paz-choferes-y-juntas-vecinales-fijan-que-el-pasaje-en-minibuses-ser%C3%A1-entre-bs",
+        "fecha": "2025-12-24",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": ""
+      },
+      "cortoDiferenciado": {
+        "valor": 250,
+        "unidad": "centavos",
+        "fuente": "https://erbol.com.bo/gente/alcald%C3%ADa-de-la-paz-choferes-y-juntas-vecinales-fijan-que-el-pasaje-en-minibuses-ser%C3%A1-entre-bs",
+        "fecha": "2025-12-24",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": "Escolares, adultos mayores, personas con discapacidad."
+      },
+      "largoDiferenciado": {
+        "valor": 300,
+        "unidad": "centavos",
+        "fuente": "https://erbol.com.bo/gente/alcald%C3%ADa-de-la-paz-choferes-y-juntas-vecinales-fijan-que-el-pasaje-en-minibuses-ser%C3%A1-entre-bs",
+        "fecha": "2025-12-24",
+        "confianza": "media",
+        "origen": "directo",
+        "nota": "Discutida: Unitel solo menciona Bs 2,50 y los choferes dijeron el 2026-01-30 que la unica diferenciada que reconocen es la escolar de Bs 2,50."
+      }
+    },
+    "micro": {
+      "dia": {
+        "valor": 250,
+        "unidad": "centavos",
+        "fuente": "https://erbol.com.bo/gente/alcald%C3%ADa-de-la-paz-choferes-y-juntas-vecinales-fijan-que-el-pasaje-en-minibuses-ser%C3%A1-entre-bs",
+        "fecha": "2025-12-24",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": "Plana."
+      },
+      "noche": {
+        "valor": 280,
+        "unidad": "centavos",
+        "fuente": "https://erbol.com.bo/gente/alcald%C3%ADa-de-la-paz-choferes-y-juntas-vecinales-fijan-que-el-pasaje-en-minibuses-ser%C3%A1-entre-bs",
+        "fecha": "2025-12-24",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": ""
+      },
+      "diferenciado": {
+        "valor": 180,
+        "unidad": "centavos",
+        "fuente": "https://erbol.com.bo/gente/alcald%C3%ADa-de-la-paz-choferes-y-juntas-vecinales-fijan-que-el-pasaje-en-minibuses-ser%C3%A1-entre-bs",
+        "fecha": "2025-12-24",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": ""
+      }
+    },
+    "trufi": {
+      "zonalCorto": {
+        "valor": 250,
+        "unidad": "centavos",
+        "fuente": "https://www.urgente.bo/noticia/la-alcaldia-de-la-paz-define-en-bs-3-00-la-tarifa-de-minibuses-para-tramos-cortos-y-bs-3-50",
+        "fecha": "2025-12-24",
+        "confianza": "media",
+        "origen": "directo",
+        "nota": "Segun el estudio de 2025, solo lo cobran tres lineas: Bajo Seguencoma, Bolognia y Gallardo."
+      },
+      "zonal": {
+        "valor": 300,
+        "unidad": "centavos",
+        "fuente": "https://www.urgente.bo/noticia/la-alcaldia-de-la-paz-define-en-bs-3-00-la-tarifa-de-minibuses-para-tramos-cortos-y-bs-3-50",
+        "fecha": "2025-12-24",
+        "confianza": "media",
+        "origen": "directo",
+        "nota": "Urgente lo llama \"corto\"."
+      },
+      "largo": {
+        "valor": 400,
+        "unidad": "centavos",
+        "fuente": "https://www.urgente.bo/noticia/la-alcaldia-de-la-paz-define-en-bs-3-00-la-tarifa-de-minibuses-para-tramos-cortos-y-bs-3-50",
+        "fecha": "2025-12-24",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": ""
+      },
+      "extralargo": {
+        "valor": 450,
+        "unidad": "centavos",
+        "fuente": "https://www.urgente.bo/noticia/la-alcaldia-de-la-paz-define-en-bs-3-00-la-tarifa-de-minibuses-para-tramos-cortos-y-bs-3-50",
+        "fecha": "2025-12-24",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": ""
+      }
+    },
+    "nocheDesde": {
+      "valor": "21:00",
+      "unidad": "HH:MM",
+      "fuente": "https://erbol.com.bo/gente/alcald%C3%ADa-de-la-paz-choferes-y-juntas-vecinales-fijan-que-el-pasaje-en-minibuses-ser%C3%A1-entre-bs",
+      "fecha": "2025-12-24",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": ""
+    },
+    "nocheHasta": {
+      "valor": "06:00",
+      "unidad": "HH:MM",
+      "fuente": "https://brujuladigital.net/docs/news/es/43175_estudio-tecnico-de-la-alcaldia-de-la-paz-establece-tarifa-maxima-para-minibuses-de-bs-318-y-de-bs-340-para-trufis-1.pdf",
+      "fecha": "2025",
+      "confianza": "baja",
+      "origen": "directo",
+      "nota": "Viene de un reglamento anterior. El acuerdo de 2025 no lo repite."
+    },
+    "reglaLargo": {
+      "valor": "cruza-hito",
+      "unidad": "regla",
+      "fuente": "https://erbol.com.bo/gente/horas-del-paro-de-48-horas-la-alcald%C3%ADa-de-la-paz-define-nuevas-tarifas-para-el-transporte",
+      "fecha": "2025-02-25",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": "Largo = pasar la curva de Holguin, entre el Norte y el Sur. No depende de los metros. La definicion es de la tarifa de febrero de 2025; el acuerdo de diciembre no la cambia ni la repite. El Deber (2025-12-23) dice lo mismo con otras palabras: \"del centro a la zona Sur\". Los choferes, el 2026-01-30, tambien dan Bs 3,50 a la zona Sur."
+    },
+    "hitoLargo": {
+      "valor": [
+        -16.5198,
+        -68.1162
+      ],
+      "unidad": "lat,lon",
+      "fuente": "https://www.openstreetmap.org/",
+      "fecha": "2026-12",
+      "confianza": "media",
+      "origen": "derivado",
+      "nota": "Parada \"Curva de Holguin\" en OpenStreetMap, junto a la estacion Libertador. Falta dibujar la linea que se cruza en cada avenida."
+    },
+    "reglaExtralargoTrufi": {
+      "valor": {
+        "cuantos": 2,
+        "puntos": [
+          "Iglesia de San Miguel (calle 21 de Calacoto)",
+          "Puente de ingreso a Koani",
+          "Puente de ingreso a Irpavi",
+          "Ingreso al Estado Mayor (Av. Saavedra)",
+          "Lucas Jaimes y Villalobos",
+          "Plaza Isabel La Catolica",
+          "Puerta del coliseo de la UMSA (Federico Zuazo)"
+        ]
+      },
+      "unidad": "regla",
+      "fuente": "https://brujuladigital.net/docs/news/es/43175_estudio-tecnico-de-la-alcaldia-de-la-paz-establece-tarifa-maxima-para-minibuses-de-bs-318-y-de-bs-340-para-trufis-1.pdf",
+      "fecha": "2025",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": "Se cobra extralargo al pasar por dos de estos siete puntos. El estudio admite que los usuarios se confunden y que el mismo tramo se cobra distinto. Solo trufis entre Sur, Centro y Miraflores."
+    }
+  },
+  "elAlto": {
+    "minibusCorto": {
+      "valor": 200,
+      "unidad": "centavos",
+      "fuente": "https://erbol.com.bo/econom%C3%ADa/alcald%C3%ADa-de-el-alto-y-los-choferes-acuerdan-escala-tarifaria-transitoria",
+      "fecha": "2025-12-24",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": "Es lo que acordo la alcaldia y lo que cobran. El Concejo lo anulo el 2026-01-30 y fijo Bs 1,50: https://unitel.bo/noticias/sociedad/el-alto-concejo-municipal-abroga-incremento-y-pasaje-urbano-vuelve-a-bs-150-CL19124556 . Los choferes siguieron en Bs 2."
+    },
+    "minibusLargo": {
+      "valor": 250,
+      "unidad": "centavos",
+      "fuente": "https://erbol.com.bo/econom%C3%ADa/alcald%C3%ADa-de-el-alto-y-los-choferes-acuerdan-escala-tarifaria-transitoria",
+      "fecha": "2025-12-24",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": "No se encontro que es \"largo\" en El Alto."
+    },
+    "legalSegunConcejo": {
+      "valor": 150,
+      "unidad": "centavos",
+      "fuente": "https://unitel.bo/noticias/sociedad/el-alto-concejo-municipal-abroga-incremento-y-pasaje-urbano-vuelve-a-bs-150-CL19124556",
+      "fecha": "2026-01-30",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": "Tarifa unica; diferenciada, Bs 1."
+    },
+    "micro": {
+      "valor": 200,
+      "unidad": "centavos",
+      "fuente": "https://erbol.com.bo/econom%C3%ADa/alcald%C3%ADa-de-el-alto-y-los-choferes-acuerdan-escala-tarifaria-transitoria",
+      "fecha": "2025-12-24",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": ""
+    },
+    "trufi": {
+      "valor": 250,
+      "unidad": "centavos",
+      "fuente": "https://erbol.com.bo/econom%C3%ADa/alcald%C3%ADa-de-el-alto-y-los-choferes-acuerdan-escala-tarifaria-transitoria",
+      "fecha": "2025-12-24",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": ""
+    },
+    "escolar": {
+      "valor": 150,
+      "unidad": "centavos",
+      "fuente": "https://www.noticiasfides.com/economia/choferes-acuerdan-el-pasaje-escolar-en-bs-2-50-para-la-ciudad-de-la-paz-y-bs-1-50-en-el-alto",
+      "fecha": "2026-01-30",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": "Lo anuncio el dirigente de los choferes de El Alto."
+    },
+    "recargoNoche": {
+      "valor": 0,
+      "unidad": "centavos",
+      "fuente": "https://unitel.bo/noticias/economia/fijan-tarifas-transitorias-para-el-transporte-publico-en-la-paz-y-el-alto-conozca-los-montos-LM18723019",
+      "fecha": "2025-12-24",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": "El acuerdo elimina la tarifa nocturna."
+    },
+    "alcaldiaSeptiembre2026": {
+      "valor": "Sin alza",
+      "unidad": "estado",
+      "fuente": "https://ranbolivia.com/2026/09/29/roca-rechaza-alza-de-pasajes-en-el-alto-el-transporte-funciona-con-gnv/",
+      "fecha": "2026-09-29",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": "El alcalde descarto subir el pasaje. La nota no da montos."
+    }
+  },
+  "entreCiudades": {
+    "legal": {
+      "valor": 200,
+      "unidad": "centavos",
+      "fuente": "https://eju.tv/?p=4531929",
+      "fecha": "2025-02",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": "Decreto Departamental 086/2016. Entre paradas fijadas: Ceja y San Francisco, Perez Velasco o San Pedro."
+    },
+    "legalMasLejos": {
+      "valor": 250,
+      "unidad": "centavos",
+      "fuente": "https://eju.tv/?p=4531929",
+      "fecha": "2025-02",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": "Pasando esas paradas."
+    },
+    "cobrado": {
+      "valor": [
+        400,
+        450
+      ],
+      "unidad": "centavos",
+      "fuente": "https://eldeber.com.bo/pais/suben-pasajes-todo-pais-tarifas-dispares-acuerdos-transitorios_1766505748",
+      "fecha": "2025-12-23",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": "Es del dia anterior a los acuerdos. La misma nota daba para La Paz 3 a 3,50 el corto y 4 a 4,50 el largo, y al dia siguiente quedaron en 3 y 3,50. Puede ser un precio del momento del conflicto."
+    },
+    "paraElMotor": {
+      "valor": 350,
+      "unidad": "centavos",
+      "fuente": "https://eju.tv/2025/02/la-paz-el-alto-los-choferes-interciudad-aprovecharon-para-aumentar-los-precios-de-los-pasajes/",
+      "fecha": "2025-02",
+      "confianza": "baja",
+      "origen": "supuesto",
+      "nota": "No hay cifra de 2026 para Ceja-centro. Se propone 3,50: es lo mas alto que se cobraba en febrero de 2025 y es igual al tramo largo de La Paz. Los 4 a 4,50 son de un dia antes de los acuerdos. Mostrar como aproximado, con el rango de Bs 3 a 4,50. Antes decia 400."
+    },
+    "rango": {
+      "valor": [
+        300,
+        450
+      ],
+      "unidad": "centavos",
+      "fuente": "https://eldeber.com.bo/pais/suben-pasajes-todo-pais-tarifas-dispares-acuerdos-transitorios_1766505748",
+      "fecha": "2025-12-23",
+      "confianza": "baja",
+      "origen": "derivado",
+      "nota": "Junta lo publicado entre febrero de 2025 y diciembre de 2026. El minimo es de https://eju.tv/2025/02/la-paz-el-alto-los-choferes-interciudad-aprovecharon-para-aumentar-los-precios-de-los-pasajes/ y del minibus 212; el maximo, de El Deber."
+    },
+    "historial": [
+      {
+        "valor": [
+          200,
+          250
+        ],
+        "unidad": "centavos",
+        "fuente": "https://www.urgente.bo/noticia/el-50-de-minibuses-de-el-alto-tiene-sus-rutas-que-incluye-la-ciudad-de-la-paz",
+        "fecha": "2022-09-20",
+        "confianza": "media",
+        "origen": "directo",
+        "nota": "Ceja-Perez Velasco. Hasta Villa Fatima o el Estado Mayor, Bs 3 cuando hay mucha gente."
+      },
+      {
+        "valor": [
+          300,
+          350
+        ],
+        "unidad": "centavos",
+        "fuente": "https://eju.tv/2025/02/la-paz-el-alto-los-choferes-interciudad-aprovecharon-para-aumentar-los-precios-de-los-pasajes/",
+        "fecha": "2025-02",
+        "confianza": "media",
+        "origen": "directo",
+        "nota": "Ceja-Perez Velasco, \"dependiendo del punto final\"."
+      },
+      {
+        "valor": [
+          400,
+          450
+        ],
+        "unidad": "centavos",
+        "fuente": "https://eldeber.com.bo/pais/suben-pasajes-todo-pais-tarifas-dispares-acuerdos-transitorios_1766505748",
+        "fecha": "2025-12-23",
+        "confianza": "media",
+        "origen": "directo",
+        "nota": "Un dia antes de los acuerdos."
+      },
+      {
+        "valor": 300,
+        "unidad": "centavos",
+        "fuente": "https://www.viajablog.com/como-ir-del-aeropuerto-de-la-paz-al-centro-taxi-minibus-y-teleferico/",
+        "fecha": "2026-08-13",
+        "confianza": "baja",
+        "origen": "directo",
+        "nota": "Minibus 212, aeropuerto-centro. Blog de viajes."
+      },
+      {
+        "valor": [
+          300,
+          400
+        ],
+        "unidad": "centavos",
+        "fuente": "https://www.turismolapaz.com/en/el-alto-airport-la-paz/",
+        "fecha": "2026-12-22",
+        "confianza": "baja",
+        "origen": "directo",
+        "nota": "Minibus 212. La guia dice \"Sept 2026\", pero su version en espanol admite que es tarifa de 2024-2025. Sobre los minibuses de la Ceja dice que no pudo verificar una tarifa de 2026."
+      }
+    ],
+    "negociacionGobernacion": {
+      "valor": "Sin resultado publicado",
+      "unidad": "estado",
+      "fuente": "https://elaltodigital.com/avanza-en-consenso-la-definicion-de-tarifas-del-transporte-interprovincial-e-interciudad-de-la-paz-y-el-alto/",
+      "fecha": "2026-02-03",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": "La Gobernacion seguia negociando la tarifa entre ciudades: \"El avance del dialogo discurre por el 40%\". No se encontro como termino."
+    },
+    "elAltoZonaSur": {
+      "valor": null,
+      "unidad": "centavos",
+      "fuente": null,
+      "fecha": "2026-12-25",
+      "confianza": "baja",
+      "origen": "sin dato",
+      "nota": "No se encontro ninguna fuente. Si son dos vehiculos, se suman los dos pasajes."
+    }
+  },
+  "minibusServicio": {
+    "esperaMedia": {
+      "valor": 618,
+      "unidad": "s",
+      "fuente": "https://brujuladigital.net/docs/news/es/43175_estudio-tecnico-de-la-alcaldia-de-la-paz-establece-tarifa-maxima-para-minibuses-de-bs-318-y-de-bs-340-para-trufis-1.pdf",
+      "fecha": "2025",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": "10,3 min de ida; 11,1 de vuelta. Encuesta municipal, en La Paz."
+    },
+    "esperaPorZona": {
+      "valor": {
+        "Mallasa": 942,
+        "San Antonio": 696,
+        "Sur": 642,
+        "Max Paredes": 606,
+        "laMenor": 468,
+        "Cotahuma": 582,
+        "Periférica": 582,
+        "Centro": 468
+      },
+      "unidad": "s",
+      "fuente": "https://brujuladigital.net/docs/news/es/43175_estudio-tecnico-de-la-alcaldia-de-la-paz-establece-tarifa-maxima-para-minibuses-de-bs-318-y-de-bs-340-para-trufis-1.pdf",
+      "fecha": "2025",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": "Encuesta, viaje de ida. laMenor es la del Centro."
+    },
+    "cadaPorNorma": {
+      "valor": {
+        "pico": 180,
+        "valle": 300
+      },
+      "unidad": "s",
+      "fuente": "https://brujuladigital.net/docs/news/es/43175_estudio-tecnico-de-la-alcaldia-de-la-paz-establece-tarifa-maxima-para-minibuses-de-bs-318-y-de-bs-340-para-trufis-1.pdf",
+      "fecha": "2025",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": "Es lo que manda la norma, no lo que pasa."
+    },
+    "cadaReal": {
+      "valor": {
+        "pico": [
+          60,
+          1200
+        ],
+        "valle": [
+          900,
+          3600
+        ]
+      },
+      "unidad": "s",
+      "fuente": "https://brujuladigital.net/docs/news/es/43175_estudio-tecnico-de-la-alcaldia-de-la-paz-establece-tarifa-maxima-para-minibuses-de-bs-318-y-de-bs-340-para-trufis-1.pdf",
+      "fecha": "2025",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": "Rangos observados."
+    },
+    "cadaEquivalente": {
+      "valor": 1236,
+      "unidad": "s",
+      "fuente": "https://brujuladigital.net/docs/news/es/43175_estudio-tecnico-de-la-alcaldia-de-la-paz-establece-tarifa-maxima-para-minibuses-de-bs-318-y-de-bs-340-para-trufis-1.pdf",
+      "fecha": "2025",
+      "confianza": "baja",
+      "origen": "supuesto",
+      "nota": "El doble de la espera media, porque el motor espera la mitad de cada. Es para una linea sola y la encuesta no separa por hora."
+    },
+    "horarioPorNorma": {
+      "valor": {
+        "lunesAViernes": [
+          "06:40",
+          "22:00"
+        ],
+        "sabadoDomingoFeriado": [
+          "07:00",
+          "21:00"
+        ],
+        "rutasNocturnas": [
+          "18:00",
+          "23:59"
+        ]
+      },
+      "unidad": "HH:MM",
+      "fuente": "http://sitservicios.lapaz.bo/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application/json&typeName=movilidad:rutas_recorridos",
+      "fecha": "2019",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": "49 de 921 recorridos son nocturnos. Solo el 11 % de las rutas cumple su horario segun el estudio de 2025."
+    },
+    "rutasQueCumplenElRecorrido": {
+      "valor": [
+        158,
+        572
+      ],
+      "unidad": "rutas",
+      "fuente": "https://brujuladigital.net/docs/news/es/43175_estudio-tecnico-de-la-alcaldia-de-la-paz-establece-tarifa-maxima-para-minibuses-de-bs-318-y-de-bs-340-para-trufis-1.pdf",
+      "fecha": "2025",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": "158 de 572. El resto corta el recorrido (trameaje)."
+    },
+    "velocidad": {
+      "minibus": {
+        "valor": 9.7,
+        "unidad": "km/h",
+        "fuente": "https://brujuladigital.net/docs/news/es/43175_estudio-tecnico-de-la-alcaldia-de-la-paz-establece-tarifa-maxima-para-minibuses-de-bs-318-y-de-bs-340-para-trufis-1.pdf",
+        "fecha": "2025",
+        "confianza": "media",
+        "origen": "derivado",
+        "nota": "Largo medio de ida y vuelta dividido por el tiempo medio de vuelta completa, de lunes a viernes. Puede incluir paradas en la terminal."
+      },
+      "micro": {
+        "valor": 7.5,
+        "unidad": "km/h",
+        "fuente": "https://brujuladigital.net/docs/news/es/43175_estudio-tecnico-de-la-alcaldia-de-la-paz-establece-tarifa-maxima-para-minibuses-de-bs-318-y-de-bs-340-para-trufis-1.pdf",
+        "fecha": "2025",
+        "confianza": "media",
+        "origen": "derivado",
+        "nota": "Largo medio de ida y vuelta dividido por el tiempo medio de vuelta completa, de lunes a viernes. Puede incluir paradas en la terminal."
+      },
+      "bus": {
+        "valor": 10.1,
+        "unidad": "km/h",
+        "fuente": "https://brujuladigital.net/docs/news/es/43175_estudio-tecnico-de-la-alcaldia-de-la-paz-establece-tarifa-maxima-para-minibuses-de-bs-318-y-de-bs-340-para-trufis-1.pdf",
+        "fecha": "2025",
+        "confianza": "media",
+        "origen": "derivado",
+        "nota": "Largo medio de ida y vuelta dividido por el tiempo medio de vuelta completa, de lunes a viernes. Puede incluir paradas en la terminal."
+      },
+      "trufi": {
+        "valor": 10.8,
+        "unidad": "km/h",
+        "fuente": "https://brujuladigital.net/docs/news/es/43175_estudio-tecnico-de-la-alcaldia-de-la-paz-establece-tarifa-maxima-para-minibuses-de-bs-318-y-de-bs-340-para-trufis-1.pdf",
+        "fecha": "2025",
+        "confianza": "media",
+        "origen": "derivado",
+        "nota": "Largo medio de ida y vuelta dividido por el tiempo medio de vuelta completa, de lunes a viernes. Puede incluir paradas en la terminal."
+      }
+    },
+    "velocidadCentroPico": {
+      "valor": [
+        3,
+        7
+      ],
+      "unidad": "km/h",
+      "fuente": "https://es.slideshare.net/MinAutonomia/transporte-en-la-ciudad-de-la-paz-panel-vi",
+      "fecha": "2013",
+      "confianza": "baja",
+      "origen": "resumen",
+      "nota": "La alcaldia dijo 3 km/h en el centro; un trabajo de la UMSA, de 3 a 7."
+    },
+    "velocidadPlan2019": {
+      "valor": 20,
+      "unidad": "km/h",
+      "fuente": "http://sitservicios.lapaz.bo/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application/json&typeName=movilidad:rutas_recorridos",
+      "fecha": "2019",
+      "confianza": "baja",
+      "origen": "derivado",
+      "nota": "Lo que supone la alcaldia en el papel (28 en trufi, 15 en micro). Es el doble de lo medido: no usar."
+    },
+    "viajeMedio": {
+      "valor": 1800,
+      "unidad": "s",
+      "fuente": "https://brujuladigital.net/docs/news/es/43175_estudio-tecnico-de-la-alcaldia-de-la-paz-establece-tarifa-maxima-para-minibuses-de-bs-318-y-de-bs-340-para-trufis-1.pdf",
+      "fecha": "2025",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": "Encuesta. Mallasa 45 min, Sur 40, Centro 25 de ida y 20 de vuelta."
+    },
+    "subeYBajaEnCualquierPunto": {
+      "valor": true,
+      "unidad": "si o no",
+      "fuente": "https://brujuladigital.net/docs/news/es/43175_estudio-tecnico-de-la-alcaldia-de-la-paz-establece-tarifa-maxima-para-minibuses-de-bs-318-y-de-bs-340-para-trufis-1.pdf",
+      "fecha": "2025",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": "\"No estan sujetos a paradas establecidas\". El Codigo de Transito lo prohibe fuera de los lugares autorizados, pero es lo habitual."
+    },
+    "autopistaParadas": {
+      "valor": "En las pasarelas",
+      "unidad": "lugar",
+      "fuente": "https://correodelsur.com/seguridad/20221004_la-paz-el-alto-cuatro-heridos-tras-colision-multiple.html",
+      "fecha": "2022-10-04",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": "Suben gente en la primera pasarela y esperan en las pasarelas (Exito Noticias, 2026-12-03). No se encontro una lista. Bajar en cualquier punto de la Autopista: sin confirmar."
+    },
+    "esperaPorZonaVuelta": {
+      "valor": {
+        "Cotahuma": 636,
+        "Max Paredes": 642,
+        "Periférica": 690,
+        "San Antonio": 738,
+        "Sur": 684,
+        "Mallasa": 804,
+        "Centro": 540
+      },
+      "unidad": "s",
+      "fuente": "https://brujuladigital.net/docs/news/es/43175_estudio-tecnico-de-la-alcaldia-de-la-paz-establece-tarifa-maxima-para-minibuses-de-bs-318-y-de-bs-340-para-trufis-1.pdf",
+      "fecha": "2025",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": "Encuesta, viaje de vuelta."
+    },
+    "viajePorZona": {
+      "valor": {
+        "Cotahuma": 1500,
+        "Max Paredes": 1800,
+        "Periférica": 1800,
+        "San Antonio": 1800,
+        "Sur": 2400,
+        "Mallasa": 2700,
+        "Centro": 1500
+      },
+      "unidad": "s",
+      "fuente": "https://brujuladigital.net/docs/news/es/43175_estudio-tecnico-de-la-alcaldia-de-la-paz-establece-tarifa-maxima-para-minibuses-de-bs-318-y-de-bs-340-para-trufis-1.pdf",
+      "fecha": "2025",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": "Encuesta, viaje de ida, arriba del vehiculo."
+    },
+    "viajePorZonaVuelta": {
+      "valor": {
+        "Cotahuma": 1500,
+        "Max Paredes": 1800,
+        "Periférica": 1500,
+        "San Antonio": 1800,
+        "Sur": 2400,
+        "Mallasa": 2700,
+        "Centro": 1200
+      },
+      "unidad": "s",
+      "fuente": "https://brujuladigital.net/docs/news/es/43175_estudio-tecnico-de-la-alcaldia-de-la-paz-establece-tarifa-maxima-para-minibuses-de-bs-318-y-de-bs-340-para-trufis-1.pdf",
+      "fecha": "2025",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": "Encuesta, viaje de vuelta."
+    },
+    "vueltaCompleta": {
+      "valor": {
+        "lunesAViernes": {
+          "bus": 7320,
+          "micro": 10080,
+          "minibus": 9540,
+          "trufi": 5880
+        },
+        "sabado": {
+          "bus": 5580,
+          "micro": 9900,
+          "minibus": 9480,
+          "trufi": 5820
+        },
+        "domingo": {
+          "bus": 6600,
+          "micro": 8520,
+          "minibus": 8220,
+          "trufi": 5220
+        }
+      },
+      "unidad": "s",
+      "fuente": "https://brujuladigital.net/docs/news/es/43175_estudio-tecnico-de-la-alcaldia-de-la-paz-establece-tarifa-maxima-para-minibuses-de-bs-318-y-de-bs-340-para-trufis-1.pdf",
+      "fecha": "2025",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": "Ida y vuelta, media. El domingo el minibus tarda 14 % menos que de lunes a viernes."
+    },
+    "velocidadPorZonaUHora": {
+      "valor": null,
+      "unidad": "km/h",
+      "fuente": "https://brujuladigital.net/docs/news/es/43175_estudio-tecnico-de-la-alcaldia-de-la-paz-establece-tarifa-maxima-para-minibuses-de-bs-318-y-de-bs-340-para-trufis-1.pdf",
+      "fecha": "2025",
+      "confianza": "alta",
+      "origen": "sin dato",
+      "nota": "El estudio de 2025 no trae velocidades por zona ni por hora. No se encontraron en otra fuente."
+    }
+  },
+  "bloqueos": {
+    "conflictosDepartamentoLaPaz2026": {
+      "valor": {
+        "trimestre1": 47,
+        "trimestre2": 91,
+        "trimestre3": 30
+      },
+      "unidad": "conflictos",
+      "fuente": "https://www.defensoria.gob.bo/",
+      "fecha": "2026",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": "Todo el departamento, no la ciudad, y no todos son bloqueos."
+    },
+    "bloqueosPais2026": {
+      "valor": {
+        "trimestre1": 60,
+        "trimestre2": 89,
+        "trimestre3": 21
+      },
+      "unidad": "conflictos con bloqueo",
+      "fuente": "https://www.defensoria.gob.bo/",
+      "fecha": "2026",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": "En el tercer trimestre regia un estado de excepcion que prohibia bloquear."
+    },
+    "puntosUnDiaDeParo": {
+      "valor": 88,
+      "unidad": "puntos",
+      "fuente": "https://www.reduno.com.bo/noticias/mas-de-80-puntos-de-bloqueo-se-registran-en-la-paz-y-el-alto-2026558265",
+      "fecha": "2026-05-05",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": "44 en La Paz y mas de 40 en El Alto. Paro de choferes: casi no habia minibuses en ninguna parte."
+    },
+    "horasPerdidasPorSemana": {
+      "valor": 2.93,
+      "unidad": "h",
+      "fuente": "https://brujuladigital.net/docs/news/es/43175_estudio-tecnico-de-la-alcaldia-de-la-paz-establece-tarifa-maxima-para-minibuses-de-bs-318-y-de-bs-340-para-trufis-1.pdf",
+      "fecha": "2025",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": "Por chofer, en marchas y bloqueos."
+    },
+    "estadoDeExcepcionHasta": {
+      "valor": "2026-12-17",
+      "unidad": "fecha",
+      "fuente": "https://www.latintimes.com/bolivias-180-day-state-exception-ends-government-eyes-january-talks-new-decree-602942",
+      "fecha": "2026-12-18",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": "Termino, y con el la prohibicion de bloquear. El gobierno evalua pedir otro en enero."
+    }
+  },
+  "viajesPublicados": [
+    {
+      "origenViaje": "Plaza Camacho",
+      "destinoViaje": "Calle 63 de Chasquipampa",
+      "modo": "pumakatari",
+      "valor": [
+        3960,
+        4020
+      ],
+      "unidad": "s",
+      "fuente": "https://eju.tv/?p=407665",
+      "fecha": "2014-03",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": "15 km. Lo planeado eran 45 min."
+    },
+    {
+      "origenViaje": "San Pedro",
+      "destinoViaje": "Kellumani",
+      "modo": "pumakatari",
+      "valor": [
+        3600,
+        5400
+      ],
+      "unidad": "s",
+      "fuente": "https://eju.tv/?p=1448630",
+      "fecha": "2019-08",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": "90 en hora pico, 60 con poco trafico."
+    },
+    {
+      "origenViaje": "San Pedro",
+      "destinoViaje": "Calle 21 de San Miguel",
+      "modo": "pumakatari",
+      "valor": [
+        3300,
+        3300
+      ],
+      "unidad": "s",
+      "fuente": "https://eju.tv/?p=1448630",
+      "fecha": "2019-08",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": "Hora pico."
+    },
+    {
+      "origenViaje": "Cancha Zapata",
+      "destinoViaje": "Laguna de Cota Cota",
+      "modo": "pumakatari",
+      "valor": [
+        2400,
+        3000
+      ],
+      "unidad": "s",
+      "fuente": "http://geobiker.blogspot.com/2014/05/",
+      "fecha": "2014-05",
+      "confianza": "baja",
+      "origen": "directo",
+      "nota": "Blog personal."
+    },
+    {
+      "origenViaje": "Ceja",
+      "destinoViaje": "Perez Velasco",
+      "modo": "minibus",
+      "valor": [
+        1200,
+        1200
+      ],
+      "unidad": "s",
+      "fuente": "https://www.noticiasfides.com/nacional/sociedad/viaje-en-el-teleferico-se-incrementa-de-3-a-5-minutos-en-horarios-de-poca-afluencia-de-gente--348397-348381",
+      "fecha": "2014-12-07",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": "Aproximado."
+    },
+    {
+      "origenViaje": "Ceja",
+      "destinoViaje": "Perez Velasco",
+      "modo": "minibus",
+      "valor": [
+        600,
+        2700
+      ],
+      "unidad": "s",
+      "fuente": "https://hemeroteca.larazon.bo/sociedad/2016/07/05/el-recorrido-de-la-autopista-la-paz-el-alto-demora-hasta-tres-veces-mas/",
+      "fecha": "2016-07-05",
+      "confianza": "baja",
+      "origen": "resumen",
+      "nota": "De 10 a 15 antes de las obras de la Autopista; 45 o mas durante las obras."
+    },
+    {
+      "origenViaje": "Av. 6 de Agosto",
+      "destinoViaje": "Cota Cota",
+      "modo": "minibus",
+      "valor": [
+        1800,
+        2400
+      ],
+      "unidad": "s",
+      "fuente": "http://geobiker.blogspot.com/2014/05/",
+      "fecha": "2014-05",
+      "confianza": "baja",
+      "origen": "directo",
+      "nota": "Hora pico, sin los 3 a 10 min de espera. Blog personal."
+    },
+    {
+      "origenViaje": "Av. 6 de Agosto (ex nudo Villazon)",
+      "destinoViaje": "Final de San Jorge",
+      "modo": "vehiculo en trancadera",
+      "valor": [
+        1200,
+        2700
+      ],
+      "unidad": "s",
+      "fuente": "https://www.vision360.bo/noticias/2025/10/13/33105-cierres-viales-colas-y-conflictos-el-trafico-asfixia-a-la-ciudad-de-la-paz",
+      "fecha": "2025-10-13",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": ""
+    },
+    {
+      "origenViaje": "Av. 20 de Octubre y Romecin Campos",
+      "destinoViaje": "Plaza San Pedro",
+      "modo": "vehiculo en trancadera",
+      "valor": [
+        1800,
+        1800
+      ],
+      "unidad": "s",
+      "fuente": "https://www.vision360.bo/noticias/2025/10/13/33105-cierres-viales-colas-y-conflictos-el-trafico-asfixia-a-la-ciudad-de-la-paz",
+      "fecha": "2025-10-13",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": "La nota dice \"mas de 30\"."
+    },
+    {
+      "origenViaje": "Ventilla",
+      "destinoViaje": "Ceja",
+      "modo": "minibus",
+      "valor": [
+        2700,
+        2700
+      ],
+      "unidad": "s",
+      "fuente": "https://eju.tv/2021/09/choferes-imponen-su-ley-en-el-alto-fijan-rutas-y-precios-y-multiplican-trameajes/",
+      "fecha": "2021-09",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": "Dos minibuses, por Senkata."
+    },
+    {
+      "origenViaje": "Aeropuerto de El Alto",
+      "destinoViaje": "Centro de La Paz",
+      "modo": "minibus 212",
+      "valor": [
+        2700,
+        3600
+      ],
+      "unidad": "s",
+      "fuente": "https://www.viajablog.com/como-ir-del-aeropuerto-de-la-paz-al-centro-taxi-minibus-y-teleferico/",
+      "fecha": "2026-08-13",
+      "confianza": "baja",
+      "origen": "directo",
+      "nota": "Blog de viajes."
+    },
+    {
+      "origenViaje": "Aeropuerto de El Alto",
+      "destinoViaje": "Centro de La Paz",
+      "modo": "taxi",
+      "valor": [
+        1200,
+        2400
+      ],
+      "unidad": "s",
+      "fuente": "https://www.viajablog.com/como-ir-del-aeropuerto-de-la-paz-al-centro-taxi-minibus-y-teleferico/",
+      "fecha": "2026-08-13",
+      "confianza": "baja",
+      "origen": "directo",
+      "nota": "Blog de viajes."
+    },
+    {
+      "origenViaje": "16 de Julio",
+      "destinoViaje": "Central",
+      "modo": "teleferico roja",
+      "valor": [
+        660,
+        660
+      ],
+      "unidad": "s",
+      "fuente": "https://www.reduno.com.bo/noticias/las-10-lineas-de-mi-teleferico-funcionan-sin-interrupciones-20251218153315",
+      "fecha": "2025-12-18",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": "En 2014 un diario midio 11,48 y 12,23 min."
+    },
+    {
+      "origenViaje": "Mirador",
+      "destinoViaje": "Libertador",
+      "modo": "teleferico amarilla",
+      "valor": [
+        1020,
+        1020
+      ],
+      "unidad": "s",
+      "fuente": "https://www.reduno.com.bo/noticias/las-10-lineas-de-mi-teleferico-funcionan-sin-interrupciones-20251218153315",
+      "fecha": "2025-12-18",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": "En 2014 un diario midio de 15 a 21 min."
+    },
+    {
+      "origenViaje": "Rio Seco",
+      "destinoViaje": "16 de Julio",
+      "modo": "teleferico azul",
+      "valor": [
+        1200,
+        1200
+      ],
+      "unidad": "s",
+      "fuente": "https://www.reduno.com.bo/noticias/las-10-lineas-de-mi-teleferico-funcionan-sin-interrupciones-20251218153315",
+      "fecha": "2025-12-18",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": ""
+    },
+    {
+      "origenViaje": "Libertador",
+      "destinoViaje": "Irpavi",
+      "modo": "teleferico verde",
+      "valor": [
+        960,
+        960
+      ],
+      "unidad": "s",
+      "fuente": "https://www.reduno.com.bo/noticias/las-10-lineas-de-mi-teleferico-funcionan-sin-interrupciones-20251218153315",
+      "fecha": "2025-12-18",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": ""
+    },
+    {
+      "origenViaje": "6 de Marzo",
+      "destinoViaje": "San Jose",
+      "modo": "teleferico morada",
+      "valor": [
+        960,
+        960
+      ],
+      "unidad": "s",
+      "fuente": "https://www.reduno.com.bo/noticias/las-10-lineas-de-mi-teleferico-funcionan-sin-interrupciones-20251218153315",
+      "fecha": "2025-12-18",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": ""
+    },
+    {
+      "origenViaje": "Aeropuerto de El Alto",
+      "destinoViaje": "Centro de La Paz",
+      "modo": "minibus 212",
+      "valor": [
+        2400,
+        3600
+      ],
+      "unidad": "s",
+      "fuente": "https://www.turismolapaz.com/en/el-alto-airport-la-paz/",
+      "fecha": "2026-12-22",
+      "confianza": "baja",
+      "origen": "directo",
+      "nota": "Guia de viaje."
+    },
+    {
+      "origenViaje": "San Roque",
+      "destinoViaje": "Ceja",
+      "modo": "minibus",
+      "valor": [
+        2100,
+        2100
+      ],
+      "unidad": "s",
+      "fuente": "https://www.urgente.bo/noticia/el-alza-de-pasajes-en-el-alto-golpea-los-mas-pobres-y-quienes-viven-mas-lejos",
+      "fecha": "2023-06-13",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": "La nota dice \"al menos 35\"."
+    }
+  ],
+  "datosAbiertos": {
+    "rutasMunicipales2025": {
+      "valor": 979,
+      "unidad": "recorridos",
+      "fuente": "http://sitservicios.lapaz.bo/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application/json&typeName=movilidad:rutas_recorridos_2025",
+      "fecha": "2025",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": "619 rutas distintas, con trazo (EPSG:32719), calles, numero, vehiculo y sindicato. Mezcla ratificadas, modificadas y nuevas. Sin licencia declarada."
+    },
+    "rutasMunicipales2019": {
+      "valor": 921,
+      "unidad": "recorridos",
+      "fuente": "http://sitservicios.lapaz.bo/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application/json&typeName=movilidad:rutas_recorridos",
+      "fecha": "2019",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": "Trae ademas horario, intervalo y tiempo del plan. Se une por codruta. Sin licencia declarada."
+    },
+    "paradasPumakatari": {
+      "valor": 635,
+      "unidad": "puntos",
+      "fuente": "http://sitservicios.lapaz.bo/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application/json&typeName=sit:paradaspumakatari2021",
+      "fecha": "2021",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": "Por ruta y sentido, con nombre. Incluye rutas agregadas despues de 2021. Sin licencia declarada."
+    },
+    "trazosPumakatari": {
+      "valor": 27,
+      "unidad": "trazos",
+      "fuente": "http://sitservicios.lapaz.bo/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application/json&typeName=sit:rutaspumakatari2021",
+      "fecha": "2024",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": "Incluye las dos alimentadoras a Irpavi. Sin licencia declarada."
+    },
+    "gtfsTeleferico": {
+      "valor": "26 estaciones",
+      "unidad": "GTFS",
+      "fuente": "https://datosbolivia.github.io/gtfs/mi-teleferico.zip",
+      "fecha": "2026-07-01",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": "Comunitario, no oficial. Vence el 2026-12-31. Domingos con el horario viejo. El repositorio no declara licencia."
+    },
+    "permisoMunicipal": {
+      "valor": "Sin licencia: no redistribuir",
+      "unidad": "estado",
+      "fuente": "http://sitservicios.lapaz.bo/geoserver/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+      "fecha": "2026-12-25",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": "El servidor dice Fees NONE y AccessConstraints NONE, pero el resto de esa ficha es el texto de fabrica de GeoServer. El portal no enlaza terminos de uso ni licencia. Hay que preguntar a la Secretaria Municipal de Movilidad y Seguridad Ciudadana, que figura como fuente de la capa."
+    }
+  },
+  "atribucion": {
+    "mapa": {
+      "valor": "© OpenStreetMap contributors",
+      "unidad": "texto",
+      "fuente": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "fecha": "2021-06-25",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": "Visible sin tocar nada, en una esquina del mapa, con enlace a https://www.openstreetmap.org/copyright . Hay que decir que es ODbL: el enlace alcanza."
+    },
+    "archivoDerivado": {
+      "valor": "Contains information from OpenStreetMap, which is made available here under the Open Database License (ODbL).",
+      "unidad": "texto",
+      "fuente": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "fecha": "2009",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": "Texto de ejemplo del punto 4.3 con el nombre puesto. El archivo derivado va bajo ODbL, con la licencia o su direccion adentro."
+    },
+    "alturas": {
+      "valor": "United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.",
+      "unidad": "texto",
+      "fuente": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "fecha": "sin fecha; leida 2026-12-24",
+      "confianza": "alta",
+      "origen": "directo",
+      "nota": "El registro de AWS pide citar ademas: \"Terrain Tiles was accessed on DATE from https://registry.opendata.aws/terrain-tiles.\""
+    }
+  },
+  "tarifaPorZona": {
+    "comoLeer": "De dia, tarifa normal, un solo vehiculo. Vale igual en los dos sentidos. valor null = sin dato.",
+    "minibus": {
+      "elAlto-elAlto": {
+        "valor": 200,
+        "unidad": "centavos",
+        "fuente": "https://erbol.com.bo/econom%C3%ADa/alcald%C3%ADa-de-el-alto-y-los-choferes-acuerdan-escala-tarifaria-transitoria",
+        "fecha": "2025-12-24",
+        "confianza": "media",
+        "origen": "directo",
+        "nota": "Largo, Bs 2,50. El Concejo dice Bs 1,50 desde el 2026-01-30."
+      },
+      "elAlto-centro": {
+        "valor": 350,
+        "unidad": "centavos",
+        "fuente": "https://eju.tv/2025/02/la-paz-el-alto-los-choferes-interciudad-aprovecharon-para-aumentar-los-precios-de-los-pasajes/",
+        "fecha": "2025-02",
+        "confianza": "baja",
+        "origen": "supuesto",
+        "nota": "No hay cifra de 2026 para Ceja-centro. Se propone 3,50: es lo mas alto que se cobraba en febrero de 2025 y es igual al tramo largo de La Paz. Los 4 a 4,50 son de un dia antes de los acuerdos. Mostrar como aproximado, con el rango de Bs 3 a 4,50. Antes decia 400."
+      },
+      "elAlto-sur": {
+        "valor": null,
+        "unidad": "centavos",
+        "fuente": null,
+        "fecha": "2026-12-25",
+        "confianza": "baja",
+        "origen": "sin dato",
+        "nota": "Sin fuente. Lo normal son dos vehiculos: entre ciudades mas Bs 3,50."
+      },
+      "centro-centro": {
+        "valor": 300,
+        "unidad": "centavos",
+        "fuente": "https://erbol.com.bo/gente/alcald%C3%ADa-de-la-paz-choferes-y-juntas-vecinales-fijan-que-el-pasaje-en-minibuses-ser%C3%A1-entre-bs",
+        "fecha": "2025-12-24",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": "Tramo corto."
+      },
+      "centro-sur": {
+        "valor": 350,
+        "unidad": "centavos",
+        "fuente": "https://www.urgente.bo/noticia/choferes-aprovechan-el-paro-del-transporte-para-realizar-cobros-excesivos-en-la-paz-y-el",
+        "fecha": "2026-12-01",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": "Tramo largo. Acuerdo del 2025-12-24 (https://erbol.com.bo/gente/alcald%C3%ADa-de-la-paz-choferes-y-juntas-vecinales-fijan-que-el-pasaje-en-minibuses-ser%C3%A1-entre-bs); Urgente repite el 2026-12-01 que lo habitual es Bs 3,50."
+      },
+      "sur-sur": {
+        "valor": 300,
+        "unidad": "centavos",
+        "fuente": "https://erbol.com.bo/gente/alcald%C3%ADa-de-la-paz-choferes-y-juntas-vecinales-fijan-que-el-pasaje-en-minibuses-ser%C3%A1-entre-bs",
+        "fecha": "2025-12-24",
+        "confianza": "alta",
+        "origen": "derivado",
+        "nota": "Tramo corto: empieza y termina en el Sur, segun https://erbol.com.bo/gente/horas-del-paro-de-48-horas-la-alcald%C3%ADa-de-la-paz-define-nuevas-tarifas-para-el-transporte"
+      }
+    },
+    "micro": {
+      "elAlto-elAlto": {
+        "valor": 200,
+        "unidad": "centavos",
+        "fuente": "https://erbol.com.bo/econom%C3%ADa/alcald%C3%ADa-de-el-alto-y-los-choferes-acuerdan-escala-tarifaria-transitoria",
+        "fecha": "2025-12-24",
+        "confianza": "media",
+        "origen": "directo",
+        "nota": "Acuerdo del 2025-12-24."
+      },
+      "elAlto-centro": {
+        "valor": null,
+        "unidad": "centavos",
+        "fuente": null,
+        "fecha": "2026-12-25",
+        "confianza": "baja",
+        "origen": "sin dato",
+        "nota": "Sin fuente."
+      },
+      "elAlto-sur": {
+        "valor": null,
+        "unidad": "centavos",
+        "fuente": null,
+        "fecha": "2026-12-25",
+        "confianza": "baja",
+        "origen": "sin dato",
+        "nota": "Sin fuente."
+      },
+      "centro-centro": {
+        "valor": 250,
+        "unidad": "centavos",
+        "fuente": "https://erbol.com.bo/gente/alcald%C3%ADa-de-la-paz-choferes-y-juntas-vecinales-fijan-que-el-pasaje-en-minibuses-ser%C3%A1-entre-bs",
+        "fecha": "2025-12-24",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": "Tarifa plana."
+      },
+      "centro-sur": {
+        "valor": 250,
+        "unidad": "centavos",
+        "fuente": "https://erbol.com.bo/gente/alcald%C3%ADa-de-la-paz-choferes-y-juntas-vecinales-fijan-que-el-pasaje-en-minibuses-ser%C3%A1-entre-bs",
+        "fecha": "2025-12-24",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": "Tarifa plana."
+      },
+      "sur-sur": {
+        "valor": 250,
+        "unidad": "centavos",
+        "fuente": "https://erbol.com.bo/gente/alcald%C3%ADa-de-la-paz-choferes-y-juntas-vecinales-fijan-que-el-pasaje-en-minibuses-ser%C3%A1-entre-bs",
+        "fecha": "2025-12-24",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": "Tarifa plana."
+      }
+    },
+    "trufi": {
+      "elAlto-elAlto": {
+        "valor": 250,
+        "unidad": "centavos",
+        "fuente": "https://erbol.com.bo/econom%C3%ADa/alcald%C3%ADa-de-el-alto-y-los-choferes-acuerdan-escala-tarifaria-transitoria",
+        "fecha": "2025-12-24",
+        "confianza": "media",
+        "origen": "directo",
+        "nota": "Acuerdo del 2025-12-24."
+      },
+      "elAlto-centro": {
+        "valor": null,
+        "unidad": "centavos",
+        "fuente": null,
+        "fecha": "2026-12-25",
+        "confianza": "baja",
+        "origen": "sin dato",
+        "nota": "Sin fuente."
+      },
+      "elAlto-sur": {
+        "valor": null,
+        "unidad": "centavos",
+        "fuente": null,
+        "fecha": "2026-12-25",
+        "confianza": "baja",
+        "origen": "sin dato",
+        "nota": "Sin fuente."
+      },
+      "centro-centro": {
+        "valor": 300,
+        "unidad": "centavos",
+        "fuente": "https://www.urgente.bo/noticia/la-alcaldia-de-la-paz-define-en-bs-3-00-la-tarifa-de-minibuses-para-tramos-cortos-y-bs-3-50",
+        "fecha": "2025-12-24",
+        "confianza": "media",
+        "origen": "derivado",
+        "nota": "Zonal. Urgente lo llama \"corto\". Que centro-centro sea zonal es lectura nuestra."
+      },
+      "centro-sur": {
+        "valor": 400,
+        "unidad": "centavos",
+        "fuente": "https://www.urgente.bo/noticia/la-alcaldia-de-la-paz-define-en-bs-3-00-la-tarifa-de-minibuses-para-tramos-cortos-y-bs-3-50",
+        "fecha": "2025-12-24",
+        "confianza": "media",
+        "origen": "derivado",
+        "nota": "Largo. Bs 4,50 si pasa por dos de los siete puntos del extralargo. Que centro-Sur sea largo es lectura nuestra."
+      },
+      "sur-sur": {
+        "valor": 300,
+        "unidad": "centavos",
+        "fuente": "https://www.urgente.bo/noticia/la-alcaldia-de-la-paz-define-en-bs-3-00-la-tarifa-de-minibuses-para-tramos-cortos-y-bs-3-50",
+        "fecha": "2025-12-24",
+        "confianza": "media",
+        "origen": "derivado",
+        "nota": "Zonal. Que Sur-Sur sea zonal es lectura nuestra."
+      }
+    }
+  },
+  "encuesta2014": {
+    "puertaAPuertaHaciaLaPaz": {
+      "valor": {
+        "Cotahuma": {
+          "viaje": 1794,
+          "espera": 546,
+          "llegadaALaParada": 336,
+          "total": 2676
+        },
+        "Max Paredes": {
+          "viaje": 2076,
+          "espera": 768,
+          "llegadaALaParada": 336,
+          "total": 3180
+        },
+        "Periférica": {
+          "viaje": 1650,
+          "espera": 708,
+          "llegadaALaParada": 300,
+          "total": 2658
+        },
+        "San Antonio": {
+          "viaje": 2076,
+          "espera": 996,
+          "llegadaALaParada": 372,
+          "total": 3444
+        },
+        "Sur": {
+          "viaje": 2346,
+          "espera": 996,
+          "llegadaALaParada": 384,
+          "total": 3726
+        },
+        "Mallasa": {
+          "viaje": 2106,
+          "espera": 1248,
+          "llegadaALaParada": 276,
+          "total": 3636
+        },
+        "Centro": {
+          "viaje": 1476,
+          "espera": 456,
+          "llegadaALaParada": 240,
+          "total": 2178
+        },
+        "El Alto, Distrito 1": {
+          "viaje": 3552,
+          "espera": 1134,
+          "llegadaALaParada": 450,
+          "total": 5136
+        },
+        "El Alto, Distrito 2": {
+          "viaje": 3660,
+          "espera": 1458,
+          "llegadaALaParada": 426,
+          "total": 5538
+        },
+        "El Alto, Distrito 3": {
+          "viaje": 4020,
+          "espera": 1248,
+          "llegadaALaParada": 366,
+          "total": 5634
+        },
+        "El Alto, Distrito 4": {
+          "viaje": 3636,
+          "espera": 1248,
+          "llegadaALaParada": 342,
+          "total": 5226
+        },
+        "El Alto, Distrito 5": {
+          "viaje": 3024,
+          "espera": 960,
+          "llegadaALaParada": 354,
+          "total": 4338
+        },
+        "El Alto, Distrito 6": {
+          "viaje": 5226,
+          "espera": 1818,
+          "llegadaALaParada": 432,
+          "total": 7476
+        }
+      },
+      "unidad": "s",
+      "fuente": "http://sitservicios.lapaz.bo/cartillas/otraspublicaciones/Movilidad%20intra-urbana_12_1.pdf",
+      "fecha": "2014",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": "Grafico 4.8, por donde vive la persona, sumando todos los vehiculos de un viaje al municipio de La Paz. Encuesta de septiembre y octubre de 2014, con el teleferico recien abierto. Sirve para comparar, no para ajustar."
+    },
+    "totalPorHora": {
+      "valor": [
+        7236,
+        3576,
+        3120,
+        6150,
+        5250,
+        4770,
+        5178,
+        4164,
+        4062,
+        4704,
+        4938,
+        4518,
+        3618,
+        3720,
+        4170,
+        4590,
+        4974,
+        5028,
+        4578,
+        5022,
+        5484,
+        5508,
+        4848,
+        5172
+      ],
+      "unidad": "s",
+      "fuente": "http://sitservicios.lapaz.bo/cartillas/otraspublicaciones/Movilidad%20intra-urbana_12_1.pdf",
+      "fecha": "2014",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": "Grafico 4.5, posicion 0 = 00:00. Toda la region, viajes hacia La Paz. Mezcla distancias distintas: no es una velocidad."
+    },
+    "porVehiculo": {
+      "valor": {
+        "busYMicro": 2856,
+        "minibus": 2430,
+        "pumakatari": 2418,
+        "trufi": 2112,
+        "taxi": 1836,
+        "radiotaxi": 1488
+      },
+      "unidad": "s",
+      "fuente": "http://sitservicios.lapaz.bo/cartillas/otraspublicaciones/Movilidad%20intra-urbana_12_1.pdf",
+      "fecha": "2014",
+      "confianza": "media",
+      "origen": "directo",
+      "nota": "Grafico 4.6. Un solo tramo, con llegada a la parada y espera."
+    }
+  },
+  "letreros": {
+    "disco": {
+      "valor": "origen | numero | destino",
+      "unidad": "orden",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Se%C3%B1al%C3%A9tica_de_minibuses.jpg",
+      "fecha": "2018",
+      "confianza": "media",
+      "origen": "derivado",
+      "nota": "Leido en la foto. No hay una norma publicada sobre el orden."
+    },
+    "lista": {
+      "valor": "un lugar por linea, en el orden del recorrido",
+      "unidad": "orden",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Bus,_La_Paz,_Bolivia.jpg",
+      "fecha": "sin fecha; leida 2026-12-25",
+      "confianza": "baja",
+      "origen": "derivado",
+      "nota": "Es deduccion nuestra: los lugares del micro 134 siguen ese orden en el mapa. Ninguna fuente dice la regla."
+    },
+    "ejemplos": [
+      {
+        "linea": "819",
+        "tipo": "disco",
+        "lugares": [
+          "Achachicala Tangani",
+          "Irpavi 2"
+        ],
+        "unidad": "texto",
+        "fuente": "https://commons.wikimedia.org/wiki/File:Se%C3%B1al%C3%A9tica_de_minibuses.jpg",
+        "fecha": "2018",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": ""
+      },
+      {
+        "linea": "263",
+        "tipo": "disco",
+        "lugares": [
+          "Ciudadela Ex Parada 17",
+          "Achumani Complejo"
+        ],
+        "unidad": "texto",
+        "fuente": "https://commons.wikimedia.org/wiki/File:Se%C3%B1al%C3%A9tica_de_minibuses.jpg",
+        "fecha": "2018",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": ""
+      },
+      {
+        "linea": "517",
+        "tipo": "disco",
+        "lugares": [
+          "Est. Central",
+          "Ciudadela Ex Parada 17"
+        ],
+        "unidad": "texto",
+        "fuente": "https://commons.wikimedia.org/wiki/File:Se%C3%B1al%C3%A9tica_de_minibuses.jpg",
+        "fecha": "2018",
+        "confianza": "alta",
+        "origen": "directo",
+        "nota": ""
+      },
+      {
+        "linea": "134",
+        "tipo": "lista",
+        "lugares": [
+          "A. Chijini",
+          "Garita",
+          "Rodriguez",
+          "Sagarnaga"
+        ],
+        "unidad": "texto",
+        "fuente": "https://commons.wikimedia.org/wiki/File:Bus,_La_Paz,_Bolivia.jpg",
+        "fecha": "sin fecha; leida 2026-12-25",
+        "confianza": "media",
+        "origen": "directo",
+        "nota": "Micro."
+      },
+      {
+        "linea": "J",
+        "tipo": "lista",
+        "lugares": [
+          "A./V. Yungas",
+          "(no se lee)",
+          "Cruce",
+          "(no se lee)",
+          "Stadium"
+        ],
+        "unidad": "texto",
+        "fuente": "https://commons.wikimedia.org/wiki/File:La_Paz_13.jpg",
+        "fecha": "2016",
+        "confianza": "baja",
+        "origen": "directo",
+        "nota": "Micro. Stadium va aparte. Dos renglones no se leen."
+      },
+      {
+        "linea": "730",
+        "tipo": "disco del techo",
+        "lugares": [
+          "Ceja",
+          "Cam. Laja"
+        ],
+        "unidad": "texto",
+        "fuente": "https://commons.wikimedia.org/wiki/File:El_Alto,_Bolivia_(4122596831).jpg",
+        "fecha": "2007",
+        "confianza": "media",
+        "origen": "directo",
+        "nota": "Minibus de El Alto. En el vidrio lleva ademas \"Rio Seco\" y, en grande, \"Ceja\"."
+      },
+      {
+        "linea": "212",
+        "tipo": "lista",
+        "lugares": [
+          "Minas",
+          "Terminal"
+        ],
+        "unidad": "texto",
+        "fuente": "https://relatosnomadas.com/aeropuerto-de-la-paz-al-centro/",
+        "fecha": "2024-12",
+        "confianza": "baja",
+        "origen": "directo",
+        "nota": "Minibus del aeropuerto, segun el blog Relatos Nomadas."
+      }
+    ]
+  }
+}
