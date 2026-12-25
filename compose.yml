@@ -1,0 +1,53 @@
+# El servidor y su base. Antes: copiar .env.ejemplo a .env y completar CLAVE_CELULARES y CLAVE_BASE.
+#
+#   docker compose up --build
+
+services:
+  base:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: quetomo
+      POSTGRES_DB: quetomo
+      POSTGRES_PASSWORD: ${CLAVE_BASE:?Falta CLAVE_BASE en el archivo .env}
+    volumes:
+      - base:/var/lib/postgresql/data
+    healthcheck:
+      # Por red y no por socket: mientras se crea por primera vez, la base solo atiende por socket.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "quetomo", "-d", "quetomo"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    # Sin «ports»: solo el servidor llega a la base.
+    networks: [interna]
+    restart: unless-stopped
+
+  servidor:
+    build: .
+    depends_on:
+      base:
+        condition: service_healthy
+    environment:
+      BASE_DE_DATOS: postgresql://quetomo:${CLAVE_BASE}@base:5432/quetomo
+      CLAVE_CELULARES: ${CLAVE_CELULARES:?Falta CLAVE_CELULARES en el archivo .env}
+      PROXYS: ${PROXYS:-}
+    ports:
+      # Solo esta máquina. Hacia internet, poner delante un proxy con HTTPS.
+      - "127.0.0.1:3000:3000"
+    networks: [interna, externa]
+    # Node queda como proceso 1: con esto le llegan bien las señales y no quedan procesos sueltos.
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    stop_grace_period: 15s
+    restart: unless-stopped
+
+volumes:
+  base:
+
+networks:
+  # Sin salida a internet.
+  interna:
+    internal: true
+  externa:

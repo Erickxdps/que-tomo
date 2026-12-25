@@ -1,0 +1,13 @@
+# Se ignora todo y se deja pasar solo lo que el servidor usa.
+*
+!package.json
+!package-lock.json
+!motor/package.json
+!motor/src
+!datos/package.json
+!api/package.json
+!api/src
+!api/migraciones
+!web/package.json
+!web/publico/ciudad.json
+!web/sitio

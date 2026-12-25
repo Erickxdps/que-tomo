@@ -1,0 +1,24 @@
+{
+  "name": "@que-tomo/api",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": "./src/servidor.ts",
+  "scripts": {
+    "base": "herramientas/base.sh",
+    "inicio": "node --env-file-if-exists=../.env src/inicio.ts",
+    "prueba": "node --test \"pruebas/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@fastify/rate-limit": "^11.3.1",
+    "@fastify/static": "^11.0.0",
+    "@fastify/type-provider-typebox": "^6.3.1",
+    "@que-tomo/motor": "*",
+    "fastify": "^5.12.10",
+    "pg": "^8.23.1",
+    "typebox": "^1.4.12"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1"
+  }
+}
