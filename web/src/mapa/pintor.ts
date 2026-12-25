@@ -4,7 +4,7 @@ import type { BloqueoEnElMapa } from "../bloqueos/avisos.ts";
 import { numeroDe, pintaDe } from "../lineas/pinta.ts";
 import { LETRA } from "../letrero/medir.ts";
 import { aLoLargo, trazoABordo } from "../viaje/posicion.ts";
-import { acercar, aPantalla, cajaDe, encuadrar, limitar, type Caja, type Camara, type Vista } from "./camara.ts";
+import { acercar, aPantalla, cajaDe, encuadrar, limitar, type Camara, type Vista } from "./camara.ts";
 import { leerColores, type Colores } from "./colores.ts";
 import { Fondo } from "./fondo.ts";
 import { Rotulos } from "./rotulos.ts";
@@ -104,10 +104,6 @@ export class Pintor {
     this.#ir(acercar(this.#camara, this.#vista, veces, { x: this.#vista.ancho / 2, y: this.#vista.alto / 2 }), volando);
   }
 
-  mostrar(caja: Caja, volando: boolean): void {
-    this.#ir(encuadrar(this.#vista, caja, MARGEN), volando);
-  }
-
   /** Muestra entero lo que haya: el viaje, las líneas que se miran o la ciudad. */
   mostrarTodo(volando: boolean): void {
     const { viaje, recorridos, desde, hasta } = this.#escena;
@@ -116,7 +112,7 @@ export class Pintor {
       : recorridos.map((r) => this.#ciudad.recorridos[r].trazo);
     for (const punta of [desde, hasta]) if (punta && recorridos.length === 0) trazos.push([punta.x, punta.y]);
     if (trazos.length === 0) trazos.push(...this.#ciudad.recorridos.map((r) => r.trazo));
-    this.mostrar(cajaDe(trazos), volando);
+    this.#ir(encuadrar(this.#vista, cajaDe(trazos), MARGEN), volando);
     this.#todoALaVista = true;
   }
 

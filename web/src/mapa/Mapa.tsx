@@ -2,14 +2,14 @@ import { useEffect, useImperativeHandle, useRef, type ReactNode, type Ref } from
 import type { Ciudad, Punto } from "../../../motor/src/tipos.ts";
 import { aPantalla } from "./camara.ts";
 import { alCambiarTema } from "./colores.ts";
-import { oirGestos, type Punta } from "./gestos.ts";
+import { oirGestos, type Agarrada, type Punta } from "./gestos.ts";
 import { Pintor, type Escena } from "./pintor.ts";
 
 export interface ManejoDelMapa {
   /** Mueve al viajero sin volver a armar la página: pasa muchas veces por segundo. */
   viajero(donde: Punto | null): void;
-  mostrarTodo(): void;
-  mostrar(donde: Punto): void;
+  /** Le da el teclado. */
+  enfocar(): void;
 }
 
 interface Props {
@@ -21,14 +21,17 @@ interface Props {
   /** `alcance` son los metros que tapa la yema del dedo con el mapa a esta escala. */
   alTocar(donde: Punto, en: Punto, alcance: number): void;
   alArrastrar(punta: Punta, donde: Punto, termino: boolean): void;
+  /** Lo que estaba en un lugar de la pantalla ya está en otro. */
   alMover(): void;
+  /** Lo que va abajo, al lado del crédito. */
+  pie: ReactNode;
   children: ReactNode;
 }
 
 /** A cuántos píxeles del dedo se agarra una punta del viaje, o su ruta. */
 const AGARRE = 24;
 
-export function Mapa({ ciudad, escena, encuadre, ref, alTocar, alArrastrar, alMover, children }: Props) {
+export function Mapa({ ciudad, escena, encuadre, ref, alTocar, alArrastrar, alMover, pie, children }: Props) {
   const caja = useRef<HTMLDivElement>(null);
   const lienzo = useRef<HTMLCanvasElement>(null);
   const pintor = useRef<Pintor | null>(null);
@@ -42,7 +45,9 @@ export function Mapa({ ciudad, escena, encuadre, ref, alTocar, alArrastrar, alMo
     const p = new Pintor(lienzo.current!, ciudad);
     pintor.current = p;
     const medida = new ResizeObserver(([{ contentRect }]) => {
-      if (contentRect.width > 0) p.medir(contentRect.width, contentRect.height);
+      if (contentRect.width === 0) return;
+      p.medir(contentRect.width, contentRect.height);
+      ahora.current.alMover();
     });
     medida.observe(caja.current!);
     const dejarTema = alCambiarTema(() => p.cambioDeColores());
@@ -52,14 +57,13 @@ export function Mapa({ ciudad, escena, encuadre, ref, alTocar, alArrastrar, alMo
       mover: () => ahora.current.alMover(),
       puntaEn: (en) => {
         const { desde, hasta } = ahora.current.escena;
-        // El alfiler del destino se agarra por la cabeza, que está más arriba que el punto.
-        const lejos = (punta: Punto | null, arriba: number) => {
-          if (!punta) return Infinity;
-          const q = aPantalla(p.camara, p.vista, punta);
-          return Math.hypot(q.x - en.x, q.y - arriba - en.y);
+        const siEsta = (punta: Punta, donde: Punto | null, arriba: number): Agarrada | null => {
+          if (!donde) return null;
+          const q = aPantalla(p.camara, p.vista, donde);
+          return Math.hypot(q.x - en.x, q.y - arriba - en.y) < AGARRE ? { punta, en: q } : null;
         };
-        if (lejos(hasta, 20) < AGARRE) return "hasta";
-        return lejos(desde, 0) < AGARRE ? "desde" : null;
+        // El alfiler del destino se agarra por la cabeza, que está más arriba que el punto.
+        return siEsta("hasta", hasta, 20) ?? siEsta("desde", desde, 0);
       },
     });
     return () => {
@@ -71,13 +75,19 @@ export function Mapa({ ciudad, escena, encuadre, ref, alTocar, alArrastrar, alMo
   }, [ciudad]);
 
   useEffect(() => pintor.current?.poner(escena), [escena]);
-  useEffect(() => pintor.current?.mostrarTodo(!sinMovimiento()), [encuadre]);
+  const mostrarTodo = () => {
+    pintor.current?.mostrarTodo(!sinMovimiento());
+    ahora.current.alMover();
+  };
+  useEffect(mostrarTodo, [encuadre]);
+  const acercar = (veces: number) => {
+    pintor.current?.acercarAlCentro(veces, !sinMovimiento());
+    alMover();
+  };
 
   useImperativeHandle(ref, () => ({
     viajero: (viajero) => pintor.current?.poner({ viajero }),
-    mostrarTodo: () => pintor.current?.mostrarTodo(!sinMovimiento()),
-    mostrar: ({ x, y }) =>
-      pintor.current?.mostrar({ oeste: x - 500, este: x + 500, sur: y - 500, norte: y + 500 }, !sinMovimiento()),
+    enfocar: () => lienzo.current?.focus({ preventScroll: true }),
   }));
 
   return (
@@ -86,28 +96,32 @@ export function Mapa({ ciudad, escena, encuadre, ref, alTocar, alArrastrar, alMo
         ref={lienzo}
         tabIndex={0}
         role="application"
-        aria-label="Mapa de La Paz y El Alto. Se mueve con las flechas y se acerca con más y menos."
+        aria-label="Mapa de La Paz y El Alto. Se mueve con las flechas, se acerca con más y menos, y con Enter se marca el centro."
       />
+      <span className="mapa-mira" />
       <div className="mapa-botones">
-        <button type="button" onClick={() => pintor.current?.acercarAlCentro(1.7, !sinMovimiento())} aria-label="Acercar el mapa">
+        <button type="button" onClick={() => acercar(1.7)} aria-label="Acercar el mapa">
           +
         </button>
-        <button type="button" onClick={() => pintor.current?.acercarAlCentro(1 / 1.7, !sinMovimiento())} aria-label="Alejar el mapa">
+        <button type="button" onClick={() => acercar(1 / 1.7)} aria-label="Alejar el mapa">
           −
         </button>
-        <button type="button" onClick={() => pintor.current?.mostrarTodo(!sinMovimiento())} aria-label="Ver todo el viaje">
+        <button type="button" onClick={mostrarTodo} aria-label="Ver todo el viaje">
           <svg viewBox="0 0 20 20" aria-hidden="true">
             <path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" />
           </svg>
         </button>
       </div>
+      <div className="mapa-pie">
+        {pie}
+        <p className="mapa-credito">
+          Datos de{" "}
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
+            OpenStreetMap
+          </a>
+        </p>
+      </div>
       {children}
-      <p className="mapa-credito">
-        Mapa: ©{" "}
-        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
-          OpenStreetMap contributors
-        </a>
-      </p>
     </div>
   );
 }

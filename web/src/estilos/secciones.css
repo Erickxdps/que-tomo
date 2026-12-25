@@ -19,6 +19,10 @@
   padding: 14px 16px 20px;
 }
 
+.buscador-hoja > p:empty {
+  display: none;
+}
+
 .buscador-arriba {
   display: flex;
   align-items: center;

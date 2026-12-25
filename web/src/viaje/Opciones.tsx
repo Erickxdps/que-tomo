@@ -5,7 +5,7 @@ import type { Respuesta } from "../motor/mensajes.ts";
 import { bolivianos, duracion } from "../textos.ts";
 import { usarAncho } from "../usarAncho.ts";
 import { suelo, trazador, trozosDe, type Escala } from "./dibujo.ts";
-import { pasosDe, queToma, RAZONES, type Paso } from "./pasos.ts";
+import { claveDe, pasosDe, queToma, RAZONES, type Paso } from "./pasos.ts";
 import { Trozos } from "./Perfil.tsx";
 
 interface Props {
@@ -14,15 +14,15 @@ interface Props {
   escala: Escala;
   elegido: number;
   destino: string;
-  alElegir(numero: number): void;
+  alElegir(clave: string): void;
 }
 
 export function Opciones({ ciudad, respuesta, escala, elegido, destino, alElegir }: Props) {
   return (
     <ol className="opciones">
       {respuesta.viajes.map((viaje, i) => (
-        <li key={i} className={i === elegido ? "opcion elegida" : "opcion"}>
-          <button type="button" aria-expanded={i === elegido} onClick={() => alElegir(i)}>
+        <li key={claveDe(viaje)} className={i === elegido ? "opcion elegida" : "opcion"}>
+          <button type="button" aria-expanded={i === elegido} onClick={() => alElegir(claveDe(viaje))}>
             <span className="opcion-tiempo">{duracion(viaje.segundos)}</span>
             <span className="opcion-precio">{viaje.centavos === 0 ? "Gratis" : bolivianos(viaje.centavos)}</span>
             <Miniatura ciudad={ciudad} respuesta={respuesta} numero={i} escala={escala} />
@@ -79,7 +79,7 @@ function Pasos({ ciudad, viaje, destino }: { ciudad: Ciudad; viaje: Viaje; desti
         </li>
       </ol>
       <p className="nota">
-        Puede tomar entre {duracion(viaje.minimo)} y {duracion(viaje.maximo)}, según la espera y las trancaderas.
+        Puede tomar entre {duracion(viaje.minimo)} y {duracion(viaje.maximo)}, según la espera y el tráfico. Con trancadera, más.
       </p>
     </div>
   );

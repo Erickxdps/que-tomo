@@ -15,6 +15,7 @@ const FUENTES: [que: string, quien: string, donde: string][] = [
   ["Pasajes del PumaKatari", "Visión 360, 30 de enero de 2026", "https://www.vision360.bo/noticias/2026/01/30/39229-estas-son-las-nuevas-tarifas-del-pumakatari-y-el-chikititi-desde-este-lunes"],
   ["Pasajes del teleférico", "Red Uno, 18 de diciembre de 2025", "https://www.reduno.com.bo/noticias/las-10-lineas-de-mi-teleferico-funcionan-sin-interrupciones-20251218153315"],
   ["Tiempos del teleférico", "Mi Teleférico", "https://www.miteleferico.bo/"],
+  ["Horario del teleférico", "ABI, 14 de septiembre de 2026", "https://abi.bo/mi-teleferico-ampliara-su-horario-dominical-de-06-30-a-22-30-desde-el-20-de-septiembre/"],
   ["Cuánto se espera un minibús", "Estudio de la alcaldía de 2025, en Brújula Digital", "https://brujuladigital.net/docs/news/es/43175_estudio-tecnico-de-la-alcaldia-de-la-paz-establece-tarifa-maxima-para-minibuses-de-bs-318-y-de-bs-340-para-trufis-1.pdf"],
   ["Letra", "Archivo, de Omnibus-Type, con licencia OFL", "https://github.com/Omnibus-Type/Archivo"],
 ];
@@ -53,8 +54,9 @@ export function Datos({ ciudad }: { ciudad: Ciudad }) {
       <section>
         <h3>Cómo calcula el tiempo</h3>
         <p>
-          Los minibuses no tienen horario. El tiempo sale del tipo de calle, las cuestas y la espera en la parada, que en promedio
-          es de 10 minutos. Así queda al lado de viajes que alguien midió:
+          Los minibuses no salen a una hora fija y paran donde se lo pidas. Las paradas que ves son esquinas elegidas cada pocas
+          cuadras. El tiempo sale del tipo de calle, las cuestas y la espera, que en promedio es de 10 minutos. Así queda al lado
+          de viajes que alguien midió:
         </p>
         <table>
           <thead>

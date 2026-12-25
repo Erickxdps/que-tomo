@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
-import { Avisos, type BloqueoAvisado, type Conexion } from "../src/bloqueos/avisos.ts";
+import { Avisos, guardarVotos, leerVotos, type BloqueoAvisado, type Conexion } from "../src/bloqueos/avisos.ts";
 
 const bloqueo = (id: number, cambios: Partial<BloqueoAvisado> = {}): BloqueoAvisado => ({
   id, tipo: "bloqueo", lat: -16.5, lon: -68.1, radio: 80, estado: "sin-confirmar", aFavor: 1, enContra: 0, ...cambios,
@@ -107,5 +107,34 @@ describe("los bloqueos que avisa la gente", () => {
     responder(bloqueo(9, { estado: "levantado", enContra: 1 }));
     await avisos.votar(9, false);
     assert.deepEqual(ids(), [], "un bloqueo levantado sale de la lista");
+  });
+});
+
+describe("lo que esta persona ya dijo de cada bloqueo", () => {
+  const conCajon = (cajon: Partial<Storage>) => Object.defineProperty(globalThis, "localStorage", { value: cajon, configurable: true });
+  const guardado = new Map<string, string>();
+  const cajon = { getItem: (k: string) => guardado.get(k) ?? null, setItem: (k: string, v: string) => void guardado.set(k, v) };
+
+  it("se recuerda al recargar, y de los viejos se olvida", () => {
+    conCajon(cajon);
+    assert.equal(leerVotos().size, 0);
+    guardarVotos(new Map([[7, true], [8, false]]));
+    assert.deepEqual([...leerVotos()], [[7, true], [8, false]]);
+    guardarVotos(new Map(Array.from({ length: 200 }, (_, id) => [id, true])));
+    const quedan = [...leerVotos().keys()];
+    assert.ok(quedan.length < 100 && quedan.at(-1) === 199);
+  });
+
+  it("si está roto o el navegador no deja guardar, se empieza de cero", () => {
+    for (const roto of ["{", "5", "null"]) {
+      conCajon({ ...cajon, getItem: () => roto });
+      assert.equal(leerVotos().size, 0, roto);
+    }
+    const noDeja = () => {
+      throw new Error("prohibido");
+    };
+    conCajon({ getItem: noDeja, setItem: noDeja });
+    assert.equal(leerVotos().size, 0);
+    guardarVotos(new Map([[1, true]]));
   });
 });

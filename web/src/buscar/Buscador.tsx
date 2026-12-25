@@ -1,5 +1,5 @@
 /** La ventana para elegir de dónde se sale o a dónde se va. */
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useEffectEvent, useId, useRef, useState, type KeyboardEvent } from "react";
 import type { Hallado } from "../../../motor/src/buscar.ts";
 import type { Ciudad, Punto } from "../../../motor/src/tipos.ts";
 import type { Sitio } from "../estado.ts";
@@ -29,6 +29,12 @@ export function Buscador({ motor, ciudad, punta, alElegir, alUbicar, alTocarElMa
   const [hallados, setHallados] = useState<Hallado[] | null>(null);
   const [marcado, setMarcado] = useState(0);
   const [aviso, setAviso] = useState("");
+  /** Lo que se escribió y todavía no tiene respuesta. */
+  const pendiente = useRef("");
+  /** Se apretó «Ir» antes de que llegara lo buscado. */
+  const conApuro = useRef(false);
+  /** El ratón se apretó fuera de la hoja: no alcanza con soltarlo ahí, porque se puede venir de seleccionar texto. */
+  const desdeAfuera = useRef(false);
   const ubicando = useRef(0);
   const lista = useId();
 
@@ -37,23 +43,32 @@ export function Buscador({ motor, ciudad, punta, alElegir, alUbicar, alTocarElMa
     else {
       setTexto("");
       setHallados(null);
+      setMarcado(0);
       ventana.current?.showModal();
       // Al abrirse, la ventana pone el cursor en el primer botón. Aquí se viene a escribir.
       campo.current?.focus();
     }
   }, [punta]);
 
+  const alLlegar = useEffectEvent((nuevos: Hallado[]) => {
+    pendiente.current = "";
+    setHallados(nuevos);
+    setMarcado(0);
+    if (conApuro.current && nuevos[0]) elegir(nuevos[0]);
+    conApuro.current = false;
+  });
   useEffect(() => {
-    if (!texto.trim()) {
+    conApuro.current = false;
+    pendiente.current = texto.trim();
+    if (!pendiente.current) {
       setHallados(null);
+      setMarcado(0);
       return;
     }
     let vale = true;
     motor.pedir("buscar", texto).then(
       (nuevos) => {
-        if (!vale) return;
-        setHallados(nuevos);
-        setMarcado(0);
+        if (vale) alLlegar(nuevos);
       },
       (error: unknown) => {
         if (!(error instanceof Reemplazado)) throw error;
@@ -82,16 +97,31 @@ export function Buscador({ motor, ciudad, punta, alElegir, alUbicar, alTocarElMa
   const opciones: Hallado[] = hallados ?? sugeridos.map(({ nombre, x, y }) => ({ nombre, x, y, detalle: "" }));
   const elegir = ({ nombre, x, y }: Hallado) => punta && alElegir(punta, { nombre, x, y });
 
+  const marcar = (i: number) => {
+    if (opciones.length === 0) return;
+    const nuevo = (i + opciones.length) % opciones.length;
+    setMarcado(nuevo);
+    document.getElementById(`${lista}-${nuevo}`)?.scrollIntoView({ block: "nearest" });
+  };
   const conTeclas = (e: KeyboardEvent) => {
-    if (e.key === "ArrowDown") setMarcado((marcado + 1) % opciones.length);
-    else if (e.key === "ArrowUp") setMarcado((marcado - 1 + opciones.length) % opciones.length);
-    else if (e.key === "Enter" && opciones[marcado]) elegir(opciones[marcado]);
-    else return;
+    if (e.key === "ArrowDown") marcar(marcado + 1);
+    else if (e.key === "ArrowUp") marcar(marcado - 1);
+    else if (e.key !== "Enter") return;
+    // Lo que se ve es de antes: se elige cuando llegue lo que se escribió.
+    else if (pendiente.current) conApuro.current = true;
+    else if (opciones[marcado]) elegir(opciones[marcado]);
     e.preventDefault();
   };
 
   return (
-    <dialog className="buscador" ref={ventana} onClose={alCerrar} onClick={(e) => e.target === e.currentTarget && alCerrar()}>
+    <dialog
+      className="buscador"
+      ref={ventana}
+      aria-label={punta ? PREGUNTA[punta] : undefined}
+      onClose={alCerrar}
+      onPointerDown={(e) => (desdeAfuera.current = e.target === e.currentTarget)}
+      onClick={(e) => desdeAfuera.current && e.target === e.currentTarget && alCerrar()}
+    >
       {punta && (
         <div className="buscador-hoja">
           <div className="buscador-arriba">
@@ -124,11 +154,9 @@ export function Buscador({ motor, ciudad, punta, alElegir, alUbicar, alTocarElMa
               Donde estoy
             </button>
           )}
-          {aviso && (
-            <p className="nota" role="status">
-              {aviso}
-            </p>
-          )}
+          <p className="nota" role="status">
+            {aviso}
+          </p>
           <button type="button" className="con-dibujo" onClick={() => alTocarElMapa(punta)}>
             <svg viewBox="0 0 20 24" aria-hidden="true">
               <path d="M10 23C9 18 2 15 2 9a8 8 0 0 1 16 0c0 6-7 9-8 14Z" />

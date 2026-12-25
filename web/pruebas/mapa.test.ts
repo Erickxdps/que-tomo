@@ -65,12 +65,12 @@ describe("los nombres del mapa", () => {
 describe("los colores de las líneas", () => {
   const conColor = ciudad.recorridos.filter((r) => r.color);
 
-  it("el número se lee sobre todos los colores: contraste de 3 a 1 o más, que es letra grande", () => {
+  it("el número se lee sobre todos los colores, también en letra chica: contraste de 4,5 a 1 o más", () => {
     for (const r of conColor) {
       const { fondo, tinta } = pintaDe(r);
       const [clara, oscura] = tinta === "#fff" ? [1, luminancia(fondo)] : [luminancia(fondo), 0];
       const contraste = (clara + 0.05) / (oscura + 0.05);
-      assert.ok(contraste >= 3, `${r.nombre}: ${contraste.toFixed(2)}`);
+      assert.ok(contraste >= 4.5, `${r.nombre}: ${contraste.toFixed(2)}`);
     }
   });
 

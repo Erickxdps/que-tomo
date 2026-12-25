@@ -2,20 +2,22 @@ import type { Recorrido } from "../../../motor/src/tipos.ts";
 import { conArticulo, numeroDe, pintaDe } from "../lineas/pinta.ts";
 import { Pintado } from "./Pintado.tsx";
 
+const ALTO = 34;
+
 /** El letrero del parabrisas: de dónde viene, qué línea es y a dónde va. */
-export function Letrero({ recorrido, alto = 34 }: { recorrido: Recorrido; alto?: number }) {
+export function Letrero({ recorrido }: { recorrido: Recorrido }) {
   const { desde, hasta } = recorrido;
   const { fondo, tinta } = pintaDe(recorrido);
   return (
     <span className="letrero" role="img" aria-label={`Letrero: ${conArticulo(recorrido)}, de ${desde} a ${hasta}`}>
       <span className="letrero-punta">
-        <Pintado texto={desde} alto={alto} />
+        <Pintado texto={desde} alto={ALTO} />
       </span>
       <span className="letrero-numero" style={fondo ? { background: fondo, color: tinta } : undefined}>
-        <Pintado texto={numeroDe(recorrido)} alto={alto} renglones={1} />
+        <Pintado texto={numeroDe(recorrido)} alto={ALTO} renglones={1} />
       </span>
       <span className="letrero-punta">
-        <Pintado texto={hasta} alto={alto} />
+        <Pintado texto={hasta} alto={ALTO} />
       </span>
     </span>
   );

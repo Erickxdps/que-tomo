@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import type { Consulta } from "../../motor/src/tipos.ts";
+import type { Consulta, Momento } from "../../motor/src/tipos.ts";
 import { Reemplazado, type Motor } from "./motor/cliente.ts";
 import type { Respuesta } from "./motor/mensajes.ts";
-import type { Momento } from "./momento.ts";
 
 export interface Resultado {
   respuesta: Respuesta;

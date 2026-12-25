@@ -5,8 +5,8 @@ import { ubicar } from "../src/buscar/ubicacion.ts";
 import { ciudadReal, lugar } from "./apoyo.ts";
 
 const { marco } = ciudadReal();
-const estando = (lat: number, lon: number) => ({
-  getCurrentPosition: (da: PositionCallback) => da({ coords: { latitude: lat, longitude: lon } } as GeolocationPosition),
+const estando = (lat: number, lon: number, accuracy = 20) => ({
+  getCurrentPosition: (da: PositionCallback) => da({ coords: { latitude: lat, longitude: lon, accuracy } } as GeolocationPosition),
 });
 const fallando = (code: number) => ({
   getCurrentPosition: (_da: PositionCallback, falla?: PositionErrorCallback | null) =>
@@ -25,6 +25,12 @@ describe("donde estoy", () => {
     for (const [lat, lon] of [[-17.39, -68.13], [-16.2, -68.13], [-16.5, -69], [-16.5, -66.16]]) {
       await assert.rejects(ubicar(marco, estando(lat, lon)), /fuera del mapa/);
     }
+  });
+
+  it("si el celular no sabe bien dónde está, no muestra una esquina cualquiera", async () => {
+    const { lat, lon } = aGrados(marco, lugar("Ceja"));
+    await ubicar(marco, estando(lat, lon, 300));
+    await assert.rejects(ubicar(marco, estando(lat, lon, 3000)), /3,0 km de error.*márcalo en el mapa/);
   });
 
   it("distingue si no dio permiso o si no se pudo, y siempre dice qué hacer", async () => {

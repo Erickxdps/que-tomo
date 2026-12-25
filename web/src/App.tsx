@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type CSSProperties } from "react";
 import { nombrarPunto } from "../../motor/src/buscar.ts";
+import { momentoEnLaPaz } from "../../motor/src/calendario.ts";
 import { aMetros } from "../../motor/src/marco.ts";
-import type { Ciudad, Punto } from "../../motor/src/tipos.ts";
+import type { Ciudad, Momento, Punto } from "../../motor/src/tipos.ts";
 import { Ajustes } from "./Ajustes.tsx";
 import type { BloqueoEnElMapa } from "./bloqueos/avisos.ts";
 import { Bloqueos, esSeguro } from "./bloqueos/Bloqueos.tsx";
@@ -14,19 +15,18 @@ import { Lineas } from "./lineas/Lineas.tsx";
 import type { Punta } from "./mapa/gestos.ts";
 import { Mapa, type ManejoDelMapa } from "./mapa/Mapa.tsx";
 import type { Motor } from "./motor/cliente.ts";
-import { momentoEnLaPaz, type Momento } from "./momento.ts";
 import { cuantos, enumerar, hora } from "./textos.ts";
 import { usarViajes } from "./usarViajes.ts";
-import { usarVista } from "./usarVista.ts";
+import { usarVista, volverAlViaje } from "./usarVista.ts";
 import { enLaRuta, lineasCortadas } from "./viaje/cortadas.ts";
 import { escalaDe } from "./viaje/dibujo.ts";
 import { Opciones } from "./viaje/Opciones.tsx";
-import { queToma } from "./viaje/pasos.ts";
+import { claveDe, queToma } from "./viaje/pasos.ts";
 import { Perfil } from "./viaje/Perfil.tsx";
 import { posicionEn } from "./viaje/posicion.ts";
 
 const CAJON = "que-tomo";
-/** El primer viaje que ve quien entra por primera vez: baja 800 metros en dos teleféricos y un minibús. */
+/** El primer viaje que ve quien entra por primera vez: baja 650 metros en dos teleféricos y un minibús. */
 const EJEMPLO = { desde: "Ciudad Satélite", hasta: "Cota Cota" };
 
 /** Para qué es el próximo toque en el mapa. */
@@ -39,7 +39,8 @@ const PIDE_TOCAR: Record<Toque, string> = {
 
 export function App({ motor, ciudad }: { motor: Motor; ciudad: Ciudad }) {
   const [estado, hacer] = useReducer(cambiar, ciudad, alEmpezar);
-  const [vista, irA] = usarVista();
+  const [esLaPrimeraVez] = useState(estado.ejemplo);
+  const vista = usarVista();
   const [buscando, setBuscando] = useState<Punta | null>(null);
   const [toque, setToque] = useState<Toque | null>(null);
   const [burbuja, setBurbuja] = useState<{ sitio: Sitio; en: Punto; alcance: number } | null>(null);
@@ -63,7 +64,8 @@ export function App({ motor, ciudad }: { motor: Motor; ciudad: Ciudad }) {
   const consulta = useMemo(() => consultaDe(estado, momento, bloqueos.filter((b) => !b.dudoso)), [estado, momento, bloqueos]);
   const { resultado, falla } = usarViajes(motor, consulta);
   const respuesta = resultado?.respuesta;
-  const elegido = Math.min(estado.elegido, (respuesta?.viajes.length ?? 1) - 1);
+  // Si el que se miraba ya no está, porque lo cortó un bloqueo, se muestra el primero.
+  const elegido = Math.max(0, respuesta?.viajes.findIndex((v) => claveDe(v) === estado.elegido) ?? 0);
   const viaje = respuesta?.viajes[elegido] ?? null;
   const escala = useMemo(() => respuesta && respuesta.viajes.length > 0 ? escalaDe(respuesta.viajes, respuesta.perfiles) : null, [respuesta]);
 
@@ -73,6 +75,9 @@ export function App({ motor, ciudad }: { motor: Motor; ciudad: Ciudad }) {
     porEncuadrar.current = false;
     encuadrar();
   }, [respuesta]);
+  useEffect(() => {
+    if (toque) mapa.current?.enfocar();
+  }, [toque]);
 
   const linea = vista.startsWith("linea-") ? vista.slice("linea-".length) : null;
   const recorridos = useMemo(
@@ -91,18 +96,23 @@ export function App({ motor, ciudad }: { motor: Motor; ciudad: Ciudad }) {
     [enViaje, viaje, recorridos, estado.desde, estado.hasta, bloqueos],
   );
 
+  /** Quien usa el teclado sigue en el mapa, no en un botón que ya no está. */
+  const cerrarBurbuja = () => {
+    if (burbuja) mapa.current?.enfocar();
+    setBurbuja(null);
+  };
   const poner = (punta: Punta, sitio: Sitio) => {
     porEncuadrar.current = true;
     hacer({ hace: "poner", punta, sitio });
-    setBurbuja(null);
+    cerrarBurbuja();
     setBuscando(null);
     setToque(null);
-    irA("");
+    volverAlViaje();
   };
   const sitioEn = ({ x, y }: Punto): Sitio => ({ x: Math.round(x), y: Math.round(y), nombre: nombrarPunto(ciudad, { x, y }) });
   const bloquear = (donde: Punto, alcance: number) => {
     hacer({ hace: "bloquear", sitio: sitioEn((enViaje && viaje && enLaRuta(ciudad, viaje, donde, alcance)) || donde) });
-    setBurbuja(null);
+    cerrarBurbuja();
     setToque(null);
   };
   const alTocar = (donde: Punto, en: Punto, alcance: number) => {
@@ -110,9 +120,11 @@ export function App({ motor, ciudad }: { motor: Motor; ciudad: Ciudad }) {
     else if (toque) poner(toque, sitioEn(donde));
     else setBurbuja(burbuja ? null : { sitio: sitioEn(donde), en, alcance });
   };
-  const alArrastrar = (punta: Punta, donde: Punto, termino: boolean) =>
+  const alArrastrar = (punta: Punta, donde: Punto, termino: boolean) => {
+    porEncuadrar.current = false;
     // Mientras se arrastra se deja el nombre de antes: buscar el nuevo a cada paso no sirve de nada.
     hacer({ hace: "poner", punta, sitio: termino ? sitioEn(donde) : { ...donde, nombre: estado[punta]!.nombre } });
+  };
   const alMirar = useCallback(
     (segundo: number | null) => mapa.current?.viajero(segundo === null || !viaje ? null : posicionEn(ciudad, viaje, segundo)),
     [ciudad, viaje],
@@ -122,6 +134,12 @@ export function App({ motor, ciudad }: { motor: Motor; ciudad: Ciudad }) {
   const primera = viaje ? queToma(viaje)[0] : undefined;
   const toma = !viaje ? null : primera === undefined ? "a-pie" : ciudad.recorridos[primera];
   const cortadas = useMemo(() => lineasCortadas(ciudad, bloqueos), [ciudad, bloqueos]);
+  const destino = estado.hasta?.nombre ?? "tu destino";
+  const loQueSeOye =
+    toque ? PIDE_TOCAR[toque]
+    : !enViaje || !respuesta ? ""
+    : toma === null ? "No encontré cómo llegar"
+    : `${cuantos(respuesta.viajes.length, "manera", "maneras")} de llegar a ${destino}. ${toma === "a-pie" ? "Conviene ir a pie" : `Toma ${toma.nombre}`}`;
 
   return (
     <div className={enViaje ? "pagina" : "pagina sin-viaje"} data-vista={vista}>
@@ -159,9 +177,17 @@ export function App({ motor, ciudad }: { motor: Motor; ciudad: Ciudad }) {
             </button>
           </div>
           {conAjustes && <Ajustes estado={estado} ahora={ahora} hacer={hacer} />}
-          {estado.ejemplo && <p className="nota">Es un ejemplo. Toca el letrero para cambiarlo.</p>}
+          {esLaPrimeraVez && (
+            // Un renglón en los dos casos: si desapareciera, el mapa saltaría debajo del dedo que arrastra.
+            <p className="nota">
+              {estado.ejemplo ? "Es un ejemplo. Toca el letrero para cambiarlo." : "También puedes arrastrar los puntos en el mapa."}
+            </p>
+          )}
         </section>
       )}
+      <p className="solo-lector" role="status">
+        {loQueSeOye}
+      </p>
 
       <Mapa
         ref={mapa}
@@ -171,23 +197,40 @@ export function App({ motor, ciudad }: { motor: Motor; ciudad: Ciudad }) {
         alTocar={alTocar}
         alArrastrar={alArrastrar}
         alMover={alMover}
+        pie={
+          // En la página de una línea taparía su final: las más largas llegan hasta el borde del mapa.
+          !toque && !linea && (
+            <button type="button" onClick={() => setToque("bloqueo")}>
+              Marcar bloqueo
+            </button>
+          )
+        }
       >
-        {toque ? (
-          <div className="mapa-aviso" role="status">
+        {toque && (
+          <div className="mapa-aviso">
             <p>{PIDE_TOCAR[toque]}</p>
             <button type="button" onClick={() => setToque(null)}>
               Cancelar
             </button>
           </div>
-        ) : (
-          <button type="button" className="mapa-bloqueo" onClick={() => setToque("bloqueo")}>
-            Marcar bloqueo
-          </button>
         )}
+        {burbuja && <span className="burbuja-punto" style={{ left: burbuja.en.x, top: burbuja.en.y }} />}
         {burbuja && (
-          <div className="burbuja" style={{ left: `clamp(120px, ${burbuja.en.x}px, 100% - 120px)`, top: burbuja.en.y }} data-abajo={burbuja.en.y < 170 || undefined}>
-            <p>{burbuja.sitio.nombre}</p>
-            <button type="button" onClick={() => poner("desde", burbuja.sitio)}>
+          <div
+            className="burbuja"
+            role="dialog"
+            aria-label={burbuja.sitio.nombre}
+            style={{ "--x": `${burbuja.en.x}px`, "--y": `${burbuja.en.y}px` } as CSSProperties}
+            data-abajo={burbuja.en.y < 200 || undefined}
+            onKeyDown={(e) => e.key === "Escape" && cerrarBurbuja()}
+          >
+            <div className="burbuja-arriba">
+              <p>{burbuja.sitio.nombre}</p>
+              <button type="button" className="burbuja-cerrar" aria-label="Cerrar" onClick={cerrarBurbuja}>
+                ×
+              </button>
+            </div>
+            <button type="button" autoFocus onClick={() => poner("desde", burbuja.sitio)}>
               Salir de aquí
             </button>
             <button type="button" onClick={() => poner("hasta", burbuja.sitio)}>
@@ -202,12 +245,13 @@ export function App({ motor, ciudad }: { motor: Motor; ciudad: Ciudad }) {
 
       {enViaje && viaje && escala && respuesta && (
         <Perfil
+          key={claveDe(viaje)}
           ciudad={ciudad}
           viaje={viaje}
           perfil={respuesta.perfiles[elegido]}
           escala={escala}
           sale={(resultado.otraHora ?? momento).minutos}
-          pasearAlEntrar={estado.ejemplo}
+          pasearAlEntrar={estado.ejemplo && estado.elegido === null}
           alMirar={alMirar}
         />
       )}
@@ -221,12 +265,12 @@ export function App({ motor, ciudad }: { motor: Motor; ciudad: Ciudad }) {
               avisados={avisados}
               compartir={compartir}
               cortadas={cortadas.length}
-              alQuitar={(numero) => hacer({ hace: "desbloquear", numero })}
+              alQuitar={(bloqueo) => hacer({ hace: "desbloquear", bloqueo })}
             />
             {falla && <p className="nota">No se pudo armar el viaje: {falla}</p>}
             {resultado?.otraHora && (
               <p className="nota">
-                A las {hora(momento.minutos)} no hay con qué ir. Así sería un día de semana a las {hora(resultado.otraHora.minutos)}.
+                A las {hora(momento.minutos)} no conozco ninguna línea que te lleve. Así sería un día de semana a las {hora(resultado.otraHora.minutos)}.
               </p>
             )}
             {respuesta && respuesta.viajes.length === 0 && <SinViaje estado={estado} />}
@@ -238,9 +282,9 @@ export function App({ motor, ciudad }: { motor: Motor; ciudad: Ciudad }) {
                   respuesta={respuesta}
                   escala={escala}
                   elegido={elegido}
-                  destino={estado.hasta?.nombre ?? "tu destino"}
-                  alElegir={(numero) => {
-                    hacer({ hace: "elegir", numero });
+                  destino={destino}
+                  alElegir={(clave) => {
+                    hacer({ hace: "elegir", clave });
                     encuadrar();
                   }}
                 />
@@ -270,13 +314,13 @@ export function App({ motor, ciudad }: { motor: Motor; ciudad: Ciudad }) {
 
 function SinViaje({ estado }: { estado: Estado }) {
   const consejos = [
-    estado.sin.length > 0 && "permite más transportes",
+    estado.sin.length > 0 && "permite más transportes en el botón de la hora de salida",
     estado.bloqueos.length > 0 && "quita algún bloqueo",
     "mueve el origen o el destino a una avenida",
   ].filter((c) => typeof c === "string");
   return (
     <p className="nota">
-      No encontré cómo llegar: las paradas que conozco quedan a más de 25 minutos a pie. Prueba esto: {enumerar(consejos)}.
+      No encontré cómo llegar con las líneas que conozco. Prueba esto: {enumerar(consejos)}.
     </p>
   );
 }

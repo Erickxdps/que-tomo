@@ -1,10 +1,12 @@
 /** Todo lo que la persona eligió, y cómo cambia. Lo que se calcula con eso no se guarda aquí. */
-import type { Bloqueo, Consulta, Modo, Punto } from "../../motor/src/tipos.ts";
-import type { Momento } from "./momento.ts";
+import type { Bloqueo, Consulta, Modo, Momento, Punto } from "../../motor/src/tipos.ts";
 
 export interface Sitio extends Punto {
   nombre: string;
 }
+
+/** Un bloqueo que la persona marcó en su mapa. */
+export type Marcado = Bloqueo & { nombre: string };
 
 export interface Estado {
   desde: Sitio | null;
@@ -14,9 +16,9 @@ export interface Estado {
   /** Los modos que la persona no quiere tomar. */
   sin: Modo[];
   despacio: boolean;
-  bloqueos: (Bloqueo & { nombre: string })[];
-  /** Cuál de los viajes se está mirando. */
-  elegido: number;
+  bloqueos: Marcado[];
+  /** Cuál de los viajes se está mirando, según `claveDe`. `null` es el primero. */
+  elegido: string | null;
   /** Mientras nadie cambie nada, lo que se ve es un ejemplo. */
   ejemplo: boolean;
 }
@@ -28,12 +30,12 @@ export type Accion =
   | { hace: "modo"; modo: Modo; va: boolean }
   | { hace: "despacio"; despacio: boolean }
   | { hace: "bloquear"; sitio: Sitio }
-  | { hace: "desbloquear"; numero: number }
-  | { hace: "elegir"; numero: number };
+  | { hace: "desbloquear"; bloqueo: Marcado }
+  | { hace: "elegir"; clave: string };
 
 export const MODOS: Modo[] = ["teleferico", "pumakatari", "minibus", "micro", "trufi"];
-/** Una cuadra y media: alcanza para tapar una avenida de dos calzadas sin tapar la paralela. */
-export const RADIO_BLOQUEO = 90;
+/** Alcanza para tapar una avenida de dos calzadas sin tapar la paralela. El servidor usa lo mismo. */
+export const RADIO_BLOQUEO = 80;
 /** Lo que se alarga el paso de quien camina despacio. */
 const PASO_DESPACIO = 1.35;
 
@@ -44,22 +46,21 @@ export const INICIAL: Estado = {
   sin: [],
   despacio: false,
   bloqueos: [],
-  elegido: 0,
+  elegido: null,
   ejemplo: false,
 };
 
-export function cambiar(estado: Estado, accion: Accion): Estado {
-  if (accion.hace === "elegir") return { ...estado, elegido: accion.numero };
-  // Todo lo demás cambia los viajes: se vuelve a mirar el primero.
-  return { ...estado, elegido: 0, ...cambios(estado, accion) };
-}
+export const cambiar = (estado: Estado, accion: Accion): Estado => ({ ...estado, ...cambios(estado, accion) });
 
-function cambios(estado: Estado, accion: Exclude<Accion, { hace: "elegir" }>): Partial<Estado> {
+/** Con otro origen u otro destino se vuelve a mirar el primer viaje. Con lo demás se sigue en el mismo, si todavía está. */
+function cambios(estado: Estado, accion: Accion): Partial<Estado> {
   switch (accion.hace) {
     case "poner":
-      return { [accion.punta]: accion.sitio, ejemplo: false };
+      return { [accion.punta]: accion.sitio, elegido: null, ejemplo: false };
     case "voltear":
-      return { desde: estado.hasta, hasta: estado.desde };
+      return { desde: estado.hasta, hasta: estado.desde, elegido: null };
+    case "elegir":
+      return { elegido: accion.clave };
     case "salir":
       return { salida: accion.salida };
     case "modo": {
@@ -72,7 +73,7 @@ function cambios(estado: Estado, accion: Exclude<Accion, { hace: "elegir" }>): P
     case "bloquear":
       return { bloqueos: [...estado.bloqueos, { ...accion.sitio, radio: RADIO_BLOQUEO }] };
     case "desbloquear":
-      return { bloqueos: estado.bloqueos.filter((_, i) => i !== accion.numero) };
+      return { bloqueos: estado.bloqueos.filter((b) => b !== accion.bloqueo) };
   }
 }
 

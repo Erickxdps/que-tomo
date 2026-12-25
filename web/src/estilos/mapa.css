@@ -1,6 +1,6 @@
 .mapa {
   position: relative;
-  height: clamp(240px, 40dvh, 420px);
+  height: clamp(240px, 40svh, 420px);
   overflow: hidden;
   background: var(--relieve-alto);
 }
@@ -14,6 +14,23 @@
 
 .mapa canvas:focus-visible {
   outline-offset: -5px;
+}
+
+/* Quien usa el teclado no ve un dedo: el centro es lo que se marca con Enter. */
+.mapa-mira {
+  display: none;
+  position: absolute;
+  inset: calc(50% - 15px) auto auto calc(50% - 15px);
+  width: 30px;
+  height: 30px;
+  background:
+    linear-gradient(var(--tinta) 0 0) center / 3px 100% no-repeat,
+    linear-gradient(var(--tinta) 0 0) center / 100% 3px no-repeat;
+  pointer-events: none;
+}
+
+.mapa canvas:focus-visible + .mapa-mira {
+  display: block;
 }
 
 .mapa-botones {
@@ -52,10 +69,22 @@
   stroke-width: 2.2;
 }
 
-.mapa-bloqueo {
+/* Con la letra grande no caben los dos en un renglón: el crédito baja y no tapa el botón. */
+.mapa-pie {
   position: absolute;
-  bottom: 10px;
-  left: 10px;
+  inset: auto 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  pointer-events: none;
+}
+
+.mapa-pie > * {
+  pointer-events: auto;
+}
+
+.mapa-pie button {
+  margin: 0 10px 10px;
 }
 
 .mapa-aviso {
@@ -74,33 +103,45 @@
 }
 
 .mapa-credito {
-  position: absolute;
-  right: 0;
-  bottom: 0;
+  margin-left: auto;
   padding: 1px 6px;
   background: var(--papel);
   font-size: 0.8125rem;
 }
 
-.burbuja {
+/* Lo que se tocó, y qué hacer ahí. En el celular va abajo, donde no lo aprieta un doble toque ni queda cortado. */
+.burbuja-punto {
   position: absolute;
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+  border: 4px solid var(--tinta);
+  border-radius: 50%;
+  background: var(--papel);
+  pointer-events: none;
+}
+
+.burbuja {
+  position: fixed;
   z-index: 1;
+  inset: auto 0 0;
   display: grid;
-  width: 220px;
-  transform: translate(-50%, calc(-100% - 12px));
+  padding-bottom: env(safe-area-inset-bottom);
   border: 2px solid var(--tinta);
-  border-radius: 7px;
+  border-radius: 10px 10px 0 0;
   background: var(--papel);
 }
 
-.burbuja[data-abajo] {
-  transform: translate(-50%, 12px);
-}
-
-.burbuja p {
-  padding: 10px 14px 6px;
+.burbuja-arriba {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
   font-weight: 700;
   line-height: 1.25;
+}
+
+.burbuja-arriba p {
+  padding: 12px 0 0 14px;
 }
 
 .burbuja button {
@@ -111,9 +152,26 @@
   text-align: left;
 }
 
+.burbuja .burbuja-cerrar {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
 @media (min-width: 900px) {
   .mapa {
     height: auto;
+  }
+
+  .burbuja {
+    position: absolute;
+    inset: var(--y) auto auto clamp(120px, var(--x), 100% - 120px);
+    width: 220px;
+    transform: translate(-50%, calc(-100% - 14px));
+    border-radius: 7px;
+  }
+
+  .burbuja[data-abajo] {
+    transform: translate(-50%, 14px);
   }
 }
 

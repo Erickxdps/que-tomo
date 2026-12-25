@@ -29,9 +29,6 @@ export function LetreroDelViaje({ desde, hasta, toma, vuelta, alCambiar }: Props
       <div className="letrero-numero" style={pinta?.fondo ? { background: pinta.fondo, color: pinta.tinta } : undefined}>
         <span className="letrero-titulo">{toma === "a-pie" ? "Ve" : "Toma"}</span>
         <Pintado texto={numero} alto={ALTO} renglones={1} />
-        <span className="solo-lector" role="status">
-          {toma === null ? "" : toma === "a-pie" ? "Conviene ir a pie" : `Toma ${toma.nombre}`}
-        </span>
       </div>
       <Extremo titulo="Vas a" sitio={hasta} falta="¿A dónde vas?" alTocar={() => alCambiar("hasta")} />
     </div>
@@ -48,7 +45,7 @@ function Extremo({ titulo, sitio, falta, alTocar }: { titulo: string; sitio: Sit
       onClick={alTocar}
     >
       <span className="letrero-titulo">{titulo}</span>
-      <Pintado texto={texto} alto={ALTO} />
+      <Pintado texto={texto} alto={ALTO} renglones={3} />
     </button>
   );
 }

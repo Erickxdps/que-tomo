@@ -1,4 +1,5 @@
 /** Cómo se escriben los números: minutos, plata, distancias y alturas. */
+import { conY } from "../../motor/src/castellano.ts";
 
 /** "76 min"; desde 100 minutos, "1 h 45 min". Nunca cero: nadie llega en cero minutos. */
 export function duracion(segundos: number): string {
@@ -36,9 +37,7 @@ export function hora(minutos: number): string {
 /** "a", "a y b", "a, b y c". */
 export function enumerar(cosas: string[]): string {
   if (cosas.length < 2) return cosas.join("");
-  const ultima = cosas.at(-1)!;
-  // «Plaza e Iglesia»: antes de «i» se dice «e».
-  return `${cosas.slice(0, -1).join(", ")} ${/^h?[ií](?![aeo])/i.test(ultima) ? "e" : "y"} ${ultima}`;
+  return conY(cosas.slice(0, -1).join(", "), cosas.at(-1)!);
 }
 
 export const cuantos = (n: number, uno: string, varios: string): string => `${conPuntos(n)} ${n === 1 ? uno : varios}`;

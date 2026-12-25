@@ -1,13 +1,15 @@
 /** El viaje visto de costado. Al pasar el dedo, dice por dónde se va en cada minuto. */
-import { useEffect, useEffectEvent, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useEffectEvent, useMemo, useState, type KeyboardEvent, type PointerEvent } from "react";
 import type { Ciudad, Perfil as Alturas, Viaje } from "../../../motor/src/tipos.ts";
 import { conArticulo, numeroDe } from "../lineas/pinta.ts";
 import { altura, conPuntos, hora } from "../textos.ts";
 import { usarAncho } from "../usarAncho.ts";
 import { sinMovimiento } from "../mapa/Mapa.tsx";
 import { suelo, trazador, trozosDe, type Escala, type Trozo } from "./dibujo.ts";
+import { desnivel } from "./pasos.ts";
 import { alturaEnElMomento, posicionEn } from "./posicion.ts";
 
+/** Lleva `key` con la clave del viaje: así empieza de nuevo cuando es otro, y sigue donde estaba si es el mismo. */
 interface Props {
   ciudad: Ciudad;
   viaje: Viaje;
@@ -30,24 +32,18 @@ const ANTES_DE_SALIR = 600;
 
 export function Perfil({ ciudad, viaje, perfil, escala, sale, pasearAlEntrar, alMirar }: Props) {
   const [caja, ancho] = usarAncho<HTMLDivElement>();
-  const [segundo, setSegundo] = useState<number | null>(null);
+  const [mirado, mirar] = useState<number | null>(null);
   const [paseando, setPaseando] = useState(() => pasearAlEntrar && !sinMovimiento());
   const total = viaje.segundos;
-
-  const mirar = (nuevo: number | null) => {
-    setSegundo(nuevo);
-    alMirar(nuevo);
-  };
+  // Al arrastrar el destino el mismo viaje puede acortarse.
+  const segundo = mirado === null ? null : Math.min(mirado, total);
   const avanzar = useEffectEvent((parte: number) => mirar(parte < 1 ? Math.max(0, parte) * total : null));
 
-  // Al cambiar de viaje, el nuevo empieza sin nadie en camino.
-  const anterior = useRef(viaje);
+  // El punto del mapa va siempre donde dice el perfil, y se va con él.
   useEffect(() => {
-    if (anterior.current === viaje) return;
-    anterior.current = viaje;
-    setSegundo(null);
-    setPaseando(false);
-  }, [viaje]);
+    alMirar(segundo);
+    return () => alMirar(null);
+  }, [segundo, alMirar]);
 
   useEffect(() => {
     if (!paseando) return;
@@ -78,6 +74,7 @@ export function Perfil({ ciudad, viaje, perfil, escala, sale, pasearAlEntrar, al
     mirar(Math.min(1, Math.max(0, parte)) * total);
   };
   const conTeclas = (e: KeyboardEvent) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
     const pasos: Record<string, number> = { ArrowRight: 60, ArrowUp: 60, ArrowLeft: -60, ArrowDown: -60, PageUp: 600, PageDown: -600 };
     if (e.key === "Home") mirar(0);
     else if (e.key === "End") mirar(total);
@@ -87,7 +84,6 @@ export function Perfil({ ciudad, viaje, perfil, escala, sale, pasearAlEntrar, al
     e.preventDefault();
   };
 
-  const [primero, ultimo] = [alturaEnElMomento(perfil, 0), alturaEnElMomento(perfil, total)];
   const donde = segundo === null ? null : posicionEn(ciudad, viaje, segundo);
   const metros = segundo === null ? 0 : alturaEnElMomento(perfil, segundo);
   const queHace = donde && comoVa(ciudad, viaje, donde.tramo, donde.esperando);
@@ -102,7 +98,7 @@ export function Perfil({ ciudad, viaje, perfil, escala, sale, pasearAlEntrar, al
               <strong>Minuto {minuto}.</strong> {queHace}, a {altura(metros)}
             </>
           ) : (
-            desnivel(primero, ultimo)
+            desnivel(perfil)
           )}
         </p>
         {!sinMovimiento() && (
@@ -122,10 +118,11 @@ export function Perfil({ ciudad, viaje, perfil, escala, sale, pasearAlEntrar, al
             aria-valuemin={0}
             aria-valuemax={Math.round(total / 60)}
             aria-valuenow={minuto}
-            aria-valuetext={queHace ? `Minuto ${minuto}: ${queHace}, a ${conPuntos(Math.round(metros))} metros` : desnivel(primero, ultimo)}
+            aria-valuetext={queHace ? `Minuto ${minuto}: ${queHace}, a ${conPuntos(Math.round(metros))} metros` : desnivel(perfil)}
             onPointerDown={enElDedo}
             onPointerMove={(e) => (e.pointerType === "mouse" || e.buttons > 0) && enElDedo(e)}
             onPointerLeave={(e) => e.pointerType === "mouse" && mirar(null)}
+            onPointerCancel={() => mirar(null)}
             onKeyDown={conTeclas}
           >
             <path className="suelo" d={dibujo.suelo} />
@@ -212,10 +209,4 @@ function comoVa(ciudad: Ciudad, viaje: Viaje, tramo: number, esperando: boolean)
   if (t.tipo === "a-pie") return "A pie";
   const linea = conArticulo(ciudad.recorridos[t.recorrido]);
   return `${esperando ? "Esperando" : "En"} ${linea}`;
-}
-
-function desnivel(sale: number, llega: number): string {
-  const metros = Math.round(Math.abs(sale - llega) / 10) * 10;
-  if (metros < 40) return `Casi plano: todo el viaje cerca de los ${altura(sale)}.`;
-  return `${llega < sale ? "Bajas" : "Subes"} ${conPuntos(metros)} metros: de ${conPuntos(10 * Math.round(sale / 10))} a ${altura(llega)}.`;
 }

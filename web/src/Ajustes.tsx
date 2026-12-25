@@ -1,10 +1,10 @@
 import type { Dispatch } from "react";
+import type { Momento } from "../../motor/src/tipos.ts";
 import { MODOS, type Accion, type Estado } from "./estado.ts";
 import { COMO_SE_LLAMA } from "./lineas/pinta.ts";
-import type { Momento } from "./momento.ts";
 import { hora } from "./textos.ts";
 
-const DIAS = ["Lunes a viernes", "Sábado", "Domingo o feriado"];
+const DIAS = ["Lunes a viernes", "Sábado", "Domingo", "Feriado"];
 
 /** Cuándo se sale, en qué se quiere ir y a qué paso se camina. */
 export function Ajustes({ estado, ahora, hacer }: { estado: Estado; ahora: Momento; hacer: Dispatch<Accion> }) {

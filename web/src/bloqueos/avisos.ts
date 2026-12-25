@@ -127,6 +127,28 @@ export function numeroDeCelular(): string {
   return nuevo;
 }
 
+const VOTOS = "que-tomo-votos";
+/** Un bloqueo dura unas horas: con recordar los últimos alcanza. */
+const SE_RECUERDAN = 50;
+
+/** Lo que dijo esta persona de cada bloqueo. Queda en su navegador, para no preguntarle otra vez al recargar. */
+export function leerVotos(): Map<number, boolean> {
+  try {
+    return new Map(JSON.parse(localStorage.getItem(VOTOS) ?? "[]") as [number, boolean][]);
+  } catch {
+    return new Map();
+  }
+}
+
+export function guardarVotos(votos: ReadonlyMap<number, boolean>): void {
+  if (votos.size === 0) return;
+  try {
+    localStorage.setItem(VOTOS, JSON.stringify([...votos].slice(-SE_RECUERDAN)));
+  } catch {
+    // Vale hasta cerrar la página.
+  }
+}
+
 export interface BloqueoEnElMapa extends Punto {
   radio: number;
   /** Lo avisó una sola persona: se dibuja, pero no cambia los viajes. */

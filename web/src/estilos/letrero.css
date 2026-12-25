@@ -50,6 +50,10 @@
   text-align: left;
 }
 
+.letrero.grande > button:last-child {
+  border-left-width: 3px;
+}
+
 .letrero.grande > button:focus-visible {
   outline-offset: -6px;
 }

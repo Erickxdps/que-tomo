@@ -8,8 +8,12 @@ export interface Pinta {
   tinta: "#000" | "#fff";
 }
 
+/** Lo que tiene que contrastar un texto con su fondo para que lo lea casi cualquiera, según las pautas WCAG. */
+const CONTRASTE = 4.5;
+
 export function pintaDe({ color }: Pick<Recorrido, "color">): Pinta {
-  return { fondo: color, tinta: color && luminancia(color) < 0.3 ? "#fff" : "#000" };
+  const seLeeEnBlanco = color !== "" && 1.05 / (luminancia(color) + 0.05) >= CONTRASTE;
+  return { fondo: color, tinta: seLeeEnBlanco ? "#fff" : "#000" };
 }
 
 /** Luminancia relativa, como la definen las pautas de accesibilidad WCAG. */

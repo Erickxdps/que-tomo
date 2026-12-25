@@ -77,7 +77,7 @@ describe("los bloqueos", () => {
 
   it("sin servidor se pueden quitar, pero no avisar", async () => {
     const html = await con({ propios: [propio], cortadas: 3 });
-    assert.match(html, /3 líneas no pasan/);
+    assert.match(html, /3 líneas no pueden pasar/);
     assert.match(html, /Quitar/);
     assert.doesNotMatch(html, /Avisar/);
   });
@@ -93,7 +93,7 @@ describe("los bloqueos", () => {
     const dice = async (cambios: object, cortadas = 0) => textoDe(await con({ avisados: [{ ...avisado, ...cambios }], compartir: {}, cortadas }));
     assert.match(await dice({}), /los viajes no cambian.*Falta que alguien más lo confirme/);
     const mio = await dice({ tuVoto: true }, 2);
-    assert.match(mio, /2 líneas no pasan.*Lo avisaste tú.*Ya pasó/);
+    assert.match(mio, /2 líneas no pueden pasar.*Lo avisaste tú.*Ya pasó/);
     assert.doesNotMatch(mio, /Sigue ahí/, "ya lo dijo");
     const confirmado = { estado: "confirmado", aFavor: 3 };
     assert.match(await dice(confirmado), /Ninguna de las líneas.*Lo confirman 3 personas\.\s*Sigue ahí/);

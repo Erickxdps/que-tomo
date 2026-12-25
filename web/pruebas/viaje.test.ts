@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { Viaje } from "../../motor/src/tipos.ts";
+import type { Perfil, Viaje } from "../../motor/src/tipos.ts";
 import { hiloTirante, tensar } from "../src/viaje/cable.ts";
 import { enLaRuta, lineasCortadas, masCerca, pasaPor } from "../src/viaje/cortadas.ts";
 import { escalaDe, suelo, trazador, trozosDe } from "../src/viaje/dibujo.ts";
-import { pasosDe, queToma } from "../src/viaje/pasos.ts";
+import { claveDe, desnivel, pasosDe, queToma } from "../src/viaje/pasos.ts";
 import { alturaEnElMomento, aLoLargo, posicionEn, trazoABordo } from "../src/viaje/posicion.ts";
 import { ciudadReal, lugar, viajes } from "./apoyo.ts";
 
@@ -223,5 +223,39 @@ describe("líneas cortadas por un bloqueo", () => {
       const cortadas = lineasCortadas(ciudad, [{ x: trazo[0], y: trazo[1], radio: 300 }]);
       assert.ok(!cortadas.some((n) => n.startsWith("Línea")), cortadas.join());
     }
+  });
+});
+
+describe("reconocer un viaje", () => {
+  it("cada manera de llegar tiene su clave, y es la misma cuando se vuelve a calcular", () => {
+    for (const [desde, hasta] of [["Ciudad Satélite", "Cota Cota"], ["Senkata", "Obrajes"], ["Villa Fátima", "Mallasa"], ["Ceja", "Pérez Velasco"]]) {
+      const claves = viajes(desde, hasta).viajes.map(claveDe);
+      assert.equal(new Set(claves).size, claves.length, claves.join(" / "));
+      assert.deepEqual(viajes(desde, hasta).viajes.map(claveDe), claves);
+    }
+  });
+});
+
+describe("contar el desnivel", () => {
+  const dice = (...alturas: number[]) => {
+    const puntos = Float64Array.from(alturas.flatMap((metros, i) => [i * 60, metros]));
+    return desnivel({ minimo: 0, maximo: 0, tramos: [{ tramo: 0, puntos }] } as unknown as Perfil);
+  };
+
+  it("de punta a punta, con números que dan", () => {
+    // Sin redondear antes de restar diría que de 4.080 a 3.440 hay 650.
+    assert.equal(dice(4084, 3700, 3436), "Bajas 640 metros: de 4.080 a 3.440 m.");
+    assert.equal(dice(3436, 3700, 4084), "Subes 640 metros: de 3.440 a 4.080 m.");
+  });
+
+  it("solo es casi plano si nunca se aleja de donde salió", () => {
+    assert.equal(dice(3601, 3612, 3590, 3608), "Casi plano: todo el viaje cerca de los 3.600 m.");
+    assert.equal(dice(3600, 3750, 3610), "Sales y llegas cerca de los 3.600 m, pasando por los 3.750 m.");
+    assert.equal(dice(4100, 3650, 4090), "Sales y llegas cerca de los 4.100 m, pasando por los 3.650 m.");
+  });
+
+  it("si en el medio pasa de las puntas, lo dice", () => {
+    assert.equal(dice(4000, 4150, 3500, 3600), "Bajas 400 metros: de 4.000 a 3.600 m, pasando por los 4.150 m y los 3.500 m.");
+    assert.equal(dice(4000, 3500, 4150, 3600), "Bajas 400 metros: de 4.000 a 3.600 m, pasando por los 3.500 m y los 4.150 m.");
   });
 });

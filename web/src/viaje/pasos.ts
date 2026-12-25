@@ -1,7 +1,7 @@
 /** El viaje contado paso por paso, con las palabras de la calle. */
-import type { Ciudad, Razon, Recorrido, TramoAPie, TramoEnVehiculo, Viaje } from "../../../motor/src/tipos.ts";
+import type { Ciudad, Perfil, Razon, Recorrido, TramoAPie, TramoEnVehiculo, Viaje } from "../../../motor/src/tipos.ts";
 import { numeroDe } from "../lineas/pinta.ts";
-import { bolivianos, distancia, duracion, enumerar } from "../textos.ts";
+import { altura, bolivianos, conPuntos, distancia, duracion, enumerar } from "../textos.ts";
 
 export type Paso =
   | { tipo: "a-pie"; tramo: number; titulo: string; detalle: string }
@@ -26,9 +26,11 @@ export const RAZONES: Record<Razon, string> = {
 
 /** Subidas y bajadas más chicas que estas no se sienten. */
 const SE_SIENTE = 12;
+/** En el viaje entero, menos metros que estos no se notan. */
+const SE_NOTA = 40;
 const CALLES_QUE_SE_NOMBRAN = 3;
 /** El número que lleva El Alto en `Recorrido.zona`. */
-const EL_ALTO = 0;
+export const EL_ALTO = 0;
 /** Metros entre un vehículo y el siguiente para decir «cambia» en vez de «camina». */
 const CAMBIO_AHI_MISMO = 80;
 
@@ -89,6 +91,32 @@ export function parada(ciudad: Ciudad, recorrido: number, orden: number): string
   const { modo, paradas } = ciudad.recorridos[recorrido];
   const nombre = ciudad.paradas.get(paradas[orden]) ?? "la parada";
   return modo === "teleferico" ? `la estación ${nombre}` : nombre;
+}
+
+/**
+ * Distingue un viaje de otro por lo que se toma y dónde. Cuando pasa un minuto o alguien avisa un bloqueo llegan viajes
+ * nuevos, y con esto se sigue mirando el mismo aunque cambie de lugar en la lista.
+ */
+export const claveDe = (viaje: Viaje): string =>
+  viaje.tramos.flatMap((t) => (t.tipo === "en-vehiculo" ? [`${t.recorrido} ${t.subeEn} ${t.bajaEn}`] : [])).join(", ") || "a pie";
+
+/** Cuánto se sube o se baja, contando lo que pasa en el medio: hay viajes que bajan a la ciudad y vuelven a subir. */
+export function desnivel({ tramos }: Perfil): string {
+  // Se redondean antes de restar, para que la cuenta dé con los números que se leen.
+  const alturas = tramos.flatMap(({ puntos }) => [...puntos].filter((_, i) => i % 2 === 1)).map((m) => 10 * Math.round(m / 10));
+  const [sale, llega] = [alturas[0], alturas.at(-1)!];
+  const metros = Math.abs(sale - llega);
+  // Lo más alto y lo más bajo, si pasan bastante de las puntas, en el orden en que tocan.
+  const enElMedio = [Math.min(...alturas), Math.max(...alturas)]
+    .filter((m) => m <= Math.min(sale, llega) - SE_NOTA || m >= Math.max(sale, llega) + SE_NOTA)
+    .sort((a, b) => alturas.indexOf(a) - alturas.indexOf(b));
+  if (metros < SE_NOTA && enElMedio.length === 0) return `Casi plano: todo el viaje cerca de los ${altura(sale)}.`;
+  const deParteAParte =
+    metros < SE_NOTA
+      ? `Sales y llegas cerca de los ${altura(sale)}`
+      : `${llega < sale ? "Bajas" : "Subes"} ${conPuntos(metros)} metros: de ${conPuntos(sale)} a ${altura(llega)}`;
+  const pasando = enElMedio.length > 0 ? `, pasando por ${enumerar(enElMedio.map((m) => `los ${altura(m)}`))}` : "";
+  return `${deParteAParte}${pasando}.`;
 }
 
 /** Los recorridos que un viaje usa, en orden. */
