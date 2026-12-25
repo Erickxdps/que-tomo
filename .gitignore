@@ -1,0 +1,9 @@
+node_modules/
+.postgres/
+.env
+*.log
+web/sitio/
+web/suelta/
+datos/tmp/
+.playwright-mcp/
+datos/crudos/

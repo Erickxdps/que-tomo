@@ -1,0 +1,21 @@
+{
+  "name": "que-tomo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Cómo llegar en La Paz y El Alto en minibús, PumaKatari y teleférico, aunque haya bloqueo",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "workspaces": ["motor", "datos", "api", "web"],
+  "scripts": {
+    "tipos": "tsc -p tsconfig.json",
+    "revisar": "oxlint",
+    "bajar": "node datos/bajar.ts",
+    "ciudad": "node --max-old-space-size=900 datos/generar.ts && node datos/herramientas/comprobar_tiempos.ts --escribir",
+    "prueba": "node --test \"motor/pruebas/**/*.test.ts\" \"datos/pruebas/**/*.test.ts\" \"api/pruebas/**/*.test.ts\" \"web/pruebas/**/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "oxlint": "^1.99.0",
+    "typescript": "^7.1.2"
+  }
+}
